@@ -172,7 +172,36 @@ small{font-size:12px}
  #toast,.toast{bottom:96px!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body><a class="skip" href="#mainContent">Skip to book</a>
+</style>
+<style id="mobile-first-final">
+@media(max-width:820px){
+ html,body{overflow-x:hidden}
+ body{padding-bottom:150px;font-size:17px}
+ header{position:sticky;top:0;z-index:50;padding:12px 16px}
+ .layout{display:block;padding:0}
+ main{padding:12px 0 24px}
+ .propstrip{margin:0 12px 12px}
+ .book{display:block;width:100%;max-width:none;margin:0;padding:0;background:none;box-shadow:none;border:0}
+ .book .page{display:none;width:100%;max-width:none;min-height:72dvh;margin:0;padding:28px 22px 36px;border-radius:0;box-shadow:none;font-size:17px;line-height:1.65}
+ .book .page.mobile-on{display:block}
+ .book .page h1,.book .page h2{font-size:clamp(34px,10vw,46px);line-height:1.05}
+ .cols{display:block}
+ .marginnote{position:static;width:auto;margin:16px 0}
+ .withnote{display:block}
+ aside.right{display:block;padding:16px 12px}
+ .inspector{position:static;width:100%}
+ button,.btn,.tokchip,.chips button{min-height:48px;min-width:48px}
+ .bottomnav{left:0;right:0;bottom:0;border-radius:20px 20px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .bottomnav button{min-height:56px;font-size:13px}
+ .wally{width:100%;bottom:76px;border-radius:24px 24px 0 0;padding:16px}
+ .mobile-pager{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px}
+ .mobile-pager button{min-height:52px;flex:1;border-radius:999px;border:1.5px solid #0e6f73;background:#fffaf0;font-weight:700;color:#063f47}
+ .archi{margin:0 12px 12px}
+}
+.mobile-pager{display:none}
+@media(max-width:820px){.mobile-pager{display:flex}}
+</style>
+</head><body><a class="skip" href="#mainContent">Skip to book</a>
 
 <header><div class="logo"><svg aria-hidden="true" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg>Aqua Book</div>
 <div class="concept"><b>CONCEPT e-05</b> &nbsp;/&nbsp; Reading Room + Ripple Inspector</div>
@@ -215,7 +244,7 @@ small{font-size:12px}
  <div class="isles" data-isles></div>
  <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Route: Vision → Story → Offer → Launch. Tap an island to open that pillar in the tree.</p>
 </section>
-<section class="book" aria-label="Open book spread">
+<div class="mobile-pager" aria-label="Sheet pager"><button id="mpPrev">‹ Previous sheet</button><span id="mpCount">Sheet 1 of 2</span><button id="mpNext">Next sheet ›</button></div><section class="book" aria-label="Open book spread">
  <article class="page">
   <div class="phead"><span class="eyebrow">The Reading Room</span><span>04 — 05</span></div>
   <h1><em>The</em><span data-chapter>Reading Room</span></h1>
@@ -404,4 +433,14 @@ document.querySelectorAll('[data-bottomnav]').forEach(b=>b.addEventListener('cli
  if(b.getAttribute('aria-controls'))setTimeout(()=>b.setAttribute('aria-expanded','true'),50);
 }));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('[aria-expanded="true"]').forEach(x=>{if(x.dataset.bottomnav||x.classList.contains('waiting-tab'))x.setAttribute('aria-expanded','false')})});
-</script></body></html>
+</script>
+<script>
+(function(){var pages=[...document.querySelectorAll('.book .page')];var i=0;
+function show(){pages.forEach((p,j)=>p.classList.toggle('mobile-on',j===i));
+var c=document.getElementById('mpCount');if(c)c.textContent='Sheet '+(i+1)+' of '+pages.length;}
+var n=document.getElementById('mpNext'),pr=document.getElementById('mpPrev');
+if(n)n.onclick=()=>{i=Math.min(pages.length-1,i+1);show();window.scrollTo({top:0,behavior:'smooth'})};
+if(pr)pr.onclick=()=>{i=Math.max(0,i-1);show();window.scrollTo({top:0,behavior:'smooth'})};
+show();})();
+</script>
+</body></html>
