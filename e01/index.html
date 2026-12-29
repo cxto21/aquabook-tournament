@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book e-01 — Reading Room · Waiting for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#123a3a;min-height:100vh;
+ background:radial-gradient(900px 520px at 50% -8%,#14586a88,transparent),radial-gradient(620px 420px at 4% 60%,#0a4a5566,transparent),radial-gradient(620px 420px at 97% 45%,#0a4a5566,transparent),linear-gradient(165deg,#07414c,#04262e 70%)}
+:root{--deep:#04262e;--aqua:#0e8a94;--aqua2:#19b8ad;--ivory:#fdfaf2;--paper:#fffdf7;--mut:#6d8582;--line:#e3ded0}
+button{font:inherit;cursor:pointer}
+.top{height:66px;display:flex;align-items:center;gap:20px;padding:0 34px;color:#eaf6f3;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.brand .mark{font-size:29px;color:#bfe8dd}
+.brand b{font-family:Fraunces,serif;font-weight:600;font-size:25px}
+.roompill{border:1px solid #ffffff3d;border-radius:999px;padding:6px 15px;font-size:10.5px;letter-spacing:.2em;color:#cfe8e3}
+.roompill i{color:#4fe3b0;font-style:normal}
+.crumbs{margin:0 auto;display:flex;gap:16px;align-items:center;font-size:15.5px;color:#bfe0da}
+.crumbs button{background:none;border:0;color:inherit;font-size:15.5px;padding:6px 2px}
+.crumbs button.on{color:#fff;border-bottom:2px solid var(--aqua2)}
+.crumbs .sep{color:#5f8f8a}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--ivory);color:#0a4450;display:grid;place-items:center;font-weight:700}
+.stage{padding:26px 30px 170px;display:flex;justify-content:center;position:relative}
+.arch{position:absolute;top:8%;width:230px;height:520px;border:1.5px solid #19b8ad33;border-bottom:0;border-radius:120px 120px 0 0;pointer-events:none}
+.arch.l{left:3%}.arch.r{right:3%;box-shadow:inset 0 0 0 26px transparent,0 0 0 0 transparent}
+.arch.r:after{content:"";position:absolute;inset:34px;border:1.5px solid #19b8ad26;border-bottom:0;border-radius:100px 100px 0 0}
+.book{width:min(1240px,100%);background:var(--paper);display:grid;grid-template-columns:1fr 1fr;border-radius:10px 22px 22px 10px;box-shadow:0 44px 95px #000b,0 0 0 7px #0a4a55,0 0 0 9px #06333d;position:relative;z-index:2}
+.book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:56px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#00000010 45%,#0000001e 50%,#00000010 55%,transparent);pointer-events:none;z-index:2}
+.page{padding:46px 56px 34px;min-height:700px;display:flex;flex-direction:column}
+.eyebrow{font-size:10.5px;letter-spacing:.24em;color:var(--aqua);font-weight:700}
+.eyebrow:after{content:"";display:block;width:34px;border-bottom:2px solid var(--aqua2);margin-top:9px}
+h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:63px;line-height:1.05;color:#07505c;margin:26px 0 20px}
+.lede{font-size:16.5px;line-height:1.65;color:#2c4a4a;max-width:34ch;margin:0}
+.rule{border:0;border-top:1px solid var(--line);margin:34px 0 0;position:relative}
+.rule:after{content:"❧";position:absolute;right:22%;top:-11px;background:var(--paper);padding:0 8px;color:#b9cfc9}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:36px 0 8px}
+.sec h6{margin:0;font-size:10.5px;letter-spacing:.24em;color:var(--aqua);font-weight:700}
+.sec span{font-size:12.5px;color:var(--mut)}
+.tokenrow{display:flex;align-items:center;gap:20px;padding:19px 2px;border-bottom:1px solid #efe9da}
+.tok{background:linear-gradient(90deg,#0a7d8a,#0e9aa4);color:#eafffb;border:0;border-radius:13px;padding:13px 20px;font-family:"JetBrains Mono",monospace;font-size:15.5px;display:flex;align-items:center;gap:11px;box-shadow:0 8px 18px #0e8a9433;min-width:168px}
+.tok i{width:11px;height:11px;border-radius:50%;background:#7fe8c3;box-shadow:0 0 0 4px #7fe8c344;font-style:normal}
+.tok:hover{filter:brightness(1.08)}
+.tokenrow .desc{font-size:14.5px;color:#2c4a4a}
+.tokenrow .desc input{font:inherit;border:0;border-bottom:1.5px dashed #9fd4c6;background:transparent;color:#0a4450;font-weight:600;width:150px;outline:none;padding:1px 2px}
+.syncpill{margin-left:auto;background:#e2f6ec;color:#159a6b;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.linknote{margin-top:auto;display:flex;gap:14px;color:#5b7d7a;font-size:13.5px;line-height:1.6;padding-top:34px}
+.linknote span{font-size:19px;color:var(--aqua)}
+.pagefoot{margin-top:26px;border-top:1px solid #efe9da;padding-top:18px;display:flex;align-items:center;gap:18px;font-size:13px;color:var(--mut)}
+.pagefoot .line{flex:1;border-top:1px solid #efe9da}
+.pagefoot b{color:#5b7d7a;font-weight:500}
+/* right page */
+.rhead{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.rhead .eyebrow:after{display:none}
+.pendingpill{background:#dff2ec;color:#0a7d6b;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.sub{font-size:15px;color:#2c4a4a;margin:-4px 0 28px}
+.appr{border:1px solid var(--line);background:#fffefa;border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:0 10px 24px #05303a0d}
+.appr .ahead{display:flex;gap:16px;align-items:center}
+.appr .ic{width:52px;height:52px;border-radius:13px;background:#e2f2ee;display:grid;place-items:center;font-size:25px;color:var(--aqua);flex:none}
+.appr b{font-size:16.5px;color:#0a4450;display:block}
+.appr small{color:var(--mut);font-size:13px}
+.appr .ready{margin-left:auto;background:#e2f6ec;color:#159a6b;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.appr .actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.approve{background:linear-gradient(90deg,#07505c,#0a7d8a);color:#fff;border:0;border-radius:11px;padding:15px;font-weight:600;font-size:15px}
+.approve:hover{filter:brightness(1.12)}
+.review{background:#fff;border:1.5px solid #b9d8d2;color:#0a4450;border-radius:11px;padding:14px;font-weight:600;font-size:15px}
+.appr.done{opacity:.72}.appr.done .ready{background:#159a6b;color:#fff}
+.appr.done .approve{background:#159a6b}
+.check h6{font-size:10.5px;letter-spacing:.24em;color:var(--aqua);margin:26px 0 6px}
+.check label{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid #efe9da;font-size:14.5px;color:#2c4a4a;cursor:pointer}
+.check input{appearance:none;width:21px;height:21px;border:1.8px solid #9fd4c6;border-radius:6px;display:grid;place-items:center;cursor:pointer;flex:none;background:#fff}
+.check input:checked{background:#0a7d8a;border-color:#0a7d8a}
+.check input:checked:after{content:"✓";color:#fff;font-size:13px;font-weight:800}
+.check .meta{margin-left:auto;color:var(--mut);font-size:13px}
+.check label.done span.txt{color:var(--mut);text-decoration:line-through}
+.flash{animation:flash 1.1s}@keyframes flash{0%{background:#8fe6c8;box-shadow:0 0 0 5px #8fe6c866;border-radius:5px}100%{}}
+/* Wally dock */
+.wally{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(1060px,95vw);z-index:10;
+ background:linear-gradient(180deg,#0a4a55,#06333d);color:#eaf6f3;border:1.5px dashed #5fd8c877;border-bottom:0;border-radius:28px 28px 0 0;
+ padding:20px 30px 16px;box-shadow:0 -18px 52px #0009}
+.wally .row{display:flex;align-items:center;gap:18px}
+.wally .orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fff4,#5fd8c8 55%,#0e8a94);display:grid;place-items:center;font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:27px;color:#05303a;position:relative;flex:none}
+.wally .orb:after{content:"";position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:50%;background:#4fe3b0;border:2.5px solid #0a4a55}
+.wally b{color:#fff;font-size:16px}.wally small{display:block;color:#9fd4cb;font-size:12px;margin-top:2px}
+.wally .divider{width:1px;height:44px;background:#ffffff2e}
+.wally form{flex:1;display:flex;align-items:center;gap:14px}
+.wally input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:16.5px;outline:none}
+.wally input::placeholder{color:#8fc9c0}
+.wally .kbd{border:1px solid #ffffff44;border-radius:6px;padding:2px 8px;font-size:12px;color:#cfe8e3}
+.wally .send{width:48px;height:48px;border-radius:50%;border:0;background:#7fd8cc;color:#032b27;font-size:20px;font-weight:700;flex:none}
+.wally .hint{text-align:right;font-size:12px;color:#8fc9c0;margin-top:9px}
+.wally .msg{font-size:14px;color:#dff2ec;margin-top:12px;display:none;line-height:1.55}
+.wally .msg.show{display:block}
+.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:#eafffb;color:#05303a;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px #0008;opacity:0;transition:.4s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.book{grid-template-columns:1fr}.crumbs{display:none}.arch{display:none}h1{font-size:46px}}
+</style></head><body>
+<header class="top">
+ <div class="brand"><span class="mark">▦</span><b>Aqua Book</b></div>
+ <span class="roompill">READING ROOM <i>●</i></span>
+ <nav class="crumbs">
+  <button data-crumb="Project">Project</button><span class="sep">/</span>
+  <button data-crumb="Product">Product</button><span class="sep">/</span>
+  <button class="on" data-crumb="Artifacts">Artifacts</button>
+ </nav>
+ <div class="right"><span>⌕ Search</span><span>🔔</span><span>⇪</span><div class="avatar">AD</div></div>
+</header>
+<main class="stage">
+ <div class="arch l"></div><div class="arch r"></div>
+ <div class="book">
+  <section class="page">
+   <div class="eyebrow">AQUA BOOK · READING ROOM</div>
+   <h1>AgentDataRoom</h1>
+   <p class="lede">Everything synced for this product — shared tokens, sources and outputs stay together in one quiet room.</p>
+   <hr class="rule">
+   <div class="sec"><h6>SYNCED TOKENS</h6><span>⇄ 3 connected</span></div>
+   <div id="tokens"></div>
+   <div class="linknote"><span>⌘</span><div>Tokens stay linked to their sources.<br>Edit once, every view updates.</div></div>
+   <div class="pagefoot"><span>01</span><span class="line"></span><b>AgentDataRoom — Overview</b><span class="line"></span><span>▦</span></div>
+  </section>
+
+  <section class="page">
+   <div class="rhead"><span class="eyebrow">APPROVALS</span><span class="pendingpill" id="pendingPill">2 pending</span></div>
+   <h1>Waiting for you</h1>
+   <p class="sub">Review and approve changes before they enter the book.</p>
+   <div id="approvals"></div>
+   <div class="check">
+    <h6>CHECKLIST</h6>
+    <div id="checklist"></div>
+   </div>
+   <div class="pagefoot"><span>02</span><span class="line"></span><b>Waiting for you — Approvals</b><span class="line"></span><span>🔖</span></div>
+  </section>
+ </div>
+</main>
+
+<div class="wally">
+ <div class="row">
+  <span class="orb">W</span>
+  <div><b>Wally</b><small>Reading Room assistant</small></div>
+  <span class="divider"></span>
+  <form id="askForm">
+   <input id="askInput" placeholder="Ask Wally…">
+   <span>📎</span><span class="kbd">⌘K</span>
+   <button class="send" type="submit" aria-label="Send">↑</button>
+  </form>
+ </div>
+ <div class="msg" id="wallyMsg"></div>
+ <div class="hint">Wally can read this book · Try “summarize $pitch”</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let t;
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),3400)}
+function wally(m){const el=$('#wallyMsg');el.innerHTML=m;el.classList.add('show')}
+/* synced $artifact tokens — one source, propagates everywhere */
+const tokens=[
+ {key:'artifacts',label:'$artifacts',desc:'files · latest just now',value:'12',editable:true,suffix:' files'},
+ {key:'logo',label:'$logo',desc:'· SVG + PNG',value:'Aqua mark',editable:true},
+ {key:'pitch',label:'$pitch',desc:'· 14 slides',value:'Deck v2.4',editable:true}];
+const tokenBox=$('#tokens');
+tokens.forEach(tok=>{
+  const row=document.createElement('div');row.className='tokenrow';
+  row.innerHTML=`<button class="tok" title="Focus the synced value"><i></i>${tok.label}</button>
+   <span class="desc"><input data-token="${tok.key}" value="${tok.value}" aria-label="Edit ${tok.label}"> ${tok.desc}</span>
+   <span class="syncpill" id="sync-${tok.key}">⇄ Synced</span>`;
+  row.querySelector('.tok').onclick=()=>{const i=row.querySelector('input');i.focus();i.select();
+    toast(tok.label+' — edit the value; approvals and checklist follow instantly.')};
+  row.querySelector('input').addEventListener('input',e=>{
+    tok.value=e.target.value;propagate(tok);
+    const pill=$('#sync-'+tok.key);pill.textContent='… Syncing';
+    clearTimeout(tok._st);tok._st=setTimeout(()=>{pill.textContent='⇄ Synced';
+      toast(`${tok.label} → “${tok.value}” propagated to every synced view.`)},600);
+  });
+  tokenBox.appendChild(row);
+});
+function propagate(tok){
+  document.querySelectorAll(`[data-bind="${tok.key}"]`).forEach(el=>{
+    el.textContent=tok.value+(tok.suffix&&el.dataset.suffix?tok.suffix:'');
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+}
+/* Waiting for you */
+const approvals=[
+ {icon:'⧉',title:'Product overview v2',meta:'Updated $pitch · 2 min ago by Wally',bind:'pitch',check:2},
+ {icon:'💧',title:'Logo refresh — Aqua mark',meta:'Updated $logo · 18 min ago by Wally',bind:'logo',check:1}];
+let pending=approvals.length;
+const apprBox=$('#approvals');
+approvals.forEach(a=>{
+  const d=document.createElement('div');d.className='appr';
+  d.innerHTML=`<div class="ahead"><span class="ic">${a.icon}</span>
+    <div><b>${a.title}</b><small>${a.meta} · now <span data-bind="${a.bind}">${tokens.find(x=>x.key===a.bind).value}</span></small></div>
+    <span class="ready">Ready</span></div>
+   <div class="actions"><button class="approve">✓ Approve</button><button class="review">👁 Review</button></div>`;
+  d.querySelector('.approve').onclick=e=>{
+    if(d.classList.contains('done'))return;d.classList.add('done');
+    e.target.textContent='✓ Approved';d.querySelector('.ready').textContent='In the book';
+    pending--;$('#pendingPill').textContent=pending?pending+' pending':'All approved';
+    const box=document.querySelectorAll('#checklist input')[a.check];
+    if(box&&!box.checked){box.checked=true;box.dispatchEvent(new Event('change'))}
+    toast('Approved “'+a.title+'” — it has entered the book.');
+    if(!pending)wally('Nothing left <b>waiting for you</b>. Every token is synced and the checklist is yours to sign off.');
+  };
+  d.querySelector('.review').onclick=()=>wally('Reviewing <b>'+a.title+'</b> — '+a.meta+'. The synced value is <b>'+tokens.find(x=>x.key===a.bind).value+'</b>; approve to publish it into the book.');
+  apprBox.appendChild(d);
+});
+/* checklist */
+const checks=[
+ {html:'Files linked to $artifacts',meta:'<span data-bind="artifacts" data-suffix="1">12 files</span>',metaRaw:'12 / 12',done:true},
+ {html:'Logo assets exported',meta:'SVG · PNG',done:true},
+ {html:'Pitch deck reviewed',meta:'14 slides',done:false},
+ {html:'Final sign-off',meta:'You',done:false}];
+const checkBox=$('#checklist');
+checks.forEach(c=>{
+  const l=document.createElement('label');if(c.done)l.className='done';
+  l.innerHTML=`<input type="checkbox" ${c.done?'checked':''}><span class="txt">${c.html}</span><span class="meta">${c.metaRaw||c.meta}</span>`;
+  l.querySelector('input').addEventListener('change',e=>{
+    l.classList.toggle('done',e.target.checked);
+    const left=[...checkBox.querySelectorAll('input')].filter(i=>!i.checked).length;
+    toast(e.target.checked?(left?left+' checklist item'+(left>1?'s':'')+' to go.':'Checklist complete — ready for final sign-off.'):'Reopened: '+c.html);
+  });
+  checkBox.appendChild(l);
+});
+document.querySelectorAll('[data-crumb]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-crumb]').forEach(x=>x.classList.toggle('on',x===b));
+  toast('Hierarchy → Project / Product / '+b.dataset.crumb);
+});
+$('#askForm').onsubmit=e=>{
+  e.preventDefault();const q=$('#askInput').value.trim();if(!q)return;$('#askInput').value='';
+  if(/pitch/i.test(q))wally('<b>$pitch</b> summary: '+tokens[2].value+', 14 slides — the living book pitch, synced from one source. '+(pending?pending+' approval(s) still waiting for you.':'All approvals are in.'));
+  else if(/logo/i.test(q))wally('<b>$logo</b> is “'+tokens[1].value+'” (SVG + PNG), synced wherever the mark appears.');
+  else if(/artifact/i.test(q))wally('<b>$artifacts</b> holds '+tokens[0].value+' files, all linked and synced just now.');
+  else wally('On it — I’ll read the book for “'+q+'” and surface anything <b>waiting for you</b>.');
+};
+</script></body></html>
