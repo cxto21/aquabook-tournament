@@ -1,92 +1,93 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aqua Book d-02 — Archipelago map</title>
+<title>Aqua Book d-02 — Archipelago map</title><meta name="description" content="Aqua Book — The Project Sea. Eight pillars as islands, synced artifacts as glowing routes, approvals before anything publishes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#eaf6f3;background:#04262e;overflow-x:hidden}
-:root{--deep:#04262e;--aqua:#0e8a94;--aqua2:#19b8ad;--ivory:#fdfaf2;--paper:#fffdf7;--mut:#8fc9c0;--ink:#123a3a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#123a4a;background:#a9ddf0;overflow-x:hidden}
+:root{--deep:#073b4d;--aqua:#0b6e8c;--aqua2:#1fa8c9;--celeste:#bfe7f2;--ivory:#fdfaf2;--paper:#fffdf7;--mut:#4f7180;--ink:#123a4a}
 button{font:inherit;cursor:pointer}
-.top{height:58px;background:#03222acc;backdrop-filter:blur(8px);display:flex;align-items:center;gap:16px;padding:0 20px;position:sticky;top:0;z-index:30;border-bottom:1px solid #ffffff1c}
+.top{height:58px;background:#073b4df2;backdrop-filter:blur(8px);display:flex;align-items:center;gap:16px;padding:0 20px;position:sticky;top:0;z-index:30;border-bottom:1px solid #ffffff1c}
 .brand{display:flex;align-items:center;gap:10px}.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#5fd8c8,#0e8a94);display:grid;place-items:center;color:#032b27;font-weight:800}
 .brand b{font-family:Fraunces,serif;font-weight:600;font-size:20px}
-.tag{border:1px solid #ffffff2e;background:#ffffff10;border-radius:999px;padding:4px 11px;font-size:11.5px;color:#bfe0da}
+.tag{border:1px solid #ffffff2e;background:#ffffff10;border-radius:999px;padding:4px 11px;font-size:12px;color:#bfe0da}
 .crumbs{font-size:13.5px;color:#bfe0da;display:flex;gap:10px;align-items:center}
 .crumbs .on{background:#0a3d47;border:1px solid #ffffff2b;color:#fff;border-radius:8px;padding:6px 12px}
 .modes{margin:0 auto;display:flex;background:#ffffff10;border:1px solid #ffffff22;border-radius:11px;padding:3px}
 .modes button{background:none;border:0;color:#bfe0da;padding:7px 22px;border-radius:8px;font-weight:600}
 .modes button.on{background:var(--ivory);color:var(--ink)}
 .search{background:#ffffff10;border:1px solid #ffffff26;border-radius:10px;padding:8px 13px;color:#a9d4cc;font-size:13px;width:265px;display:flex;justify-content:space-between}
-.kbd{border:1px solid #ffffff44;border-radius:5px;padding:0 5px;font-size:11px}
+.kbd{border:1px solid #ffffff44;border-radius:5px;padding:0 5px;font-size:12px}
 .share{background:#ffffff10;border:1px solid #ffffff2e;color:#fff;border-radius:10px;padding:8px 15px;font-weight:600}
 .publish{background:var(--ivory);border:0;color:var(--ink);border-radius:10px;padding:9px 17px;font-weight:700}
 .layout{display:grid;grid-template-columns:218px 1fr;min-height:calc(100vh - 58px)}
 /* sidebar */
-.side{background:#052a33;border-right:1px solid #ffffff1a;padding:20px 14px;display:flex;flex-direction:column;z-index:5}
+.side{background:#fbf6e9f0;border-right:1px solid #c9d9d4;padding:20px 14px;display:flex;flex-direction:column;z-index:5}
 .side nav{display:grid;gap:3px}
-.side nav button{display:flex;align-items:center;gap:11px;background:none;border:0;color:#cfe8e3;text-align:left;padding:9px 12px;border-radius:9px;font-size:14px}
-.side nav button:hover{background:#ffffff10}.side nav button.on{background:#0d4a55;color:#fff;border:1px solid #ffffff26}
-.side nav .n{margin-left:auto;background:#ffffff1c;border-radius:999px;padding:1px 8px;font-size:11.5px}
+.side nav button{display:flex;align-items:center;gap:11px;background:none;border:0;color:#33565a;text-align:left;padding:9px 12px;border-radius:9px;font-size:14px}
+.side nav button:hover{background:#dff2f8}.side nav button.on{background:#dff2f8;color:var(--deep);border:1px solid #9fd3e8;font-weight:700}
+.side nav .n{margin-left:auto;background:#e3eef2;border-radius:999px;padding:1px 8px;font-size:12px}
 .side nav .n.hot{background:var(--aqua2);color:#032b27;font-weight:700}
-.side h6{font-size:10px;letter-spacing:.2em;color:var(--mut);margin:26px 8px 10px}
+.side .eyebrow2{font-size:12px;letter-spacing:.2em;color:var(--mut);margin:26px 8px 10px;font-weight:700}
 .hier{display:grid;gap:2px}
-.hier button{display:flex;align-items:center;gap:9px;background:none;border:0;color:#cfe8e3;text-align:left;padding:7px 10px;border-radius:8px;font-size:13.5px}
-.hier button:hover{background:#ffffff10}.hier button.on{background:#0d4a55;color:#fff;border:1px solid #ffffff26}
+.hier button{display:flex;align-items:center;gap:9px;background:none;border:0;color:#33565a;text-align:left;padding:7px 10px;border-radius:8px;font-size:13.5px}
+.hier button:hover{background:#dff2f8}.hier button.on{background:#dff2f8;color:var(--deep);border:1px solid #9fd3e8;font-weight:700}
 .hier .dot{width:8px;height:8px;border-radius:50%;flex:none}
-.hier .chev{margin-left:auto;color:var(--mut);font-size:11px}
+.hier .chev{margin-left:auto;color:var(--mut);font-size:12px}
 .hier .root{flex-direction:column;align-items:flex-start;gap:1px}
 .hier .root small{color:var(--mut);margin-left:17px}
-.legend{margin-top:26px;font-size:12.5px;color:#bfe0da;display:grid;gap:9px;padding:0 8px}
+.legend{margin-top:26px;font-size:12.5px;color:#47665f;display:grid;gap:9px;padding:0 8px}
 .legend i{display:inline-block;width:26px;vertical-align:middle;margin-right:9px}
-.legend .dotted{border-top:2px dotted #8fc9c0}.legend .glow{border-top:2px solid var(--aqua2);box-shadow:0 0 8px var(--aqua2)}
+.legend .dotted{border-top:2px dotted #0b6e8c}.legend .glow{border-top:2px solid var(--aqua2);box-shadow:0 0 8px var(--aqua2)}
 .legend .sheetic{height:11px;width:17px;background:var(--ivory);border-radius:2px}
-.scale{margin-top:auto;border:1px solid #ffffff22;border-radius:13px;padding:15px;font-size:12.5px;color:#bfe0da}
-.scale b{color:#fff;font-weight:600}.scale .row{display:flex;justify-content:space-between;align-items:center}
-.scale .bar{height:3px;background:#ffffff26;border-radius:3px;margin:11px 0}.scale .bar i{display:block;height:100%;width:62%;background:var(--aqua2)}
+.scale{margin-top:auto;border:1px solid #c9d9d4;background:#fffdf6;border-radius:13px;padding:15px;font-size:12.5px;color:#47665f}
+.scale b{color:var(--deep);font-weight:700}.scale .row{display:flex;justify-content:space-between;align-items:center}
+.scale .bar{height:3px;background:#d7e6ea;border-radius:3px;margin:11px 0}.scale .bar i{display:block;height:100%;width:62%;background:var(--aqua2)}
 /* sea / map */
 .sea{position:relative;overflow:hidden;min-height:calc(100vh - 58px);
- background:radial-gradient(700px 420px at 55% 38%,#0d5a66 0,#07414c 45%,transparent 75%),
- radial-gradient(500px 340px at 12% 85%,#0a4a55aa,transparent 70%),
- radial-gradient(600px 400px at 92% 12%,#0a4a5588,transparent 70%),
- linear-gradient(160deg,#06333d,#04262e 60%,#03202a)}
+ background:radial-gradient(700px 420px at 55% 38%,#ffffff55 0,transparent 60%),
+ radial-gradient(500px 340px at 12% 85%,#7cc6e655,transparent 70%),
+ radial-gradient(600px 400px at 92% 12%,#8fd2ea66,transparent 70%),
+ linear-gradient(160deg,#cdeef8,#9fd9ef 55%,#82cbe9)}
 .sea:before{content:"";position:absolute;inset:0;opacity:.5;
- background:repeating-radial-gradient(ellipse 420px 240px at 30% 30%,transparent 0 46px,#19b8ad14 47px 48px),
- repeating-radial-gradient(ellipse 520px 300px at 78% 72%,transparent 0 54px,#19b8ad10 55px 56px)}
-.sealabel{position:absolute;font-family:Fraunces,serif;font-style:italic;color:#8fc9c099;font-size:16px;z-index:1}
-.depth{position:absolute;color:#8fc9c055;font-size:11px;z-index:1}
+ background:repeating-radial-gradient(ellipse 420px 240px at 30% 30%,transparent 0 46px,#0b6e8c26 47px 48px),
+ repeating-radial-gradient(ellipse 520px 300px at 78% 72%,transparent 0 54px,#0b6e8c1e 55px 56px)}
+.sealabel{position:absolute;font-family:Fraunces,serif;font-style:italic;color:#0b6e8cb3;font-size:16px;z-index:1}
+.depth{position:absolute;color:#0b6e8c99;font-size:12px;z-index:1}
 svg.routes{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-svg.routes path{fill:none;stroke:#bfe0da88;stroke-width:1.4;stroke-dasharray:2 6}
-svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filter:drop-shadow(0 0 6px #19b8ad)}
-.island{position:absolute;z-index:3;width:128px;background:linear-gradient(180deg,#fffdf7,#f6efdd);color:var(--ink);border:0;border-radius:11px;padding:13px 15px;text-align:left;box-shadow:0 18px 36px #0009,0 0 0 6px #e8dcc033,0 0 34px #d9c9a055;transition:.25s}
+svg.routes path{fill:none;stroke:#0b6e8c99;stroke-width:1.4;stroke-dasharray:2 6}
+svg.routes path.glow{stroke:#0e9bb8;stroke-width:1.8;stroke-dasharray:none;filter:drop-shadow(0 0 6px #19b8ad)}
+.island{position:absolute;z-index:3;width:128px;background:linear-gradient(180deg,#fffdf7,#f6efdd);color:var(--ink);border:0;border-radius:11px;padding:13px 15px;text-align:left;box-shadow:0 18px 36px #073b4d33,0 0 0 6px #ffffff55,0 0 34px #ffffff66;transition:.25s}
 .island:hover{transform:translateY(-4px)}
-.island.on{outline:2.5px solid var(--aqua2);box-shadow:0 18px 36px #0009,0 0 0 6px #19b8ad33,0 0 44px #19b8ad88}
+.island.on{outline:3px solid var(--aqua);box-shadow:0 18px 36px #073b4d40,0 0 0 6px #1fa8c933,0 0 44px #1fa8c966}
 .island .num{font-size:12px;color:#5b7d7a;display:flex;justify-content:space-between}
 .island .num span{font-size:16px;color:var(--aqua)}
 .island b{font-family:Fraunces,serif;font-weight:600;font-size:19px;color:#0a4450;display:block;margin:5px 0 2px}
-.island small{color:#6d8582;font-size:11.5px;display:block}
-.island .meta{margin-top:9px;font-size:11px;color:#5b7d7a}
+.island small{color:#6d8582;font-size:12px;display:block}
+.island .meta{margin-top:9px;font-size:12px;color:#5b7d7a}
 .island .meta i{color:#159a6b;font-style:normal}.island .meta .warn{color:#c98a2d}
 .island.center{width:152px;text-align:center;padding:18px 16px}
 .island.center b{font-size:22px}.island.center .prog{height:4px;background:#e3ded0;border-radius:4px;margin:11px 0 7px;overflow:hidden}
 .island.center .prog i{display:block;height:100%;width:66%;background:var(--aqua)}
-.chip{position:absolute;z-index:4;background:#06333de8;border:1.5px solid #2fe8d4;color:#eafffb;border-radius:13px;padding:10px 16px;text-align:left;box-shadow:0 0 26px #19b8ad66}
-.chip:hover{background:#0a4a55}
+.chip{position:absolute;z-index:4;background:#fffdf6f2;border:1.5px solid var(--aqua);color:var(--deep);border-radius:13px;padding:10px 16px;text-align:left;box-shadow:0 0 26px #19b8ad66}
+.chip:hover{background:#eef8fc}
 .chip .mono{font-family:"JetBrains Mono",monospace;font-size:14.5px}
-.chip small{display:block;color:#8fe6da;font-size:11px;margin-top:2px}
-.minichip{position:absolute;z-index:2;background:#fdfaf2;color:var(--ink);border-radius:7px;padding:4px 10px;font-size:11px;font-weight:600;box-shadow:0 8px 18px #0007}
+.chip small{display:block;color:#0b6e8c;font-size:12px;margin-top:2px}
+.minichip{position:absolute;z-index:2;background:#fdfaf2;color:var(--ink);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 8px 18px #0007}
 .zoom{position:absolute;right:18px;top:120px;z-index:6;display:grid;gap:8px}
-.zoom button{width:38px;height:38px;border-radius:10px;background:#06333de8;border:1px solid #ffffff33;color:#fff;font-size:16px}
+.zoom button{width:38px;height:38px;border-radius:10px;background:#fffdf6ee;border:1px solid #c9d9d4;color:var(--deep);font-size:16px}
 .zoom .reset{width:auto;padding:0 13px;font-size:12px}
-.compass{position:absolute;right:52px;bottom:190px;z-index:1;color:#8fc9c0aa;font-family:Fraunces,serif;font-size:34px;text-align:center;line-height:1}
-.mapnote{position:absolute;right:280px;bottom:238px;z-index:2;background:#04262ecc;border:1px solid #ffffff2b;border-radius:999px;padding:6px 15px;font-size:11.5px;color:#cfe8e3}
+.compass{position:absolute;right:52px;bottom:190px;z-index:1;color:#0b6e8caa;font-family:Fraunces,serif;font-size:34px;text-align:center;line-height:1}
+.mapnote{position:absolute;right:280px;bottom:238px;z-index:2;background:#fffdf6e6;border:1px solid #c9d9d4;border-radius:999px;padding:6px 15px;font-size:12px;color:#33565a}
 /* A4 sheet */
-.sheet{position:absolute;left:120px;bottom:26px;z-index:7;width:472px;max-width:44vw;background:linear-gradient(180deg,#fffdf7,#fdf6e7);color:var(--ink);border-radius:15px;padding:24px 30px 18px;box-shadow:0 34px 70px #000c,0 0 0 8px #e8dcc02b,0 0 60px #d9c9a04d}
-.sheet .shead{display:flex;justify-content:space-between;font-size:11.5px;color:#6d8582}
-.sheet .sync{font-size:11px;color:#0a7d6b;margin-top:7px}
+.sheet{position:absolute;left:120px;bottom:26px;z-index:7;width:472px;max-width:44vw;background:linear-gradient(180deg,#fffdf7,#fdf6e7);color:var(--ink);border-radius:15px;padding:24px 30px 18px;box-shadow:0 34px 70px #073b4d40,0 0 0 8px #ffffff40,0 0 60px #ffffff55}
+.sheet .shead{display:flex;justify-content:space-between;font-size:12px;color:#6d8582}
+.sheet .sync{font-size:12px;color:#0a7d6b;margin-top:7px}
 .sheet h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:37px;line-height:1.14;color:#0a4450;margin:14px 0 12px}
 .sheet h1 u{text-decoration-color:var(--aqua2);text-underline-offset:5px}
 .sheet p{font-size:13.5px;line-height:1.6;color:#2c4a4a;margin:0 0 16px}
-.sheet .meta{display:flex;gap:20px;font-size:11.5px;color:#6d8582;border-bottom:1px solid #e3ded0;padding-bottom:13px}
+.sheet .meta{display:flex;gap:20px;font-size:12px;color:#6d8582;border-bottom:1px solid #e3ded0;padding-bottom:13px}
 .sheet .meta b{color:var(--ink)}
-.sheet h6{font-size:11px;color:#6d8582;margin:15px 0 6px;font-weight:500}
+.sheet h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6d8582;margin:15px 0 6px;font-weight:700;font-family:Inter}
 .sheet .rows{display:grid}
 .sheet .rows button{display:flex;gap:16px;align-items:center;background:none;border:0;text-align:left;padding:10px 12px;border-radius:9px;font-size:13.5px;color:var(--ink)}
 .sheet .rows button:hover{background:#f2efe2}.sheet .rows button.on{background:#dff2ec}
@@ -96,26 +97,26 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
 .sheet .wave{height:92px;border-radius:10px;background:linear-gradient(160deg,#e2f2ee,#bfe3d8);display:grid;place-items:center;font-size:52px;color:var(--aqua)}
 .sheet .photo{height:92px;border-radius:10px;background:linear-gradient(180deg,#9fc6c2,#2c6b74 60%,#0a4450);position:relative;overflow:hidden}
 .sheet .photo:after{content:"";position:absolute;inset:auto -10% -38% 30%;height:80%;background:radial-gradient(ellipse at center,#e8dcc0,#8a7a52 65%,transparent 72%);border-radius:50%}
-.sheet .cap{font-size:12px;margin-top:8px}.sheet .cap a{color:#0a7d8a;text-decoration:none;font-weight:600;font-size:11.5px}
-.sheet .sfoot{display:flex;justify-content:space-between;font-size:11px;color:#6d8582;border-top:1px solid #e3ded0;margin-top:15px;padding-top:12px}
+.sheet .cap{font-size:12px;margin-top:8px}.sheet .cap a{color:#0a7d8a;text-decoration:none;font-weight:600;font-size:12px}
+.sheet .sfoot{display:flex;justify-content:space-between;font-size:12px;color:#6d8582;border-top:1px solid #e3ded0;margin-top:15px;padding-top:12px}
 /* waiting panel */
-.waiting{position:absolute;right:18px;top:18px;z-index:8;width:398px;max-width:38vw;background:#06333df2;border:1px solid #ffffff2e;border-radius:17px;padding:19px 20px 13px;box-shadow:0 26px 55px #000a;backdrop-filter:blur(6px)}
+.waiting{position:absolute;right:18px;top:18px;z-index:8;width:398px;max-width:38vw;background:#fffdf6f5;border:1px solid #c9d9d4;border-radius:17px;padding:19px 20px 13px;box-shadow:0 26px 55px #073b4d33;backdrop-filter:blur(6px)}
 .waiting .whead{display:flex;align-items:center;gap:12px}
 .waiting .wic{width:34px;height:34px;border-radius:9px;background:var(--aqua);display:grid;place-items:center;color:#fff;font-weight:800}
-.waiting h2{font-family:Fraunces,serif;font-weight:500;font-size:21px;margin:0;color:#fff}
-.waiting .whead small{display:block;font-family:Inter;font-size:11.5px;color:var(--mut)}
-.waiting .viewall{margin-left:auto;background:none;border:0;color:#cfe8e3;font-size:12.5px;font-weight:600}
-.appr{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff1a}
+.waiting h2{font-family:Fraunces,serif;font-weight:500;font-size:21px;margin:0;color:var(--deep)}
+.waiting .whead small{display:block;font-family:Inter;font-size:12px;color:var(--mut)}
+.waiting .viewall{margin-left:auto;background:none;border:0;color:var(--aqua);font-size:12.5px;font-weight:600}
+.appr{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid #e3ded0}
 .appr .thumb{width:52px;height:52px;border-radius:9px;flex:none;background:linear-gradient(160deg,#7fb8b4,#0a4450 70%)}
-.appr b{font-size:13.5px;color:#fff;display:block}
-.appr small{color:var(--mut);font-size:11.5px;display:block;line-height:1.5}
+.appr b{font-size:13.5px;color:var(--deep);display:block}
+.appr small{color:var(--mut);font-size:12px;display:block;line-height:1.5}
 .appr .btns{margin-left:auto;display:flex;gap:7px;flex:none}
-.appr .ok{background:var(--ivory);border:0;color:var(--ink);border-radius:8px;padding:7px 13px;font-weight:700;font-size:12.5px}
-.appr .rev{background:none;border:1px solid #ffffff44;color:#fff;border-radius:8px;padding:7px 13px;font-size:12.5px}
+.appr .ok{background:var(--aqua);border:0;color:#fff;border-radius:8px;padding:7px 13px;font-weight:700;font-size:12.5px}
+.appr .rev{background:none;border:1px solid #b9cfc9;color:var(--deep);border-radius:8px;padding:7px 13px;font-size:12.5px}
 .appr.done{opacity:.55}.appr.done .ok{background:#159a6b;color:#fff}
-.waiting .wfoot{font-size:11.5px;color:var(--mut);padding-top:11px}
+.waiting .wfoot{font-size:12px;color:var(--mut);padding-top:11px}
 /* token editor */
-.editor{position:absolute;z-index:12;width:330px;background:var(--paper);color:var(--ink);border-radius:15px;padding:19px;box-shadow:0 30px 60px #000b;display:none}
+.editor{position:absolute;z-index:12;width:min(330px,calc(100vw - 28px));background:var(--paper);color:var(--ink);border-radius:15px;padding:19px;box-shadow:0 30px 60px #073b4d55;display:none}
 .editor.show{display:block}
 .editor h3{font-family:Fraunces,serif;font-style:italic;font-weight:500;margin:0 0 4px;color:#0a4450;font-size:21px}
 .editor p{font-size:12.5px;color:#6d8582;margin:0 0 13px}
@@ -124,47 +125,98 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
 .editor .apply{flex:1;background:#0a7d8a;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700}
 .editor .cancel{background:#fff;border:1px solid #d8d2c2;border-radius:10px;padding:12px 17px}
 /* Wally */
-.wally{position:absolute;right:330px;bottom:0;z-index:9;width:600px;max-width:52vw;background:linear-gradient(180deg,#0a4a55f5,#06333df5);border:1.5px dashed #5fd8c899;border-bottom:0;border-radius:24px 24px 0 0;padding:17px 22px 15px;box-shadow:0 -16px 46px #0009}
+.wally{position:absolute;right:330px;bottom:0;z-index:9;width:600px;max-width:52vw;background:#fffdf6f5;border:1.5px dashed #7db8d8;border-bottom:0;border-radius:24px 24px 0 0;padding:17px 22px 15px;box-shadow:0 -16px 46px #073b4d33}
 .wally .whead{display:flex;align-items:center;gap:13px}
 .wally .orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fff4,#5fd8c8 55%,#0e8a94);display:grid;place-items:center;font-size:23px;color:#05303a}
-.wally b{color:#fff}.wally .agent{border:1px solid #ffffff3d;border-radius:6px;padding:1px 7px;font-size:10.5px;color:#bfe0da;margin-left:7px}
-.wally .whead small{display:block;color:var(--mut);font-size:11.5px}
-.wally .online{margin-left:auto;color:#4fe3b0;font-size:12px}
-.wally .msg{background:#ffffff10;border:1px solid #ffffff22;border-radius:13px;padding:12px 15px;font-size:13.5px;line-height:1.55;margin-top:13px}
-.wally .draft{background:#0a3d33;color:#7fe8c3;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.wally b{color:var(--deep)}.wally .agent{border:1px solid #b9cfc9;border-radius:6px;padding:1px 7px;font-size:12px;color:#47665f;margin-left:7px}
+.wally .whead small{display:block;color:var(--mut);font-size:12px}
+.wally .online{margin-left:auto;color:#0a7d6b;font-size:12px}
+.wally .msg{background:#eef8fc;border:1px solid #c9d9d4;border-radius:13px;padding:12px 15px;font-size:13.5px;line-height:1.55;margin-top:13px}
+.wally .draft{background:#dff2f8;color:#0b6e8c;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .wally .chips{display:flex;gap:8px;margin-top:12px;align-items:center}
-.wally .chips button{background:#ffffff12;border:1px solid #ffffff2e;color:#eaf6f3;border-radius:999px;padding:7px 14px;font-size:12.5px}
-.wally .chips span{margin-left:auto;font-size:11px;color:var(--mut)}
+.wally .chips button{background:#fff;border:1px solid #c9d9d4;color:var(--deep);border-radius:999px;padding:7px 14px;font-size:12.5px}
+.wally .chips span{margin-left:auto;font-size:12px;color:var(--mut)}
 .wally form{display:flex;gap:9px;margin-top:12px}
-.wally input{flex:1;background:#ffffff10;border:1px solid #ffffff2e;border-radius:999px;padding:11px 17px;color:#fff;font:inherit;outline:none}
+.wally input{flex:1;background:#fff;border:1px solid #c9d9d4;border-radius:999px;padding:11px 17px;color:var(--ink);font:inherit}
 .wally input::placeholder{color:var(--mut)}
 .wally .send{width:43px;height:43px;border-radius:50%;border:0;background:var(--aqua2);color:#032b27;font-size:18px;font-weight:700}
 .flash{animation:flash 1.1s}@keyframes flash{0%{background:#8fe6c8;box-shadow:0 0 0 5px #8fe6c866;border-radius:5px}100%{}}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#eafffb;color:#05303a;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px #0008;opacity:0;transition:.4s;z-index:40;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--deep);color:#eafffb;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px #0008;opacity:0;transition:.4s;z-index:40;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shelf{display:grid;gap:7px;margin:4px 0 6px}
+.shelf button{border:1px solid #c9d9d4;background:#fffdf6;border-left:6px solid #8fd2ea;border-radius:4px 10px 10px 4px;padding:9px 11px;text-align:left;font-size:13px;color:#33565a}
+.shelf button.on{border-left-color:var(--aqua);font-weight:700;color:var(--deep);background:#eef8fc}
+.shelf small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.inspector{border-top:1px dashed #b9cfc9;margin-top:12px;padding-top:12px;font-size:13px;line-height:1.65;color:#33565a}
+.inspector b{color:var(--deep)}.inspector .tok{font-family:"JetBrains Mono",monospace;color:var(--aqua)}
+.searchwrap{position:relative}
+.search input{flex:1;background:none;border:0;color:#fff;font:inherit;min-width:0}
+.search input::placeholder{color:#a9d4cc}
+.results{position:absolute;right:0;top:calc(100% + 8px);width:340px;background:#fffdf6;border:1px solid #c9d9d4;border-radius:14px;box-shadow:0 24px 55px #073b4d40;padding:8px;display:none;z-index:50;color:var(--ink)}
+.results.open{display:block}
+.results button{display:flex;width:100%;gap:10px;background:none;border:0;text-align:left;padding:10px;border-radius:9px;font-size:13.5px;color:var(--ink)}
+.results button:hover{background:#dff2f8}.results .route{margin-left:auto;color:var(--mut);font-size:12px}
+.island .bar{height:5px;background:#e3ded0;border-radius:99px;overflow:hidden;margin-top:8px}
+.island .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua2),var(--aqua))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1250px){.sheet{left:24px}.wally{right:24px}.waiting{width:340px}.search{display:none}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:none}.sheet,.waiting,.wally{position:static;max-width:none;width:auto;margin:14px}.sea{padding-bottom:20px}.island,.chip,.minichip{display:none}}
-</style></head><body>
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:none}.sheet,.waiting,.wally{position:static;max-width:none;width:auto;margin:14px}.sea{padding:14px 0 20px}
+ .routes,.sealabel,.depth,.minichip,.compass,.mapnote,.zoom{display:none}
+ #islands{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+ .island{position:static;width:auto}.island.center{grid-column:1/-1}
+ .chip{position:static;display:block;margin:12px 14px 0;width:calc(100% - 28px)}
+ .modes{display:none}.crumbs .tag{display:none}}
+
+/* octavos steals: a11y + mobile bottom nav + enumerated ripple + Waiting tab */
+:focus-visible{outline:3px solid #f2b705!important;outline-offset:2px!important}
+small{font-size:12px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:#073b4d;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.waiting-tab{border:1px solid #ffffff44;background:#ffffff14;color:inherit;border-radius:999px;padding:9px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.waiting-tab .n,.bottomnav .n{background:#f2b705;color:#073b4d;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;padding:0 6px}
+.ripple-enum{margin:12px 0;padding:12px 14px;background:#fffdf6;border:1px solid #b9d4e6;border-radius:12px;color:#123a4a;font-size:13px}
+.ripple-enum b{display:block;margin-bottom:6px}
+.ripple-enum ol{margin:0;padding-left:22px;line-height:1.65}
+.bottomnav{display:none}
+@media(max-width:820px){
+ body{padding-bottom:82px}
+ .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:120;background:#073b4df2;color:#eafff8;border:1px solid #ffffff33;border-radius:18px;padding:8px;gap:4px;box-shadow:0 18px 44px #0007;backdrop-filter:blur(8px)}
+ .bottomnav button{flex:1;min-height:52px;border:0;background:transparent;color:inherit;border-radius:12px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+ .bottomnav button[aria-current="page"]{background:#ffffff22}
+ .bottomnav .ic{font-size:18px;line-height:1}
+ #toast,.toast{bottom:96px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><a class="skip" href="#mainContent">Skip to book</a>
 <header class="top">
  <div class="brand"><span class="mark">≈</span><b>Aqua Book</b></div><span class="tag">Living project book</span>
- <nav class="crumbs"><span data-bind="brandName">Northwind</span> — Rebrand <span>›</span><span class="on">▦ Archipelago map</span><span class="tag">Concept d-02</span></nav>
- <div class="modes"><button class="on">✦ Map</button><button data-mode="List">List</button><button data-mode="Timeline">Timeline</button></div>
- <div class="search">⌕ Search book, nodes, artifacts… <span class="kbd">⌘K</span></div>
+ <nav class="crumbs" aria-label="Breadcrumb"><span data-bind="brandName">Northwind</span> — Rebrand <span>›</span><span class="on">▦ Archipelago map</span><span class="tag">Concept d-02</span></nav>
+ <div class="modes" role="group" aria-label="View mode"><button class="on" aria-pressed="true">✦ Map</button><button aria-pressed="false" data-mode="List" aria-pressed="false">List</button><button aria-pressed="false" data-mode="Timeline" aria-pressed="false">Timeline</button></div>
+ <button class="waiting-tab" data-bottomnav data-target=".waiting" aria-controls="waitingPanel" aria-expanded="false">▭ Waiting <span class="n" data-wait-badge>3</span></button><span class="searchwrap"><label class="search">⌕ <input id="searchInp" placeholder="Search book, nodes, artifacts…" aria-label="Search this book" aria-expanded="false"> <span class="kbd">⌘K</span></label><span class="results" data-results role="listbox" aria-label="Search results"></span></span>
  <span>🔔</span><button class="share" id="shareBtn">⇪ Share</button>
  <button class="publish" id="publishBtn">Publish book →</button>
 </header>
 <div class="layout">
- <aside class="side">
-  <nav>
+ <aside class="side" aria-label="Book navigation">
+  <p class="eyebrow2" style="margin-top:0">LIBRARY · ORGANIZATION</p>
+  <div class="shelf" role="group" aria-label="Books in this organization">
+   <button class="on" data-book="Northwind — Rebrand">Northwind — Rebrand<small>8 pillars · 24 nodes · open</small></button>
+   <button data-book="Harbor House">Harbor House<small>6 pillars · 18 nodes</small></button>
+   <button data-book="Orange Yachts">Orange Yachts<small>5 pillars · 14 nodes</small></button>
+  </div>
+  <nav aria-label="Book">
    <button data-nav="Overview">⌂ Overview</button>
-   <button class="on">▦ Archipelago</button>
+   <button class="on" aria-current="page">▦ Archipelago</button>
    <button data-nav="Pillars">⧉ Pillars <span class="n">8</span></button>
    <button data-nav="Nodes">⌘ Nodes <span class="n">24</span></button>
    <button data-nav="Artifacts">🔗 Artifacts <span class="n">12</span></button>
    <button data-nav="Approvals">✓ Approvals <span class="n hot" id="apprCount">3</span></button>
    <button data-nav="Activity">◷ Activity</button>
   </nav>
-  <h6>PROJECT HIERARCHY</h6>
+  <p class="eyebrow2">PROJECT HIERARCHY</p>
   <div class="hier" id="hier">
    <button class="root" data-pillar="Project"><span><span class="dot" style="background:#bfe0da;display:inline-block"></span> Project</span><small><span data-bind="brandName">Northwind</span> — Rebrand</small></button>
   </div>
@@ -177,7 +229,7 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
    <div class="bar"><i></i></div><span>12 nodes on this view</span></div>
  </aside>
 
- <main class="sea" id="sea">
+ <main class="sea" id="mainContent"><h1 class="sr">Archipelago map — Northwind rebrand, The Project Sea</h1>
   <svg class="routes" viewBox="0 0 1400 900" preserveAspectRatio="none">
    <path d="M700 360 L420 250 M700 360 L600 190 M700 360 L850 175 M700 360 L985 230 M700 360 L1180 400 M700 360 L1030 540 M700 360 L900 660 M700 360 L780 640"/>
    <path class="glow" d="M700 330 C640 240 660 170 700 120"/>
@@ -205,23 +257,24 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
   <button class="chip" id="chipName" style="left:38%;top:7%"><span class="mono">🔗 $brand.name</span><small>Synced · 6 sheets — click to edit</small></button>
   <button class="chip" id="chipPitch" style="left:35.5%;top:59%"><span class="mono">❝ $brand.pitch</span><small>Synced · 4 sheets — click to edit</small></button>
 
-  <div class="zoom"><button id="zin">＋</button><button id="zout">−</button><button>◎</button><button>⧉</button><button class="reset" id="zreset">Reset view</button></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">＋</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" class="reset">Reset view</button></div>
   <div class="compass">✦<br><small style="font-size:13px">W&nbsp;&nbsp;&nbsp;E<br>S</small></div>
   <div class="mapnote">Dotted = hierarchy · Glowing = synced artifact</div>
 
-  <section class="sheet">
+  <section class="sheet" aria-label="A4 sheet">
    <div class="shead"><span><b id="sheetCrumb">03&nbsp; Brand</b> · A4 Sheet</span><span>⤢&nbsp; 🔗&nbsp; ⋯</span></div>
    <div class="sync">≈ Last synced <span id="sheetSync">4 min ago</span></div>
-   <h1><span data-bind="brandName">Northwind</span>, reimagined<br>for the <u>long tide</u>.</h1>
+   <h2 style="font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:37px;line-height:1.14;color:#0a4450;margin:14px 0 12px;text-transform:none;letter-spacing:0"><span data-bind="brandName">Northwind</span>, reimagined<br>for the <u>long tide</u>.</h2>
    <p data-bind="pitch">A living book for the rebrand — one place where every decision, voice and artifact stays in sync.</p>
    <div class="meta"><span>◉ Owner&nbsp; <b>Maya Chen</b></span><span>Status&nbsp; <b>In progress</b></span><span>Updated&nbsp; <b>Today, 09:42</b></span></div>
-   <h6>On this sheet</h6>
+   <h2>On this sheet</h2>
    <div class="rows" id="sheetRows">
     <button><span>1</span> Brand promise <span class="dot"></span>⌄</button>
     <button><span>2</span> Voice in practice <span class="dot"></span>⌄</button>
     <button class="on"><span>3</span> Logo &amp; system <span class="dot"></span>⌄</button>
     <button><span>4</span> Example pages <span class="dot"></span>⌄</button>
    </div>
+   <div class="ripple-enum" id="ripplePreview" aria-live="polite"><b>Ripple preview — $brand.name flows to 6 places:</b><ol><li>03 Brand — sheet headline</li><li>01 Vision — standfirst</li><li>02 Strategy — cover</li><li>Pitch deck — slide 03</li><li>Website — hero</li><li>Website — footer</li></ol></div>
    <div class="assets">
     <div><div class="wave">≈</div></div>
     <div><div class="photo"></div><div class="cap"><span data-bind="brandName">Northwind</span> mark — primary<br><a href="#" id="allAssets">View all 6 assets →</a></div></div>
@@ -229,17 +282,18 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
    <div class="sfoot"><span>Aqua Book · Sheet 03.2</span><span>● ○ ○ ○&nbsp;&nbsp; Page 1 of 4&nbsp; ⋯</span></div>
   </section>
 
-  <section class="waiting">
+  <section class="waiting" id="waitingPanel" aria-label="Waiting for you">
    <div class="whead"><span class="wic">✓</span>
     <div><h2>Waiting for you</h2><small id="waitSub">3 approvals need your eye</small></div>
     <button class="viewall" id="viewAll">View all →</button></div>
    <div id="approvals"></div>
-   <div class="wfoot">● Approvals sync to sheets instantly</div>
+   <div class="inspector" data-inspector aria-live="polite"></div>
+   <div class="wfoot">● Approvals sync to sheets instantly · no forks, no stale copies</div>
   </section>
 
-  <div class="editor" id="editor">
+  <div class="editor" id="editor" role="dialog" aria-labelledby="edTitle">
    <h3 id="edTitle">$brand.name</h3><p id="edHint">Edit once — it ripples to every synced sheet.</p>
-   <input id="edInput"><div class="row"><button class="apply" id="edApply">Apply &amp; sync</button><button class="cancel" id="edCancel">Cancel</button></div>
+   <label for="edInput" style="font-size:12px;font-weight:700;color:var(--aqua)">NEW VALUE</label><input id="edInput"><div class="row"><button class="apply" id="edApply">Apply &amp; sync</button><button class="cancel" id="edCancel">Cancel</button></div>
   </div>
 
   <div class="wally">
@@ -248,34 +302,34 @@ svg.routes path.glow{stroke:#2fe8d4;stroke-width:1.8;stroke-dasharray:none;filte
     <span class="online">● Online</span><span>—</span></div>
    <div class="msg" id="wallyMsg">I found 2 sheets using $brand.name — want me to update the pitch on the large sheet? <span class="draft">● Draft ready</span></div>
    <div class="chips"><button data-chip="diff">Show diff</button><button data-chip="apply">Apply to 4 sheets</button><button data-chip="explain">Explain sync</button><span>⌘ + Enter to send</span></div>
-   <form id="askForm"><input id="askInput" placeholder="Ask Wally anything about this book…"><span style="align-self:center">📎 🎙</span><button class="send" type="submit">↑</button></form>
+   <form id="askForm"><label class="sr-only" for="askInput">Ask Wally</label><input id="askInput" placeholder="Ask Wally anything about this book…" aria-label="Ask Wally"><span style="align-self:center">📎 🎙</span><button class="send" type="submit" aria-label="Send to Wally">↑</button></form>
   </div>
  </main>
 </div>
-<div class="toast" id="toast"></div>
+<nav class="bottomnav" aria-label="Mobile"><button data-bottomnav data-target="#mainContent"><span class="ic" aria-hidden="true">⌖</span>Map</button><button data-bottomnav data-target=".sheet"><span class="ic" aria-hidden="true">▤</span>Book</button><button data-bottomnav data-target=".waiting" aria-controls="waitingPanel" aria-expanded="false"><span class="ic" aria-hidden="true">▭</span>Waiting<span class="n" data-wait-badge>3</span></button><button data-bottomnav data-target=".wally"><span class="ic" aria-hidden="true">≈</span>Wally</button></nav><div class="toast" id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s);let t;
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),3400)}
 const pillars=[
- {n:'01',name:'Vision',sub:'Why we exist',meta:'<i>●</i> 3 nodes&nbsp; <i>●</i> Synced',icon:'◎',x:'17%',y:'20%',c:'#19b8ad'},
- {n:'02',name:'Strategy',sub:'Where we play',meta:'<i>●</i> 3 nodes',icon:'✦',x:'30%',y:'12%',c:'#5b8def'},
- {n:'03',name:'Brand',sub:'How we look & sound',meta:'<i>●</i> 4 nodes',icon:'💧',x:'45.5%',y:'10.5%',c:'#19b8ad'},
- {n:'04',name:'Product',sub:'What we build',meta:'<i>●</i> 3 nodes',icon:'⬡',x:'55%',y:'17%',c:'#a8c686'},
- {n:'05',name:'Audience',sub:"Who it's for",meta:'<i>●</i> 2 nodes',icon:'⚥',x:'68.5%',y:'37%',c:'#e0b45c'},
- {n:'06',name:'Content',sub:'What we say',meta:'<i>●</i> 3 nodes',icon:'✎',x:'60.5%',y:'48.5%',c:'#e07a5f'},
- {n:'07',name:'Roadmap',sub:'When & how',meta:'<span class="warn">●</span> 3 nodes · In review',icon:'⚑',x:'52.5%',y:'58%',c:'#b39ddb'},
- {n:'08',name:'Proof & Ops',sub:'Evidence & running',meta:'<i>●</i> 3 nodes',icon:'⛨',x:'44%',y:'65%',c:'#7fd8cc'}];
+ {n:'01',name:'Vision',sub:'Why we exist',meta:'<i>●</i> 3 nodes&nbsp; <i>●</i> Synced',pct:92,icon:'◎',x:'17%',y:'20%',c:'#19b8ad'},
+ {n:'02',name:'Strategy',sub:'Where we play',meta:'<i>●</i> 3 nodes',pct:78,icon:'✦',x:'30%',y:'12%',c:'#5b8def'},
+ {n:'03',name:'Brand',sub:'How we look & sound',meta:'<i>●</i> 4 nodes',pct:71,icon:'💧',x:'45.5%',y:'10.5%',c:'#19b8ad'},
+ {n:'04',name:'Product',sub:'What we build',meta:'<i>●</i> 3 nodes',pct:64,icon:'⬡',x:'55%',y:'17%',c:'#a8c686'},
+ {n:'05',name:'Audience',sub:"Who it's for",meta:'<i>●</i> 2 nodes',pct:58,icon:'⚥',x:'68.5%',y:'37%',c:'#e0b45c'},
+ {n:'06',name:'Content',sub:'What we say',meta:'<i>●</i> 3 nodes',pct:66,icon:'✎',x:'60.5%',y:'48.5%',c:'#e07a5f'},
+ {n:'07',name:'Roadmap',sub:'When & how',meta:'<span class="warn">●</span> 3 nodes · In review',pct:46,icon:'⚑',x:'52.5%',y:'58%',c:'#b39ddb'},
+ {n:'08',name:'Proof & Ops',sub:'Evidence & running',meta:'<i>●</i> 3 nodes',pct:83,icon:'⛨',x:'44%',y:'65%',c:'#7fd8cc'}];
 const islands=$('#islands'),hier=$('#hier');
 function selectPillar(p){
-  document.querySelectorAll('.island').forEach(el=>el.classList.toggle('on',el.dataset.name===p.name));
-  document.querySelectorAll('#hier button[data-pillar]').forEach(el=>el.classList.toggle('on',el.dataset.pillar===p.name));
+  document.querySelectorAll('.island').forEach(el=>{el.classList.toggle('on',el.dataset.name===p.name);el.setAttribute('aria-pressed',el.dataset.name===p.name?'true':'false')});
+  document.querySelectorAll('#hier button[data-pillar]').forEach(el=>{el.classList.toggle('on',el.dataset.pillar===p.name);el.setAttribute('aria-current',el.dataset.pillar===p.name?'page':'false')});
   $('#sheetCrumb').textContent=p.n+'  '+p.name;
   toast('Hierarchy → '+p.n+' '+p.name+' — sheet opened on the archipelago.');
 }
 pillars.forEach(p=>{
   const b=document.createElement('button');b.className='island'+(p.name==='Brand'?' on':'');b.dataset.name=p.name;
   b.style.left=p.x;b.style.top=p.y;
-  b.innerHTML=`<span class="num">${p.n}<span>${p.icon}</span></span><b>${p.name}</b><small>${p.sub}</small><div class="meta">${p.meta}</div>`;
+  b.setAttribute('aria-pressed',p.name==='Brand'?'true':'false');b.innerHTML=`<span class="num">${p.n}<span>${p.icon}</span></span><b>${p.name}</b><small>${p.sub}</small><div class="meta">${p.meta} · ${p.pct}%</div><span class="bar"><i style="width:${p.pct}%"></i></span>`;
   b.onclick=()=>selectPillar(p);islands.appendChild(b);
   const h=document.createElement('button');h.dataset.pillar=p.name;if(p.name==='Brand')h.className='on';
   h.innerHTML=`<span class="dot" style="background:${p.c}"></span> ${p.n}&nbsp; ${p.name} <span class="chev">⌄</span>`;
@@ -288,39 +342,42 @@ islands.appendChild(center);
 /* synced $artifact propagation */
 const tokens={brandName:{label:'$brand.name',value:'Northwind',sheets:6,hint:'Edit once — it ripples to 6 synced sheets.'},
  pitch:{label:'$brand.pitch',value:'A living book for the rebrand — one place where every decision, voice and artifact stays in sync.',sheets:4,hint:'Edit once — it ripples to 4 synced sheets.'}};
-let editing=null;
+let editing=null,lastAnchor=null;
 function propagate(key){
   document.querySelectorAll(`[data-bind="${key}"]`).forEach(el=>{el.textContent=tokens[key].value;
     el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
   $('#sheetSync').textContent='just now';
 }
 function openEditor(key,anchor){
-  editing=key;const ed=$('#editor'),sea=$('#sea').getBoundingClientRect(),a=anchor.getBoundingClientRect();
+  editing=key;const ed=$('#editor'),sea=$('#mainContent').getBoundingClientRect(),a=anchor.getBoundingClientRect();
   $('#edTitle').textContent=tokens[key].label;$('#edHint').textContent=tokens[key].hint;
   $('#edInput').value=tokens[key].value;
-  ed.style.left=Math.min(a.left-sea.left,sea.width-350)+'px';ed.style.top=(a.bottom-sea.top+12)+'px';
+  ed.style.left=Math.max(14,Math.min(a.left-sea.left,sea.width-350))+'px';
+  ed.style.top=Math.max(14,Math.min(a.bottom-sea.top+12,sea.height-260))+'px';
+  lastAnchor=anchor;showInspector(key);
   ed.classList.add('show');$('#edInput').focus();$('#edInput').select();
 }
 $('#chipName').onclick=e=>openEditor('brandName',e.currentTarget);
 $('#chipPitch').onclick=e=>openEditor('pitch',e.currentTarget);
-$('#edCancel').onclick=()=>$('#editor').classList.remove('show');
+function closeEditor(){$('#editor').classList.remove('show');lastAnchor?.focus()}
+$('#edCancel').onclick=closeEditor;
 $('#edApply').onclick=()=>{
   tokens[editing].value=$('#edInput').value.trim()||tokens[editing].value;
   propagate(editing);$('#editor').classList.remove('show');
-  $('#wallyMsg').innerHTML=`Synced <b>${tokens[editing].label}</b> to ${tokens[editing].sheets} sheets — the glowing routes carried it across the archipelago.`;
+  $('#wallyMsg').textContent='Synced '+tokens[editing].label+' to '+tokens[editing].sheets+' sheets — the glowing routes carried it across the archipelago. No forks, no stale copies.';
   toast(`${tokens[editing].label} → “${tokens[editing].value}” synced to ${tokens[editing].sheets} sheets.`);
 };
 $('#edInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#edApply').click()});
 /* Waiting for you */
 const approvals=[
- {title:'Brand promise update',meta:'03 Brand · $brand.pitch',by:'Maya proposed · 12 min ago'},
- {title:'Roadmap — Q3 scope',meta:'07 Roadmap · 3 nodes',by:'Jon proposed · 1h ago'},
- {title:'Logo system v2',meta:'03 Brand · $brand.name',by:'Aqua · AI draft · 3h ago'}];
+ {title:'Brand promise update',meta:'03 Brand · $brand.pitch',by:'Maya proposed · 12 min ago',cons:'Approving ripples $brand.pitch to 4 sheets.'},
+ {title:'Roadmap — Q3 scope',meta:'07 Roadmap · 3 nodes',by:'Jon proposed · 1h ago',cons:'Approving locks Q3 scope on Roadmap + Proof & Ops.'},
+ {title:'Logo system v2',meta:'03 Brand · $brand.name',by:'Aqua · AI draft · 3h ago',cons:'Approving ripples the mark to cover, pitch footer and website header.'}];
 let pending=approvals.length;
 const box=$('#approvals');
 approvals.forEach(a=>{
   const d=document.createElement('div');d.className='appr';
-  d.innerHTML=`<span class="thumb"></span><div><b>${a.title}</b><small>${a.meta}</small><small>${a.by}</small></div>
+  d.innerHTML=`<span class="thumb"></span><div><b>${a.title}</b><small>${a.meta}</small><small>${a.cons}</small><small>${a.by}</small></div>
    <span class="btns"><button class="ok">Approve</button><button class="rev">Review</button></span>`;
   d.querySelector('.ok').onclick=e=>{
     if(d.classList.contains('done'))return;d.classList.add('done');e.target.textContent='✓ Done';
@@ -342,7 +399,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>toast(b.datase
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>toast(b.dataset.nav+' — hierarchy and artifacts stay one click away.'));
 $('#shareBtn').onclick=()=>toast('Share link copied — the map opens read-only for guests.');
 $('#publishBtn').onclick=()=>toast(pending?'Publish held: '+pending+' approvals still waiting for you.':'Book published — all 24 nodes in sync.');
-let zoom=1;const sea=$('#sea');
+let zoom=1;const sea=$('#mainContent');
 function setZoom(z){zoom=Math.max(.8,Math.min(1.25,z));islands.style.transform=`scale(${zoom})`;islands.style.transformOrigin='55% 40%'}
 $('#zin').onclick=()=>setZoom(zoom+.08);$('#zout').onclick=()=>setZoom(zoom-.08);$('#zreset').onclick=()=>setZoom(1);
 const replies={diff:'Diff: pitch tightened to one sentence; “long tide” kept as the anchor line.',
@@ -350,7 +407,49 @@ const replies={diff:'Diff: pitch tightened to one sentence; “long tide” kept
  explain:'Synced artifacts have one source. Edit $brand.name or $brand.pitch and the glowing routes carry the change to every sheet that uses it.'};
 document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{$('#wallyMsg').textContent=replies[b.dataset.chip];
   if(b.dataset.chip==='apply')propagate('pitch')});
+function showInspector(key){const t=tokens[key];const box=document.querySelector('[data-inspector]');if(!box)return;
+ const places=key==='brandName'?['Sheet 03 Brand (open)','Project island','Breadcrumb','Logo caption','Pitch cover','Website header']
+  :['Sheet 03 Brand (open)','Vision island','Pitch slide 08','Website hero'];
+ box.innerHTML='<b>Ripple Inspector</b> · <span class="tok">'+t.label+'</span> = \u201c'+t.value.replace(/</g,'&lt;')+'\u201d<br>LIVE TOKEN \u2192 FLOWS TO '+places.length+' places:<br>'+places.map(x=>'\u2192 '+x).join('<br>')+'<br><small>Save &amp; ripple to '+places.length+' places \u2014 preview before you apply.</small>'}
+showInspector('brandName');
+document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-book]').forEach(x=>x.classList.toggle('on',x===b));
+ toast(b.dataset.book.startsWith('Northwind')?'Northwind — Rebrand: the open book on this map':b.dataset.book+' — in this organization\u2019s library; the map stays on Northwind')});
+const searchInp=$('#searchInp'),results=document.querySelector('[data-results]');
+function runSearch(){const q=searchInp.value.trim().toLowerCase();results.textContent='';
+ const hits=pillars.filter(p=>!q||p.name.toLowerCase().includes(q)||p.sub.toLowerCase().includes(q));
+ hits.forEach(p=>{const b=document.createElement('button');b.setAttribute('role','option');
+  b.innerHTML='<span>'+p.name+'</span><span class="route">'+p.n+' \u00b7 ## '+p.name+' \u203a '+p.sub+'</span>';
+  b.onclick=()=>{results.classList.remove('open');searchInp.setAttribute('aria-expanded','false');selectPillar(p)};results.appendChild(b)});
+ if(!hits.length)results.innerHTML='<button disabled>No nodes match \u2014 try Brand, Roadmap, Vision\u2026</button>';
+ results.classList.add('open');searchInp.setAttribute('aria-expanded','true')}
+searchInp.addEventListener('input',runSearch);searchInp.addEventListener('focus',runSearch);
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))results.classList.remove('open')});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchInp.focus();searchInp.select();runSearch()}
+ if(e.key==='Escape'){results.classList.remove('open');if($('#editor').classList.contains('show'))closeEditor()}});
 $('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askInput').value.trim();if(!q)return;
   $('#wallyMsg').textContent='On it — I’ll chart “'+q+'” across the pillars and surface anything waiting for you.';
   $('#askInput').value=''};
+
+const DEST={brandName:['03 Brand — sheet headline','01 Vision — standfirst','02 Strategy — cover','Pitch deck — slide 03','Website — hero','Website — footer'],
+pitch:['03 Brand — sheet intro','01 Vision — promise','Pitch deck — slide 08','Website — hero']};
+function showRipple(key){const d=DEST[key];$('#ripplePreview').innerHTML='<b>Ripple preview — '+tokens[key].label+' flows to '+d.length+' places:</b><ol>'+d.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+ $('#edApply').textContent='Apply & ripple to '+d.length+' places';}
+const _open=openEditor;openEditor=function(k,a){_open(k,a);showRipple(k)};
+new MutationObserver(()=>document.querySelectorAll('[data-wait-badge]').forEach(e=>e.textContent=$('#apprCount').textContent)).observe($('#apprCount'),{childList:true});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInp')?.focus()}
+ if(e.key==='Escape'&&$('#editor').classList.contains('show')){$('#editor').classList.remove('show');document.querySelector('.chip')?.focus()}});
+
+/* octavos: bottom nav + Waiting tab (shared) */
+document.querySelectorAll('[data-bottomnav]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.bottomnav [data-bottomnav]').forEach(x=>x.removeAttribute('aria-current'));
+ if(b.closest('.bottomnav'))b.setAttribute('aria-current','page');
+ if(b.dataset.click)document.querySelector(b.dataset.click)?.click();
+ const t=b.dataset.target?document.querySelector(b.dataset.target):null;
+ if(t){if(b.dataset.open)t.classList.add('open');t.setAttribute('tabindex','-1');
+  t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>t.focus({preventScroll:true}),350);}
+ if(b.getAttribute('aria-controls'))setTimeout(()=>b.setAttribute('aria-expanded','true'),50);
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('[aria-expanded="true"]').forEach(x=>{if(x.dataset.bottomnav||x.classList.contains('waiting-tab'))x.setAttribute('aria-expanded','false')})});
 </script></body></html>
