@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B-08 One book, everywhere — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% 10%,#0e5a66,#06333B 55%,#04242b);color:#FBFAF6}
+:root{--aq:#06333B;--iv:#FBFAF6;--teal:#0f766e;--mint:#cfe8e2;--gold:#d9a441;--line:#ffffff2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.logo{font-family:Fraunces,serif;font-size:30px}.logo small{display:block;font:600 9px Inter;letter-spacing:.28em;color:#8fd8cf}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#ffffff12;font-size:13px}
+.search{background:#ffffff14;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#cfe8e2;min-width:220px}
+.book{background:linear-gradient(90deg,#efe9dc,#FBFAF6 6%,#FBFAF6 47%,#e6ddcb 50%,#FBFAF6 53%,#f3eee1);color:#173a3e;border-radius:6px 14px 14px 6px;box-shadow:0 30px 70px #0009, inset 0 0 0 1px #0001;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.page{padding:34px 38px;min-height:560px}.page+.page{border-left:1px solid #d8cfba}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5b7a7c;display:flex;justify-content:space-between;gap:10px}
+h1,h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;line-height:1.02;margin:18px 0}
+h1{font-size:clamp(38px,4.2vw,58px)}h2{font-size:32px}p{line-height:1.65;color:#40585a}
+.chip{display:inline-block;background:#dceee9;border-bottom:1px dashed #0f766e;border-radius:5px;padding:2px 7px;font-family:ui-monospace,monospace;font-size:.86em;color:#075e57}
+[contenteditable]{outline:none;border-bottom:1px dashed #0f766e;background:#dceee955;border-radius:4px;padding:0 3px}
+[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #14b8a6}
+.panel{border:1px solid var(--line);border-radius:16px;background:#073d47cc;padding:20px;backdrop-filter:blur(8px)}
+.panel h3{font-family:Fraunces,serif;font-style:italic;font-size:24px;margin:0 0 14px;font-weight:500}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.tree li:hover,.tree li.active{background:#ffffff1c}.tree .lvl2{margin-left:22px}.tree .lvl3{margin-left:44px;color:#cfe8e2}
+.check{float:right;color:#34d399}.dot{float:right;color:var(--gold);font-size:12px}
+.card{background:#0a4652;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.ivory{background:var(--iv);color:#173a3e}.card.ivory p{color:#5b6b6c}
+.btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 18px}
+.btn.primary{background:var(--iv);color:var(--aq);border-color:var(--iv);font-weight:600}
+.btn.teal{background:#0b6b63;color:#fff;border-color:#0b6b63;font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #ddd3bd;padding:10px}
+.quote{border-left:3px solid #14919b;background:#eef3ec;padding:16px 20px;font-family:Fraunces,serif;font-style:italic;font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--iv);color:var(--aq);padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.35s;z-index:50;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#e3efe9;border-radius:12px;padding:12px;margin:16px 0;color:#173a3e;font-size:13px}
+.editbar input{flex:1;min-width:130px;padding:9px;border:1px solid #b9d4cc;border-radius:8px;font:inherit}
+.flash{animation:flash 1s}@keyframes flash{0%{background:#fde68a}100%{background:transparent}}
+@media(max-width:1100px){.book{grid-template-columns:1fr}.page{min-height:auto}}
+
+header{display:flex;align-items:center;gap:26px;padding:22px 40px}.grid{display:grid;grid-template-columns:1fr 370px;gap:34px;padding:10px 40px 20px;align-items:start}
+.phone{background:#111;border-radius:48px;padding:12px;box-shadow:0 34px 70px #000a}.screen{background:#f7f5ee;color:#173a3e;border-radius:38px;overflow:hidden;min-height:720px}
+.screen .top{background:linear-gradient(135deg,#06333B,#0e7c86);color:#fff;padding:24px}.screen .body{padding:18px}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid #e2dccb;padding:14px;font-size:12px;text-align:center}
+footer{display:flex;justify-content:space-between;padding:18px 40px;letter-spacing:.2em;font-size:12px;color:#cfe8e2}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}.phone{max-width:390px;margin:auto}}
+</style></head><body>
+<header><div class="logo" style="font-size:44px">▣ <em>Aqua Book</em></div><span style="border-left:1px solid var(--line);padding-left:24px;letter-spacing:.2em;font-size:12px">A HIERARCHICAL LIVING<br>PROJECT BOOK</span>
+<span class="pill" style="margin:auto">CONCEPT&nbsp; B-08</span><span style="letter-spacing:.2em;font-size:12px">DESKTOP &nbsp;+&nbsp; MOBILE &nbsp;—&nbsp; <u>ONE BOOK</u></span></header>
+<div class="grid"><main class="book">
+<section class="page"><div class="kicker"><span>AQUA BOOK / PROJECT</span><span>LAST EDITED 09:41</span></div>
+<ul class="tree" style="color:#173a3e;margin-top:22px;font-size:17px">
+<li data-page="One book, everywhere"><span style="color:#14919b"># #</span> <b>Project</b> ▾ <span class="pill" style="float:right;color:#075e57">LIVING</span></li>
+<li class="lvl2" data-page="Vision — why we exist"><span style="color:#14919b">##</span> <b>Vision</b><span style="float:right;font-size:12px;color:#0f766e">◎ v12 • Edited 2m ago ●</span></li>
+<li class="lvl3" data-page="Why we exist">👁 Why we exist</li>
+<li class="lvl3" data-page="Who it's for">◎ Who it's for</li>
+<li class="lvl3" data-page="What success looks like">✎ What success looks like</li>
+<li class="lvl2" data-page="Product — what we're building"><span style="color:#14919b">##</span> <b>Product</b><span style="float:right;font-size:12px">v8 • 12m ago</span></li>
+<li class="lvl3 active" data-page="One-sentence pitch" style="background:#dceee9">One-sentence pitch <span class="chip" style="float:right">⇄ SYNCED</span></li>
+<li class="lvl3" data-page="Roadmap">⚑ Roadmap</li>
+<li class="lvl3" data-page="Pricing">◇ Pricing <span class="dot">● PENDING</span></li>
+<li class="lvl3" data-page="Open questions">? Open questions <span style="float:right">3 OPEN</span></li></ul>
+<input class="search" id="search" placeholder="⌕ Filter hierarchy…" style="margin-top:22px;color:#173a3e;background:#fff">
+<p class="kicker" style="margin-top:90px"><span>🍃 HIERARCHY</span><span>🔗 ALWAYS CURRENT</span><span>▤ ONE SOURCE</span></p></section>
+<section class="page"><div class="kicker"><span>VISION / 01</span><span>〰</span></div>
+<h1 id="pageTitle" style="font-size:clamp(48px,5vw,72px)">One book,<br>everywhere</h1><p style="color:#14919b">〰〰〰〰〰</p>
+<p style="font-size:18px">A living hierarchy that keeps your project clear — from big vision down to the smallest decision.</p>
+<div class="editbar"><span>⇄</span><b>$one-sentence-pitch</b><input data-input="pitch" value="A living hierarchy that keeps your project clear."><span style="color:#0f766e" id="syncState">✓ SYNCED • JUST NOW</span></div>
+<p data-bind="pitch" style="font-size:17px">A living hierarchy that keeps your project clear.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;border-top:1px dotted #9db8b4;border-bottom:1px dotted #9db8b4;padding:18px 0;margin:26px 0">
+<div>👁 <b>Vision</b><br><small>Why we exist</small></div><div>→ <b>Product</b><br><small>What we're building</small></div><div>✓ <b>Decisions</b><br><small>What we chose, why</small></div></div>
+<div class="editbar" style="justify-content:space-between"><span>∿ EVERY CHANGE STAYS IN PLACE</span><span>PAGE 02 / 12<br>▬▬▬▬▭▭</span></div></section></main>
+<aside class="phone"><div class="screen"><div style="display:flex;justify-content:space-between;padding:14px 22px 0"><b>9:41</b><span>▬▬▬ &nbsp;📶 🔋</span></div>
+<div class="top"><small style="letter-spacing:.2em">POCKET COMPANION ●</small><p style="color:#fff;margin:14px 0 0"><small>AQUA BOOK</small></p>
+<h2 style="color:#fff;margin:2px 0">Waiting for you</h2><p style="color:#d7ece8"><span class="waitCount">2</span> proposals need your eye. <span style="float:right;border:1px solid #fff;border-radius:50%;padding:12px">AK</span></p><p>〰〰</p></div>
+<div class="body" id="waitingList">
+<div class="card ivory waiting" style="border:1px solid #e2dccb"><small>✦ AGENT PROPOSAL <span style="float:right">NOW</span></small>
+<h3 class="serif" style="font-size:23px;margin:10px 0">Approve pricing update?</h3>
+<p style="background:#eef3ec;border-radius:10px;padding:12px"><s>Starter $12 / mo</s><br><span style="color:#0f766e">↑ Starter <b data-bind="pricing">$14 / mo</b></span> <small style="float:right">PRICING • § 2.3</small></p>
+<button class="btn teal approve" style="width:100%;border-radius:10px;padding:14px">Approve ✓</button>
+<p style="text-align:center"><button class="btn reject" style="color:#075e57;border:none">Review details ›</button></p>
+<small>FROM AGENT • 2 MIN AGO</small></div>
+<div class="card ivory waiting" style="border:1px solid #e2dccb"><b>◎ Synced</b> <span class="chip">$logo updated</span> <small style="float:right">JUST NOW ▾</small>
+<p>Vision • Logo lockup v3 is now on desktop and mobile.</p>
+<button class="btn teal approve">Approve</button> <button class="btn reject" style="color:#075e57;border-color:#b9d4cc">Reject</button></div>
+</div><div class="tabbar"><span style="color:#0f766e">⌂<br>Today</span><span>📖<br>Book</span><span>🔔<br>Inbox</span><span>👤<br>You</span></div></div></aside></div>
+<footer><span>DESKTOP BOOK — READ • EDIT • STRUCTURE</span><span>● DESKTOP + ● POCKET &nbsp; ⇄ ALWAYS IN SYNC</span><span>MOBILE STAYS CLOSE TO THE DECISION</span></footer><div class="toast" id="toast"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const artifacts={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',pitch:'a calm coastal stay',pricing:'$220 / night',logo:'Aqua Book'};
+function sync(key,val,src){artifacts[key]=val;$$('[data-bind="'+key+'"]').forEach(el=>{if(el!==src){el.textContent=val;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});$$('[data-input="'+key+'"]').forEach(el=>{if(el!==src)el.value=val});const s=$('#syncState');if(s)s.textContent='● $artifacts synced · just now';}
+$$('[data-bind]').forEach(el=>{el.contentEditable=true;el.title='Edit — syncs everywhere';el.addEventListener('input',()=>sync(el.dataset.bind,el.textContent.trim(),el))});
+$$('[data-input]').forEach(el=>el.addEventListener('input',()=>sync(el.dataset.input,el.value,el)));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.approve,.reject').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),ok=b.classList.contains('approve');c.style.transition='.4s';c.style.opacity=0;c.style.transform='translateX(24px)';setTimeout(()=>{c.remove();const n=$$('.card.waiting').length;$$('.waitCount').forEach(e=>e.textContent=n);if(!n){const w=$('#waitingList');if(w)w.innerHTML='<p style="opacity:.8">All clear — nothing waiting. ✓</p>'}},380);toast(ok?'✓ Approved — applied to the book':'✕ Rejected — sent back to agent')});
+$$('.tree li[data-page]').forEach(li=>li.onclick=()=>{$$('.tree li').forEach(x=>x.classList.remove('active'));li.classList.add('active');const t=$('#pageTitle');if(t){t.textContent=li.dataset.page;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}const cr=$('#crumb');if(cr)cr.textContent=li.dataset.crumb||li.textContent.trim();toast('Opened '+li.dataset.page)});
+const q=$('#search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();$$('.tree li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
