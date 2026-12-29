@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-01 Reading Room — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% 10%,#0e5a66,#06333B 55%,#04242b);color:#FBFAF6}
+:root{--aq:#06333B;--iv:#FBFAF6;--teal:#0f766e;--mint:#cfe8e2;--gold:#d9a441;--line:#ffffff2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.logo{font-family:Fraunces,serif;font-size:30px}.logo small{display:block;font:600 9px Inter;letter-spacing:.28em;color:#8fd8cf}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#ffffff12;font-size:13px}
+.search{background:#ffffff14;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#cfe8e2;min-width:220px}
+.book{background:linear-gradient(90deg,#efe9dc,#FBFAF6 6%,#FBFAF6 47%,#e6ddcb 50%,#FBFAF6 53%,#f3eee1);color:#173a3e;border-radius:6px 14px 14px 6px;box-shadow:0 30px 70px #0009, inset 0 0 0 1px #0001;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.page{padding:34px 38px;min-height:560px}.page+.page{border-left:1px solid #d8cfba}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5b7a7c;display:flex;justify-content:space-between;gap:10px}
+h1,h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;line-height:1.02;margin:18px 0}
+h1{font-size:clamp(38px,4.2vw,58px)}h2{font-size:32px}p{line-height:1.65;color:#40585a}
+.chip{display:inline-block;background:#dceee9;border-bottom:1px dashed #0f766e;border-radius:5px;padding:2px 7px;font-family:ui-monospace,monospace;font-size:.86em;color:#075e57}
+[contenteditable]{outline:none;border-bottom:1px dashed #0f766e;background:#dceee955;border-radius:4px;padding:0 3px}
+[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #14b8a6}
+.panel{border:1px solid var(--line);border-radius:16px;background:#073d47cc;padding:20px;backdrop-filter:blur(8px)}
+.panel h3{font-family:Fraunces,serif;font-style:italic;font-size:24px;margin:0 0 14px;font-weight:500}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.tree li:hover,.tree li.active{background:#ffffff1c}.tree .lvl2{margin-left:22px}.tree .lvl3{margin-left:44px;color:#cfe8e2}
+.check{float:right;color:#34d399}.dot{float:right;color:var(--gold);font-size:12px}
+.card{background:#0a4652;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.ivory{background:var(--iv);color:#173a3e}.card.ivory p{color:#5b6b6c}
+.btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 18px}
+.btn.primary{background:var(--iv);color:var(--aq);border-color:var(--iv);font-weight:600}
+.btn.teal{background:#0b6b63;color:#fff;border-color:#0b6b63;font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #ddd3bd;padding:10px}
+.quote{border-left:3px solid #14919b;background:#eef3ec;padding:16px 20px;font-family:Fraunces,serif;font-style:italic;font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--iv);color:var(--aq);padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.35s;z-index:50;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#e3efe9;border-radius:12px;padding:12px;margin:16px 0;color:#173a3e;font-size:13px}
+.editbar input{flex:1;min-width:130px;padding:9px;border:1px solid #b9d4cc;border-radius:8px;font:inherit}
+.flash{animation:flash 1s}@keyframes flash{0%{background:#fde68a}100%{background:transparent}}
+@media(max-width:1100px){.book{grid-template-columns:1fr}.page{min-height:auto}}
+
+.wrap{display:grid;grid-template-columns:250px 1fr 380px;gap:22px;padding:0 22px 26px;align-items:start}
+header{display:flex;align-items:center;gap:18px;padding:16px 24px}header .sp{flex:1}
+nav a{display:block;padding:12px 14px;border-radius:10px}nav a.on{background:#0e5563;color:#ffe9b8}
+.shelf{display:flex;gap:10px;align-items:flex-end;margin:14px 0}.bk{flex:1;height:150px;border-radius:4px 8px 8px 4px;padding:14px 10px;font-family:Fraunces,serif;font-style:italic;box-shadow:inset 4px 0 #0003,0 12px 24px #0007}
+@media(max-width:1200px){.wrap{grid-template-columns:200px 1fr}.right{grid-column:1/-1}}
+</style></head><body>
+<header><div class="logo">📖 Aqua Book<small>LIVING PROJECT BOOK</small></div><span class="pill">▣ a-01&nbsp; Reading Room ▾</span><div class="sp"></div>
+<span style="color:#8fd8cf;font-size:13px">↻ Last synced 2 min ago</span><span class="pill" id="syncState">🔗 $artifacts synced ●</span>
+<input class="search" id="search" placeholder="⌕ Search this book…  ⌘K"><span>🔔</span><button class="btn">⇪ Share</button><span class="pill">👩🏽 ▾</span></header>
+<div class="wrap">
+<aside><nav><a class="on" href="#">⌂ Reading Room</a><a href="#">▦ Library</a><a href="#">⑂ Structure</a><a href="#">✦ Artifacts <span class="pill" style="float:right">12</span></a><a href="#">◎ Approvals <span class="pill waitCount" style="float:right">3</span></a><a href="#">⚙ Settings</a></nav>
+<p class="kicker" style="color:#8fd8cf;margin-top:26px"><span>LIBRARY SHELF</span><span>＋</span></p>
+<div class="shelf"><div class="bk" style="background:#0b5563;outline:2px solid #ffe9b8">Harbor<br>House<br><small>● Project Book<br>● Active</small></div><div class="bk" style="background:#a85a44">Fern<br>Studio</div></div>
+<div class="shelf"><div class="bk" style="background:#71806b;height:120px">Alpine Retreat</div><div class="bk" style="background:#e8e0cc;color:#43514c;height:120px">Coastal Kitchen</div></div>
+<div class="panel"><p class="kicker"><span>BOOK HEALTH</span><span>＋</span></p><p style="color:#fff"><b style="font-size:30px">◐ 86%</b> Up to date ∿</p><small>• 4 sections complete<br>• 2 awaiting review</small></div></aside>
+<main class="book">
+<section class="page"><div class="kicker"><span>AQUA BOOK — <span data-bind="brandName">Harbor House</span></span><span>04 — PROJECT</span></div>
+<h1 id="pageTitle">The house by the <span style="color:#14919b">water</span>, made inviting.</h1>
+<p><span data-bind="brandName">Harbor House</span> is <span data-bind="pitch">a calm coastal stay</span> where design, light and quiet hospitality come together. This living book keeps every decision, word and price in sync — so the story never drifts.</p>
+<p><span class="chip">$brand.brandName</span> is a <span class="chip">$project.pitch</span> 🔗</p>
+<div class="editbar"><b>✎ Edit synced $artifact</b><input data-input="brandName" value="Harbor House" aria-label="brand name"><input data-input="pitch" value="a calm coastal stay" aria-label="pitch"><small>Try it — every mention updates.</small></div>
+<div style="font-size:90px;text-align:center;opacity:.75">⌂〰🌊</div>
+<p>👤 Audience<br><span class="chip">$audience.primary</span> — couples &amp; creatives seeking a quiet escape</p>
+<p>◎ Tone<br><span class="chip">$brand.voice</span> — warm, restrained, unhurried</p><p>04 &nbsp;〰</p></section>
+<section class="page"><div class="kicker"><span>05 — MARKETING &amp; PRICING</span><span class="pill" style="color:#075e57">↻ Synced to $artifacts</span></div>
+<h2>How we tell it,<br>and what it costs.</h2><h3 class="serif">## Marketing</h3>
+<p>We invite guests to slow down. Our message stays close to <span class="chip">$brand.tagline</span> and speaks to <span class="chip">$audience.primary</span> in a voice that feels like <span class="chip">$brand.voice</span> — never loud, always lived-in.</p>
+<div class="quote">“<span data-bind="tagline">Arrive as you are. The tide will do the rest.</span>”<br><small>— $brand.tagline</small></div>
+<h3 class="serif">◇ ### Pricing</h3><table>
+<tr><td>Spring — Weeknight</td><td>$180 / night</td></tr>
+<tr><td>Spring — Weekend</td><td data-bind="pricing">$220 / night</td></tr>
+<tr><td>Peak Season</td><td><span class="chip">$pricing.spring</span></td></tr>
+<tr><td><span class="chip">$pricing.weekend</span></td><td><span class="chip">$pricing.base</span></td></tr></table>
+<p><small>Linked to $pricing.base ⓘ · 05 · <span data-bind="brandName">Harbor House</span> — Living Book · Updated just now ✎</small></p></section>
+</main>
+<div class="right" style="display:grid;gap:18px">
+<section class="panel"><h3>⑂ Hierarchy <span style="float:right;font:13px Inter"># &nbsp;View all</span></h3>
+<ul class="tree">
+<li data-page="The house by the water, made inviting.">▾ <b># Project</b><span class="check">● Synced</span></li>
+<li class="lvl2" data-page="Pitch — the one-liner">▤ Pitch<span class="check">✓</span></li>
+<li class="lvl2" data-page="Brand — name, voice, tagline">◇ Brand<span class="check">✓</span></li>
+<li class="lvl2" data-page="Audience — who it is for">👤 Audience<span class="check">✓</span></li>
+<li class="lvl2" data-page="Positioning — where we stand">◎ Positioning<span class="dot">●</span></li>
+<li data-page="How we tell it, and what it costs.">▾ <b># Marketing</b></li>
+<li class="lvl2" data-page="Message — what we say">▣ Message<span class="check">✓</span></li>
+<li class="lvl2" data-page="Channels — where we say it">▤ Channels<span class="check">✓</span></li>
+<li class="lvl2" data-page="Content pillars">▦ Content pillars<span class="dot">● In review</span></li>
+<li data-page="Pricing — what it costs">▸ ◇ Pricing<span class="dot">● 1 change</span></li></ul>
+<p style="text-align:center;color:#8fd8cf;font-size:13px">• 4 synced &nbsp;• 2 in review</p></section>
+
+<section class="panel"><h3>Waiting for you <span class="pill waitCount">3</span> <a style="float:right;font:13px Inter" href="#">Review all →</a></h3><div id="waitingList">
+<div class="card waiting"><b>Approve new tagline?</b><p><span class="chip">$brand.tagline</span> updated by Wally · 12 min ago<br><em data-bind="tagline">Arrive as you are. The tide will do the rest.</em></p><button class="btn primary approve">Approve</button> <button class="btn reject">Request changes</button></div>
+<div class="card waiting"><b>Pricing — Spring weekend</b><p><span class="chip">$pricing.weekend</span> changed to <span data-bind="pricing">$220 / night</span> · 1 hr ago</p><button class="btn primary approve">Approve</button> <button class="btn reject">Request changes</button></div>
+<div class="card waiting"><b>Hero image — Reading Room</b><p>Added to <span class="chip">$project.gallery</span> · 3 hrs ago</p><button class="btn primary approve">Approve</button> <button class="btn reject">Request changes</button></div>
+</div></section></div></div><div class="toast" id="toast"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const artifacts={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',pitch:'a calm coastal stay',pricing:'$220 / night',logo:'Aqua Book'};
+function sync(key,val,src){artifacts[key]=val;$$('[data-bind="'+key+'"]').forEach(el=>{if(el!==src){el.textContent=val;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});$$('[data-input="'+key+'"]').forEach(el=>{if(el!==src)el.value=val});const s=$('#syncState');if(s)s.textContent='● $artifacts synced · just now';}
+$$('[data-bind]').forEach(el=>{el.contentEditable=true;el.title='Edit — syncs everywhere';el.addEventListener('input',()=>sync(el.dataset.bind,el.textContent.trim(),el))});
+$$('[data-input]').forEach(el=>el.addEventListener('input',()=>sync(el.dataset.input,el.value,el)));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.approve,.reject').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),ok=b.classList.contains('approve');c.style.transition='.4s';c.style.opacity=0;c.style.transform='translateX(24px)';setTimeout(()=>{c.remove();const n=$$('.card.waiting').length;$$('.waitCount').forEach(e=>e.textContent=n);if(!n){const w=$('#waitingList');if(w)w.innerHTML='<p style="opacity:.8">All clear — nothing waiting. ✓</p>'}},380);toast(ok?'✓ Approved — applied to the book':'✕ Rejected — sent back to agent')});
+$$('.tree li[data-page]').forEach(li=>li.onclick=()=>{$$('.tree li').forEach(x=>x.classList.remove('active'));li.classList.add('active');const t=$('#pageTitle');if(t){t.textContent=li.dataset.page;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}const cr=$('#crumb');if(cr)cr.textContent=li.dataset.crumb||li.textContent.trim();toast('Opened '+li.dataset.page)});
+const q=$('#search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();$$('.tree li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
