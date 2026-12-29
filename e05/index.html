@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aqua Book e-05 — Reading Room + Ripple Inspector</title>
+<meta name="description" content="Aqua Book — your living project books, bound as A4 sheets. Agents propose, you decide."><title>Aqua Book e-05 — Reading Room + Ripple Inspector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#143c42;background:#f4eee0}
 :root{--deep:#063f47;--deep2:#0a5560;--teal:#0e6f73;--aqua:#35b8a9;--mint:#cfe9df;--ivory:#f8f2e4;--paper:#fffaf0;--ink:#143c42;--mut:#6d8580;--line:#d8d2bd;--shadow:0 24px 60px #063f4733}
 h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
 button,input,textarea{font:inherit}button{cursor:pointer}
-.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:700}
 .btn{border:1px solid #0e6f7388;background:transparent;color:var(--deep);border-radius:999px;padding:9px 20px;font-weight:600;transition:.2s}
 .btn:hover{transform:translateY(-1px);border-color:var(--teal)}
 .btn.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -17,10 +17,10 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .token{display:inline-flex;align-items:center;gap:9px;border:1.5px solid #8fc7ba;background:linear-gradient(180deg,#fffdf4,#eef6ec);color:var(--deep);border-radius:14px;padding:13px 18px;font-family:Fraunces,serif;font-size:19px;position:relative;transition:.2s;box-shadow:0 6px 18px #0e6f7314}
 .token:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0e6f7326}
 .token:before{content:"";position:absolute;top:-4px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px #35b8a92b}
-.token small{font-family:Inter;font-size:11px;color:var(--mut)}
+.token small{font-family:Inter;font-size:12px;color:var(--mut)}
 .editor{display:none;margin-top:16px;background:#eef6ef;border:1.5px dashed #7db8a8;border-radius:16px;padding:16px;text-align:left}
 .editor.open{display:block;animation:rise .35s ease}
-.editor label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.editor label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--teal)}
 .editor textarea{width:100%;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 13px;font-family:Fraunces,serif;font-style:italic;font-size:16px;color:var(--ink);resize:vertical}
 .editor .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.editor .hint{font-size:12px;color:var(--mut)}
 .detail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;font-size:13.5px;line-height:1.55;color:#47665f}
@@ -75,7 +75,7 @@ h1 em{font-size:.62em;display:block}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;font-family:Fraunces,serif;font-size:16.5px;line-height:1.62;color:#2c4442}
 .cols p{margin:0 0 16px}.drop::first-letter{font-size:54px;line-height:.85;float:left;padding:4px 9px 0 0;color:var(--teal)}
 .marginnote{font-size:12.5px;color:var(--teal);line-height:1.55}
-.marginnote b{letter-spacing:.16em;font-size:10.5px;display:block;border-bottom:1px solid #b9d4c6;padding-bottom:5px;margin-bottom:7px}
+.marginnote b{letter-spacing:.16em;font-size:12px;display:block;border-bottom:1px solid #b9d4c6;padding-bottom:5px;margin-bottom:7px}
 .marginnote em{font-family:Fraunces,serif;font-size:14.5px;color:#47665f}
 .withnote{display:grid;grid-template-columns:82px 1fr;gap:18px}
 .pull{border-left:2px solid var(--aqua);padding-left:16px;font-style:italic;font-size:18px;color:#33565a;margin:22px 0 6px}
@@ -93,7 +93,7 @@ aside.right{padding:22px 20px 90px}
 .inspector>p{color:#47665f;line-height:1.6;font-size:14.5px}
 .ripplebox{position:relative;height:190px;margin:8px -24px 4px;overflow:hidden;background:repeating-radial-gradient(ellipse at 50% 46%,transparent 0 22px,#35b8a92e 23px 24px,transparent 25px 46px)}
 .source{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 26px #063f4722;padding:13px 16px;width:178px;font-family:Fraunces,serif;font-style:italic;font-size:15.5px;line-height:1.4}
-.source span{display:inline-block;margin-top:8px;background:#dcefe6;color:var(--teal);border-radius:6px;padding:2px 8px;font-family:Inter;font-style:normal;font-size:11.5px;font-weight:700}
+.source span{display:inline-block;margin-top:8px;background:#dcefe6;color:var(--teal);border-radius:6px;padding:2px 8px;font-family:Inter;font-style:normal;font-size:12px;font-weight:700}
 .prop{display:flex;gap:13px;align-items:center;padding:14px 2px;border-bottom:1px solid #e9e1ca}
 .prop .ic{width:40px;height:40px;border-radius:50%;background:#dcefe6;color:var(--teal);display:grid;place-items:center;flex:none}
 .prop b{font-size:14.5px}.prop p{margin:2px 0 0;color:var(--mut);font-size:12.5px}.prop .ok{margin-left:auto;color:var(--teal);font-weight:800}
@@ -117,12 +117,67 @@ aside.right{padding:22px 20px 90px}
 @media(max-width:1240px){.layout{grid-template-columns:230px minmax(0,1fr)}aside.right{grid-column:2}.inspector{position:static}}
 @media(max-width:820px){.layout{grid-template-columns:1fr}aside.left{display:none}aside.right{grid-column:1}.book{grid-template-columns:1fr}.page{min-height:0;padding:32px 26px}nav,.concept,.search{display:none}.cols{grid-template-columns:1fr}}
 
-</style></head><body>
 
-<header><div class="logo"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg>Aqua Book</div>
+/* octavos: celeste aquamarine dominante, papel marfil encima */
+body{background:linear-gradient(180deg,#a8ddef 0,#c4eaf4 340px,#d8f2f6 100%)}
+header{background:#c9ecf5f2;backdrop-filter:blur(6px);border-bottom-color:#8fc9dc}
+aside.left{background:linear-gradient(180deg,#bfe6f2,#d2eff6);border-right-color:#8fc9dc}
+main{background:radial-gradient(900px 420px at 50% -60px,#eaf9fc88,transparent)}
+nav{background:#eefaff}.search{background:#eefaff}
+.propstrip{max-width:1080px;margin:0 auto 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#ffffffb8;border:1px solid #8fc9dc;border-radius:16px;padding:13px 18px;box-shadow:0 12px 30px #0a55601f}
+.propstrip b{font-family:Fraunces,serif;font-size:19px;color:var(--deep)}
+.propstrip span{color:#33565a;font-size:13.5px}.propstrip select{margin-left:auto;border:1px solid #8fc9dc;border-radius:999px;padding:8px 12px;background:#fff;color:var(--deep);font-weight:600}
+.compass{display:flex;align-items:center;gap:10px;color:var(--teal);font-size:12px;letter-spacing:.14em;font-weight:700}
+.flows{margin-top:14px;border:1px solid #b9d4c6;border-radius:14px;overflow:hidden;background:#fff}
+.flows div{display:flex;gap:10px;align-items:center;padding:10px 13px;font-size:13px;border-bottom:1px solid #e9e1ca}
+.flows div:last-child{border:0}.flows .folio{font-family:ui-monospace,monospace;color:var(--teal);font-size:12px}
+.flows .ck{margin-left:auto;color:var(--teal);font-weight:800}
+.tokrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tokchip{border:1.5px dashed #7db8a8;background:#eef6ef;border-radius:999px;padding:7px 13px;font-size:13px;color:var(--deep)}
+.tokchip[aria-pressed="true"]{background:var(--teal);color:#fff;border-style:solid}
+.searchwrap{position:relative}.results{position:absolute;top:calc(100% + 8px);right:0;width:320px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none;z-index:40}
+.results.open{display:block}.results button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:9px;font-size:13.5px;color:var(--ink)}
+.results button:hover{background:#dcefe6}.results small{display:block;color:var(--mut);margin-top:2px}
+.archi{display:none;max-width:1080px;margin:0 auto 18px;background:linear-gradient(180deg,#cdeef7,#e6f7fa);border:1px solid #8fc9dc;border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.archi.open{display:block;animation:rise .35s ease}
+.archi .isles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.isle{border:1px solid #8fc9dc;background:#fffaf0;border-radius:46% 54% 52% 48%/58% 44% 56% 42%;padding:18px 12px;text-align:center;color:var(--deep)}
+.isle b{font-family:Fraunces,serif;display:block;font-size:16px}.isle small{color:var(--mut)}
+.isle:hover{transform:translateY(-2px);border-color:var(--teal)}
+.conseq{font-size:12px!important;color:var(--teal)!important}
+:focus-visible{outline:3px solid #0e6f73;outline-offset:2px;border-radius:6px}
+.marginnote b{font-size:12px}
+@media(max-width:820px){.archi .isles{grid-template-columns:1fr 1fr}.propstrip select{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.flows li{display:flex;gap:10px;align-items:center;padding:10px 13px;font-size:13px;border-bottom:1px solid #e9e1ca}.flows li:last-child{border:0}
+
+/* octavos steals: a11y + mobile bottom nav + enumerated ripple + Waiting tab */
+:focus-visible{outline:3px solid #f2b705!important;outline-offset:2px!important}
+small{font-size:12px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:#073b4d;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.waiting-tab{border:1px solid #ffffff44;background:#ffffff14;color:inherit;border-radius:999px;padding:9px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.waiting-tab .n,.bottomnav .n{background:#f2b705;color:#073b4d;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;padding:0 6px}
+.ripple-enum{margin:12px 0;padding:12px 14px;background:#fffdf6;border:1px solid #b9d4e6;border-radius:12px;color:#123a4a;font-size:13px}
+.ripple-enum b{display:block;margin-bottom:6px}
+.ripple-enum ol{margin:0;padding-left:22px;line-height:1.65}
+.bottomnav{display:none}
+@media(max-width:820px){
+ body{padding-bottom:82px}
+ .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:120;background:#073b4df2;color:#eafff8;border:1px solid #ffffff33;border-radius:18px;padding:8px;gap:4px;box-shadow:0 18px 44px #0007;backdrop-filter:blur(8px)}
+ .bottomnav button{flex:1;min-height:52px;border:0;background:transparent;color:inherit;border-radius:12px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+ .bottomnav button[aria-current="page"]{background:#ffffff22}
+ .bottomnav .ic{font-size:18px;line-height:1}
+ #toast,.toast{bottom:96px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><a class="skip" href="#mainContent">Skip to book</a>
+
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg>Aqua Book</div>
 <div class="concept"><b>CONCEPT e-05</b> &nbsp;/&nbsp; Reading Room + Ripple Inspector</div>
-<nav><button class="on">▤ Book</button><button onclick="toast('Map — eight islands, one living book')">⌖ Map</button><button onclick="toast('Current — $artifacts synced 09:41')">◎ Current</button><button onclick="document.querySelector('.waitlist').classList.add('open');document.querySelector('.inspector').scrollIntoView({behavior:'smooth'})">◷ Waiting<span class="n" data-pending-count>2</span></button></nav>
-<input class="search" data-search placeholder="⌕ Search the book…  ⌘K" aria-label="Search the book">
+<nav aria-label="Views"><button class="on" aria-pressed="true" data-view="book">▤ Book</button><button aria-pressed="false" data-view="map">⌖ Map</button><button onclick="toast('Current — $artifacts synced 09:41')">◎ Current</button><button class="waiting-tab" data-bottomnav data-target=".waitlist" data-open="1" aria-controls="waitList" aria-expanded="false">◷ Waiting <span class="n" data-pending-count>2</span></button></nav>
+<span class="searchwrap"><input class="search" data-search placeholder="⌕ Search the book…  ⌘K" aria-label="Search the book" aria-expanded="false"><span class="results" data-results role="listbox" aria-label="Search results"></span></span>
 <span>🔔</span><button style="border:0;background:none;font-weight:600;color:#33565a" onclick="toast('Share link copied — readers always land on the current draft')">⤴ Share</button>
 <div class="avatar">AB</div><span>···</span></header>
 
@@ -152,11 +207,19 @@ aside.right{padding:22px 20px 90px}
  <div class="addsec"><button data-add-section>+ &nbsp;Add section</button><span>⚙</span></div>
 </aside>
 
-<main><section class="book" aria-label="Open book spread">
+<main id="mainContent"><div class="propstrip"><b>Your living project books, bound as A4 sheets.</b><span>Agents propose. You decide. Nothing changes without you — no forks, no stale copies.</span>
+<select aria-label="Organization and book" data-org><option>Harbor House · 12 books · 3 active</option><option>Harbor House · Reading Room (this book)</option><option>Harbor House · Launch deck book</option></select></div>
+<section class="archi" data-archi aria-label="Archipelago map of the eight pillars">
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><p class="eyebrow">Archipelago · Project Sea</p><h2 style="font-size:28px;color:var(--deep)">Eight pillars, one living book</h2></div>
+ <span class="compass"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="19"/><path d="M22 4 L26 22 L22 40 L18 22 Z" fill="currentColor" opacity=".25"/><path d="M4 22 H40 M22 4 V40"/></svg>N · SCALE 1:2500 · −12 m</span></div>
+ <div class="isles" data-isles></div>
+ <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Route: Vision → Story → Offer → Launch. Tap an island to open that pillar in the tree.</p>
+</section>
+<section class="book" aria-label="Open book spread">
  <article class="page">
   <div class="phead"><span class="eyebrow">The Reading Room</span><span>04 — 05</span></div>
-  <h1><em>The</em><span data-chapter>The Reading Room</span></h1>
-  <div class="rule"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg></div>
+  <h1><em>The</em><span data-chapter>Reading Room</span></h1>
+  <div class="rule"><svg aria-hidden="true" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg></div>
   <p class="standfirst">A quiet place to think, read, and return — where light, paper and attention are given room to breathe.</p>
   <div class="withnote" style="margin-top:30px">
    <div class="marginnote"><b>Margin note</b><em>Keep this spread airy — let the gutter breathe.</em></div>
@@ -177,6 +240,7 @@ aside.right{padding:22px 20px 90px}
    <div class="pull">“Attention is the rarest form of generosity.”<small>— Studio note, margin 12</small></div></div>
    <div><p>We keep the language plain and the rhythm unhurried, so that what remains is not decoration but use — a place to return to, annotate, and revise together.</p></div>
   </div>
+  <p style="font-family:Fraunces,serif;font-size:16.5px;line-height:1.6;color:#2c4442">The spring offer is <b data-sync="pricing">$2,400 per project</b>, published under <b data-sync="brand">Tidewater Studio</b> — both resolve from the same synced blocks as the quote below.</p>
   <div class="withnote" style="margin-top:auto">
    <div class="marginnote"><b>Margin note</b><em>Cross-ref: Rituals, p. 07 —</em></div>
    <div class="syncblock sync-host">
@@ -191,7 +255,7 @@ aside.right{padding:22px 20px 90px}
 
 <aside class="right"><section class="inspector" aria-label="Ripple Inspector">
  <span style="color:var(--aqua);font-size:22px">◎</span> <h2>Ripple</h2>
- <button class="x" onclick="toast('Inspector stays — it is how you see a change travel')">✕</button>
+ <button class="x" aria-label="About the Ripple Inspector" onclick="toast('Inspector stays — it is how you see a change travel')">✕</button>
  <p style="margin:2px 0 0 34px;color:var(--mut)">Inspector</p>
  <p>When a block changes, Aqua Book traces where it travels — gently, without breaking flow.</p>
  <div class="ripplebox"><div class="source sync-host">“<span data-sync="artifacts">Oak shelves, linen bindings, and a window that faces the garden — the room should feel collected, not curated.</span>”<br><span>≋ $artifacts</span></div></div>
@@ -200,14 +264,16 @@ aside.right{padding:22px 20px 90px}
  <div class="prop"><span class="ic">▥</span><div><b>Pitch deck synced</b><p>Slide 08 — The Space</p></div><span class="ok">✓</span></div>
  <div class="prop"><span class="ic">◎</span><div><b>Website synced</b><p>/the-reading-room</p></div><span class="ok">✓</span></div>
 
- <button class="waitcard" onclick="document.querySelector('.waitlist').classList.toggle('open')">
+ <p class="eyebrow" style="margin-top:18px">● Ripple preview — live token flows to 4 places</p>
+ <ol class="flows ripple-enum" data-flows aria-label="Ripple preview, enumerated destinations" style="list-style:none;padding:0"><li><span class="folio">1 · 03.04</span> Reading Room — this spread <span class="ck">✓</span></li><li><span class="folio">2 · 03.05</span> Offer &amp; pricing — intro <span class="ck">✓</span></li><li><span class="folio">3 · ▥ 08</span> Pitch deck — slide 08 <span class="ck">✓</span></li><li><span class="folio">4 · ◎ web</span> Website — /the-reading-room <span class="ck">✓</span></li></ol>
+<button class="waitcard" aria-expanded="false" aria-controls="waitList" onclick="document.querySelector('.waitlist').classList.toggle('open')">
    <span style="font-size:22px;color:var(--teal)">◷</span>
    <span><h3>Waiting for you</h3><p data-waiting-sub>Review <span data-pending-count>2</span> suggestions from Wally before publishing.</p></span>
    <span class="go">→</span>
  </button>
- <div class="waitlist">
-   <div class="card"><div><b>Tighten the standfirst</b><p>Wally · Reading Room, p. 04</p></div><button class="btn solid" data-approve="Tighten the standfirst">Approve</button></div>
-   <div class="card"><div><b>Warm the margin note</b><p>Wally · margin 12</p></div><button class="btn solid" data-approve="Warm the margin note">Approve</button></div>
+ <div class="waitlist" id="waitList" role="region" aria-label="Waiting for you">
+   <div class="card"><div><b>Tighten the standfirst</b><p>Wally · Reading Room, p. 04</p><p class="conseq">If approved: standfirst shortens on p. 04 and the website hero — nothing else moves.</p><div class="detail">Diff: “A quiet place to think, read, and return” → “A quiet place to think and return.” Preview in context on p. 04 before it ripples.</div><button class="btn" data-review aria-expanded="false" style="padding:5px 13px;margin-top:6px">Show diff</button></div><button class="btn solid" data-approve="Tighten the standfirst">Approve</button></div>
+   <div class="card"><div><b>Warm the margin note</b><p>Wally · margin 12</p><p class="conseq">If approved: margin 12 warms in the book and press kit; folio and tree stay put.</p><div class="detail">Diff: “let the gutter breathe” → “let the gutter breathe — readers linger here.”</div><button class="btn" data-review aria-expanded="false" style="padding:5px 13px;margin-top:6px">Show diff</button></div><button class="btn solid" data-approve="Warm the margin note">Approve</button></div>
  </div>
 
  <div class="edited"><p class="eyebrow">Edited block</p>
@@ -215,10 +281,15 @@ aside.right{padding:22px 20px 90px}
   <blockquote>“<span data-sync="artifacts">Oak shelves, linen bindings, and a window that faces the garden — the room should feel collected, not curated.</span>”</blockquote>
   <div class="editor" data-editor>
     <label for="artifactInput">Edit the source — watch it ripple</label>
+    <div class="tokrow" role="group" aria-label="Synced variables">
+     <button class="tokchip" data-var="artifacts" aria-pressed="true">$artifacts · room quote</button>
+     <button class="tokchip" data-var="pricing" aria-pressed="false">$pricing.offer · $2,400</button>
+     <button class="tokchip" data-var="brand" aria-pressed="false">$brand.name · Tidewater Studio</button>
+    </div>
     <textarea id="artifactInput" rows="3">Oak shelves, linen bindings, and a window that faces the garden — the room should feel collected, not curated.</textarea>
-    <div class="row"><button class="btn solid" id="syncBtn">≋ Sync everywhere</button>
+    <div class="row"><button class="btn solid" id="syncBtn">≈ Save &amp; ripple to <span data-flow-count>4</span> places</button>
     <button class="btn" onclick="document.querySelector('[data-editor]').style.display='none';toast('Dismissed — source unchanged')">✕ Dismiss</button></div>
-    <p class="hint" style="margin-top:9px">Updates the book block, this inspector, pitch slide 08 &amp; the website.</p>
+    <p class="hint" style="margin-top:9px">Updates every place listed above. No forks, no stale copies — edit once, in the margin, and it ripples everywhere.</p>
   </div>
   <div style="display:flex;gap:9px;margin-top:12px">
     <button class="btn" data-open-editor>→ View source</button>
@@ -230,15 +301,15 @@ aside.right{padding:22px 20px 90px}
 </div>
 
 <section class="wally" data-wally-host><div class="inner">
- <div class="wface"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg></div>
+ <div class="wface"><svg aria-hidden="true" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg></div>
  <div><h3>Wally <span class="dot"></span></h3><small>Reading this page with you</small></div>
  <div class="askbox">
   <form class="ask" data-wally><input placeholder="Ask Wally to revise this page…" aria-label="Ask Wally"><span>📎 🎙</span><button class="send" aria-label="Send">↑</button></form>
-  <div class="chips"><button data-chip="Tighten this page">◎ Tighten</button><button data-chip="Make this page warmer">⚥ Make warmer</button><button data-chip="Add a margin note">+ Add note</button></div>
+  <div class="chips"><button data-chip="Tighten this page">◎ Tighten</button><button data-chip="Make this page warmer">⚥ Make warmer</button><button data-chip="Add a margin note">+ Add note</button><button data-chip="Show diff for the pending suggestions">Show diff</button><button data-chip="Why v2.3? Explain the last ripple">Why v2.3?</button></div>
  </div>
 </div><div class="wally-reply"></div></section>
 
-<div id="toast" role="status"></div>
+<nav class="bottomnav" aria-label="Mobile"><button data-bottomnav data-target=".book"><span class="ic" aria-hidden="true">▤</span>Book</button><button data-bottomnav data-target="[data-archi]" data-click="[data-view='map']"><span class="ic" aria-hidden="true">⌖</span>Map</button><button data-bottomnav data-target=".waitlist" data-open="1" aria-controls="waitList" aria-expanded="false"><span class="ic" aria-hidden="true">▭</span>Waiting<span class="n" data-pending-count>2</span></button><button data-bottomnav data-target=".wally"><span class="ic" aria-hidden="true">≈</span>Wally</button></nav><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
@@ -262,7 +333,7 @@ const sb=$('#syncBtn');if(sb)sb.onclick=()=>syncArtifacts($('#artifactInput').va
 $$('[data-token-info]').forEach(b=>b.onclick=()=>toast(b.dataset.tokenInfo));
 $$('[data-tree]').forEach(b=>b.onclick=()=>{$$('[data-tree]').forEach(x=>x.classList.toggle('on',x===b));
  $$('[data-crumb]').forEach(e=>e.textContent=b.dataset.tree);
- $$('[data-chapter]').forEach(e=>e.textContent=b.dataset.tree);
+ $$('[data-chapter]').forEach(e=>e.textContent=b.dataset.tree.replace(/^The\s+/,''));
  const d=$('[data-island-desc]');if(d&&b.dataset.desc)d.textContent=b.dataset.desc;
  toast('\u2316 '+b.dataset.tree+(b.dataset.desc?' — '+b.dataset.desc:''))});
 $$('form[data-wally]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const inp=f.querySelector('input');const q=inp.value.trim();if(!q)return;
@@ -277,4 +348,60 @@ $$('input[data-search]').forEach(inp=>inp.onkeydown=e=>{if(e.key!=='Enter')retur
 $$('[data-zoom]').forEach(b=>b.onclick=()=>{const m=$('#mapInner');if(!m)return;let z=parseFloat(m.dataset.z||1)+parseFloat(b.dataset.zoom);z=Math.min(1.35,Math.max(.72,z));m.dataset.z=z;m.style.transform='scale('+z+')';toast('Map zoom '+Math.round(z*100)+'%')});
 const addS=$('[data-add-section]');if(addS)addS.onclick=()=>{const t=$('[data-tree-list]');const b=document.createElement('button');b.className='leaf';b.textContent='\u25a1 Untitled section';b.onclick=()=>toast('New section — ask Wally to draft it');t.appendChild(b);toast('Section added to the hierarchy')};
 refreshPending();
+
+/* octavos e05 */
+const VARS={artifacts:{label:'$artifacts',places:4},pricing:{label:'$pricing.offer',places:3},brand:{label:'$brand.name',places:5}};
+let curVar='artifacts';
+try{const saved=JSON.parse(localStorage.getItem('aquabook-e05')||'{}');
+ Object.entries(saved).forEach(([k,v])=>{if(VARS[k]&&v)$$('[data-sync="'+k+'"]').forEach(e=>e.textContent=v)});
+ if(saved.artifacts)$('#artifactInput').value=saved.artifacts;}catch(e){}
+$$('[data-var]').forEach(b=>b.onclick=()=>{curVar=b.dataset.var;
+ $$('[data-var]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ const cur=$('[data-sync="'+curVar+'"]');if(cur)$('#artifactInput').value=cur.textContent;
+ $$('[data-flow-count]').forEach(e=>e.textContent=VARS[curVar].places);
+ toast(VARS[curVar].label+' selected — ripples to '+VARS[curVar].places+' places')});
+const _sync=syncArtifacts;
+syncArtifacts=function(v){v=(v||'').trim();if(!v)return;
+ if(curVar==='artifacts'){_sync(v)}else{
+  $$('[data-sync="'+curVar+'"]').forEach(el=>{el.textContent=v;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+  toast('≈ '+VARS[curVar].label+' rippled to '+VARS[curVar].places+' places — no forks, no stale copies.')}
+ try{const s=JSON.parse(localStorage.getItem('aquabook-e05')||'{}');s[curVar]=v;localStorage.setItem('aquabook-e05',JSON.stringify(s))}catch(e){}};
+$('#syncBtn').onclick=()=>syncArtifacts($('#artifactInput').value);
+/* archipelago islands (d02/e04) */
+const PILLARS=[['Vision','Why this exists',92],['Foundation','Ground rules',84],['Voice & Tone','How it sounds',76],['Story','The narrative',68],['Offer','What is sold',57],['Proof','Evidence',49],['Launch','Go to market',32],['Appendix','Reference',21]];
+$('[data-isles]').innerHTML=PILLARS.map(p=>'<button class="isle" data-isle="'+p[0]+'"><b>'+p[0]+'</b><small>'+p[1]+' · '+p[2]+'%</small></button>').join('');
+$$('[data-isle]').forEach(b=>b.onclick=()=>{const t=$$('[data-tree]').find(x=>x.dataset.tree===b.dataset.isle)||$$('[data-tree]')[0];
+ if(t)t.click();toast('⌖ '+b.dataset.isle+' — opened from the archipelago')});
+$$('[data-view]').forEach(b=>b.onclick=()=>{$$('[data-view]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+ const map=b.dataset.view==='map';$('[data-archi]').classList.toggle('open',map);
+ if(map)$('[data-archi]').scrollIntoView({behavior:'smooth',block:'nearest'});
+ toast(map?'Map — eight islands, one living book':'Book — back to the spread')});
+$('[data-org]').onchange=e=>toast(e.target.value+' — organization → projects, one shelf');
+/* aria-expanded sync */
+$$('[data-review]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.closest('.card')?.querySelector('.detail')?.classList.contains('open')?'true':'false')));
+$('.waitcard').addEventListener('click',()=>setTimeout(()=>$('.waitcard').setAttribute('aria-expanded',$('.waitlist').classList.contains('open')?'true':'false')));
+/* real CmdK + live search with route results */
+const searchInp=$('input[data-search]'),results=$('[data-results]');
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchInp.focus();searchInp.select()}
+ if(e.key==='Escape'){results.classList.remove('open');searchInp.setAttribute('aria-expanded','false')}});
+searchInp.addEventListener('input',()=>{const q=searchInp.value.trim().toLowerCase();
+ $$('[data-tree]').forEach(el=>{el.style.opacity=(!q||el.textContent.toLowerCase().includes(q))?'':'0.45'});
+ if(!q){results.classList.remove('open');searchInp.setAttribute('aria-expanded','false');return}
+ const hits=$$('[data-tree]').filter(el=>el.textContent.toLowerCase().includes(q));
+ results.innerHTML=hits.length?hits.map(el=>'<button role="option" data-hit="'+el.dataset.tree+'">'+el.dataset.tree+'<small>Project › Story › '+el.dataset.tree+'</small></button>').join(''):'<button disabled>No matches in this book</button>';
+ results.classList.add('open');searchInp.setAttribute('aria-expanded','true');
+ $$('[data-hit]').forEach(b=>b.onclick=()=>{const t=$$('[data-tree]').find(x=>x.dataset.tree===b.dataset.hit);if(t)t.click();
+  results.classList.remove('open');searchInp.value='';$$('[data-tree]').forEach(el=>el.style.opacity='')})});
+
+/* octavos: bottom nav + Waiting tab (shared) */
+document.querySelectorAll('[data-bottomnav]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.bottomnav [data-bottomnav]').forEach(x=>x.removeAttribute('aria-current'));
+ if(b.closest('.bottomnav'))b.setAttribute('aria-current','page');
+ if(b.dataset.click)document.querySelector(b.dataset.click)?.click();
+ const t=b.dataset.target?document.querySelector(b.dataset.target):null;
+ if(t){if(b.dataset.open)t.classList.add('open');t.setAttribute('tabindex','-1');
+  t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>t.focus({preventScroll:true}),350);}
+ if(b.getAttribute('aria-controls'))setTimeout(()=>b.setAttribute('aria-expanded','true'),50);
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('[aria-expanded="true"]').forEach(x=>{if(x.dataset.bottomnav||x.classList.contains('waiting-tab'))x.setAttribute('aria-expanded','false')})});
 </script></body></html>
