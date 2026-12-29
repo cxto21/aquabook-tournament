@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B-01 The Reading Room — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% 10%,#0e5a66,#06333B 55%,#04242b);color:#FBFAF6}
+:root{--aq:#06333B;--iv:#FBFAF6;--teal:#0f766e;--mint:#cfe8e2;--gold:#d9a441;--line:#ffffff2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.logo{font-family:Fraunces,serif;font-size:30px}.logo small{display:block;font:600 9px Inter;letter-spacing:.28em;color:#8fd8cf}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#ffffff12;font-size:13px}
+.search{background:#ffffff14;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#cfe8e2;min-width:220px}
+.book{background:linear-gradient(90deg,#efe9dc,#FBFAF6 6%,#FBFAF6 47%,#e6ddcb 50%,#FBFAF6 53%,#f3eee1);color:#173a3e;border-radius:6px 14px 14px 6px;box-shadow:0 30px 70px #0009, inset 0 0 0 1px #0001;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.page{padding:34px 38px;min-height:560px}.page+.page{border-left:1px solid #d8cfba}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5b7a7c;display:flex;justify-content:space-between;gap:10px}
+h1,h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;line-height:1.02;margin:18px 0}
+h1{font-size:clamp(38px,4.2vw,58px)}h2{font-size:32px}p{line-height:1.65;color:#40585a}
+.chip{display:inline-block;background:#dceee9;border-bottom:1px dashed #0f766e;border-radius:5px;padding:2px 7px;font-family:ui-monospace,monospace;font-size:.86em;color:#075e57}
+[contenteditable]{outline:none;border-bottom:1px dashed #0f766e;background:#dceee955;border-radius:4px;padding:0 3px}
+[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #14b8a6}
+.panel{border:1px solid var(--line);border-radius:16px;background:#073d47cc;padding:20px;backdrop-filter:blur(8px)}
+.panel h3{font-family:Fraunces,serif;font-style:italic;font-size:24px;margin:0 0 14px;font-weight:500}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.tree li:hover,.tree li.active{background:#ffffff1c}.tree .lvl2{margin-left:22px}.tree .lvl3{margin-left:44px;color:#cfe8e2}
+.check{float:right;color:#34d399}.dot{float:right;color:var(--gold);font-size:12px}
+.card{background:#0a4652;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.ivory{background:var(--iv);color:#173a3e}.card.ivory p{color:#5b6b6c}
+.btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 18px}
+.btn.primary{background:var(--iv);color:var(--aq);border-color:var(--iv);font-weight:600}
+.btn.teal{background:#0b6b63;color:#fff;border-color:#0b6b63;font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #ddd3bd;padding:10px}
+.quote{border-left:3px solid #14919b;background:#eef3ec;padding:16px 20px;font-family:Fraunces,serif;font-style:italic;font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--iv);color:var(--aq);padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.35s;z-index:50;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#e3efe9;border-radius:12px;padding:12px;margin:16px 0;color:#173a3e;font-size:13px}
+.editbar input{flex:1;min-width:130px;padding:9px;border:1px solid #b9d4cc;border-radius:8px;font:inherit}
+.flash{animation:flash 1s}@keyframes flash{0%{background:#fde68a}100%{background:transparent}}
+@media(max-width:1100px){.book{grid-template-columns:1fr}.page{min-height:auto}}
+
+header{display:flex;align-items:center;gap:26px;padding:18px 34px}header nav a{margin-right:22px;padding-bottom:6px}header nav a.on{border-bottom:2px solid #2dd4bf}
+.hero{padding:8px 40px 0;display:flex;justify-content:space-between;align-items:flex-end}.hero h1{font-size:clamp(56px,7vw,96px);margin:0}
+.grid{display:grid;grid-template-columns:430px 1fr 400px;gap:24px;padding:22px 34px;align-items:start}
+.spines{display:flex;align-items:flex-end;gap:6px;border-bottom:14px solid #0b4a56;padding:0 6px}
+.sp{flex:1;height:330px;border-radius:5px 10px 10px 5px;padding:20px 12px;writing-mode:vertical-rl;font-family:Fraunces,serif;font-style:italic;font-size:24px;box-shadow:inset 5px 0 #0004,0 18px 30px #0008;cursor:pointer}
+.sp:hover{transform:translateY(-8px)}.sp{transition:.25s}
+.selector{margin:0 34px 30px;display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:#073d47}
+@media(max-width:1250px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo" style="font-family:Inter;font-style:normal;font-weight:700;font-size:24px">◉ Aqua Book</div><span style="letter-spacing:.18em;font-size:12px">|&nbsp; AQUA BOOK / LIBRARY</span>
+<nav style="margin:auto"><a class="on" href="#">Library</a><a href="#">Reading Room</a><a href="#">Sheets</a><a href="#">Artifacts</a><a href="#">Activity</a></nav>
+<input class="search" id="search" placeholder="⌕ Search books, sheets, $ artifacts"><span>🔔</span><span class="pill">AB&nbsp; Ava B. ▾</span><button class="btn">New Book ＋</button></header>
+<div class="hero"><div><h1>The Reading Room</h1><p style="color:#d7ece8;font-size:19px;max-width:560px">Your living project books, bound as A4 sheets — browse, open, and let agents keep them in sync.</p>
+<p style="color:#5eead4;letter-spacing:.18em;font-size:12px">B-01 &nbsp;•&nbsp; CONCEPT &nbsp;•&nbsp; LIBRARY SHELF VIEW</p></div>
+<p style="text-align:right;letter-spacing:.2em;font-size:12px">TUESDAY 14 MAY<br>SHEET 04 / HARBOR PROJECT<br>〰〰</p></div>
+<div class="grid">
+<div><div class="spines">
+<div class="sp" style="background:#083f4a">Harbor Project</div><div class="sp" style="background:#128091;height:300px">Atlas</div>
+<div class="sp" style="background:#efe6d2;color:#43514c;height:280px">Field Notes</div><div class="sp" style="background:#06333B;height:310px">North Pier</div>
+<div class="sp" style="background:#f3eee1;color:#43514c;height:290px">Studio Log</div><div class="sp" style="background:#0b6b63;height:270px">Memos</div></div>
+<p class="kicker" style="color:#8fd8cf;padding:12px 4px"><span>06 &nbsp;BOOKS</span><span>A4 • IVORY • CLOTH-BOUND</span></p>
+<div class="panel"><b>▤ Physical shelf, digital sync</b><p style="color:#cfe8e2">Every cover opens to its A4 sheets.<br>Changes stay synced. <span style="float:right">→</span></p></div></div>
+<main class="book">
+<section class="page"><div class="kicker"><span>FOLIO 001 — 002 • HARBOR PROJECT</span></div>
+<h1 id="pageTitle" data-bind="brandName">Harbor Project</h1><p>〰〰〰</p>
+<p>A living book for the harbor renewal — <span data-bind="pitch">scope, story, and next steps</span>, kept current as one shared source.</p>
+<p>This sheet holds the intent. Everything below nests and stays linked — pillars hold nodes, nodes hold sheets, sheets hold $ artifacts.</p>
+<div class="editbar"><b>✎ $pitch</b><input data-input="pitch" value="scope, story, and next steps"><small id="syncState">● Synced</small></div>
+<p class="serif" style="font-size:19px">“ Built by hand, kept in sync.</p><p><small>— AQUA BOOK, SHEET 001</small></p>
+<p class="kicker"><span>AQUA BOOK • Ⓐ4 • IVORY</span><span>#FBFAF6</span></p></section>
+<section class="page"><div class="kicker"><span>HIERARCHY • LIVE TREE</span><span>SHEET 002 — OVERVIEW 🍃</span></div>
+<h2><span style="color:#14919b">#</span> Project</h2><p><span data-bind="brandName">Harbor Project</span> — living book <span style="float:right;color:#0f766e">● Live</span></p>
+<ul class="tree" style="color:#173a3e">
+<li data-page="Pillars — Context · Design · Launch"><b>## Pillars</b> <span class="pill" style="color:#075e57">Context</span> <span class="pill" style="color:#075e57">Design</span> <span class="pill" style="color:#075e57">Launch</span></li>
+<li class="lvl2"><b>### Nodes</b></li>
+<li class="lvl3" data-page="Vision &amp; scope">■ Vision &amp; scope <span style="float:right">3 sheets</span></li>
+<li class="lvl3" data-page="Identity &amp; site">■ Identity &amp; site <span style="float:right">5 sheets</span></li>
+<li class="lvl3" data-page="Sequencing">■ Sequencing <span style="float:right">2 sheets</span></li></ul>
+<p class="kicker" style="margin-top:26px"><span>SYNCED ARTIFACTS • $ SELECTOR</span></p>
+<p><span class="chip">▤ $pitch</span> to IBM Plex Mono &nbsp;<span style="color:#0f766e">● Synced ✓</span></p>
+<p><span class="chip">◉ $logo</span> &nbsp;<span style="color:#0f766e">● Synced</span> <button class="btn" style="color:#075e57;border-color:#b9d4cc" onclick="toast('＋ New $artifact added to selector')">＋ Add $</button></p>
+<p><small>🔗 Artifacts update everywhere this book <u>is referenced</u>.</small></p>
+<p class="kicker"><span>002 → NEXT: PILLARS</span><span>〰</span></p></section></main>
+<aside class="panel" style="background:var(--iv);color:#173a3e"><p class="kicker"><span>AGENT PROPOSALS ∿</span></p>
+<h3 style="font-size:34px">Waiting for you</h3><p style="text-align:right"><span class="pill" style="color:#075e57"><b class="waitCount">2</b> Needs review</span></p>
+<div id="waitingList">
+<div class="card ivory waiting" style="border:1px solid #ddd3bd"><small>✦ AGENT • SHEET 002 <span style="float:right">2m ago</span></small>
+<h4 class="serif" style="font-size:21px;margin:10px 0">Tighten the pitch around the harbor story</h4><p>Rewrote the opening to lead with the community impact, kept your structure intact.</p>
+<span class="chip">$pitch</span> <span class="chip">Sheet 002</span> <button class="btn teal approve">✓ Approve</button> <button class="btn reject" style="color:#075e57;border-color:#b9d4cc">Review →</button></div>
+<div class="card ivory waiting" style="border:1px solid #ddd3bd"><small>☰ AGENT • SHEET 004 <span style="float:right">18m ago</span></small>
+<h4 class="serif" style="font-size:21px;margin:10px 0">Refresh logo lockup for light paper</h4><p>Added a deep-teal variant for ivory sheets and updated the $logo reference.</p>
+<span class="chip">$logo</span> <span class="chip">Sheet 004</span> <button class="btn teal approve">✓ Approve</button> <button class="btn reject" style="color:#075e57;border-color:#b9d4cc">Review →</button></div></div>
+<p><a href="#" style="color:#075e57">View all proposals →</a></p><hr><p>Agents propose. You decide.<br>Nothing changes without you.</p></aside>
+</div>
+<div class="selector"><span class="pill">$</span><span style="letter-spacing:.22em">SELECTOR</span>
+<button class="btn primary">▤ $ pitch &nbsp;<span style="color:#0f766e">● Synced</span> ▾</button>
+<button class="btn">▣ $ logo &nbsp;<span style="color:#2dd4bf">● Synced</span> ▾</button>
+<button class="btn">⑂ one-liner &nbsp; Synced ▾</button>
+<span style="margin-left:auto"><b>Synced artifacts</b><br><small>3 linked • Updates everywhere</small></span>
+<button class="btn" style="border-radius:50%">🔗</button><button class="btn" style="border-radius:50%">→</button></div><div class="toast" id="toast"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const artifacts={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',pitch:'a calm coastal stay',pricing:'$220 / night',logo:'Aqua Book'};
+function sync(key,val,src){artifacts[key]=val;$$('[data-bind="'+key+'"]').forEach(el=>{if(el!==src){el.textContent=val;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});$$('[data-input="'+key+'"]').forEach(el=>{if(el!==src)el.value=val});const s=$('#syncState');if(s)s.textContent='● $artifacts synced · just now';}
+$$('[data-bind]').forEach(el=>{el.contentEditable=true;el.title='Edit — syncs everywhere';el.addEventListener('input',()=>sync(el.dataset.bind,el.textContent.trim(),el))});
+$$('[data-input]').forEach(el=>el.addEventListener('input',()=>sync(el.dataset.input,el.value,el)));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.approve,.reject').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),ok=b.classList.contains('approve');c.style.transition='.4s';c.style.opacity=0;c.style.transform='translateX(24px)';setTimeout(()=>{c.remove();const n=$$('.card.waiting').length;$$('.waitCount').forEach(e=>e.textContent=n);if(!n){const w=$('#waitingList');if(w)w.innerHTML='<p style="opacity:.8">All clear — nothing waiting. ✓</p>'}},380);toast(ok?'✓ Approved — applied to the book':'✕ Rejected — sent back to agent')});
+$$('.tree li[data-page]').forEach(li=>li.onclick=()=>{$$('.tree li').forEach(x=>x.classList.remove('active'));li.classList.add('active');const t=$('#pageTitle');if(t){t.textContent=li.dataset.page;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}const cr=$('#crumb');if(cr)cr.textContent=li.dataset.crumb||li.textContent.trim();toast('Opened '+li.dataset.page)});
+const q=$('#search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();$$('.tree li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
