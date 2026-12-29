@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-01 Orange Yachts — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% 10%,#0e5a66,#06333B 55%,#04242b);color:#FBFAF6}
+:root{--aq:#06333B;--iv:#FBFAF6;--teal:#0f766e;--mint:#cfe8e2;--gold:#d9a441;--line:#ffffff2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.logo{font-family:Fraunces,serif;font-size:30px}.logo small{display:block;font:600 9px Inter;letter-spacing:.28em;color:#8fd8cf}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#ffffff12;font-size:13px}
+.search{background:#ffffff14;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#cfe8e2;min-width:220px}
+.book{background:linear-gradient(90deg,#efe9dc,#FBFAF6 6%,#FBFAF6 47%,#e6ddcb 50%,#FBFAF6 53%,#f3eee1);color:#173a3e;border-radius:6px 14px 14px 6px;box-shadow:0 30px 70px #0009, inset 0 0 0 1px #0001;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.page{padding:34px 38px;min-height:560px}.page+.page{border-left:1px solid #d8cfba}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5b7a7c;display:flex;justify-content:space-between;gap:10px}
+h1,h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;line-height:1.02;margin:18px 0}
+h1{font-size:clamp(38px,4.2vw,58px)}h2{font-size:32px}p{line-height:1.65;color:#40585a}
+.chip{display:inline-block;background:#dceee9;border-bottom:1px dashed #0f766e;border-radius:5px;padding:2px 7px;font-family:ui-monospace,monospace;font-size:.86em;color:#075e57}
+[contenteditable]{outline:none;border-bottom:1px dashed #0f766e;background:#dceee955;border-radius:4px;padding:0 3px}
+[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #14b8a6}
+.panel{border:1px solid var(--line);border-radius:16px;background:#073d47cc;padding:20px;backdrop-filter:blur(8px)}
+.panel h3{font-family:Fraunces,serif;font-style:italic;font-size:24px;margin:0 0 14px;font-weight:500}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.tree li:hover,.tree li.active{background:#ffffff1c}.tree .lvl2{margin-left:22px}.tree .lvl3{margin-left:44px;color:#cfe8e2}
+.check{float:right;color:#34d399}.dot{float:right;color:var(--gold);font-size:12px}
+.card{background:#0a4652;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.ivory{background:var(--iv);color:#173a3e}.card.ivory p{color:#5b6b6c}
+.btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 18px}
+.btn.primary{background:var(--iv);color:var(--aq);border-color:var(--iv);font-weight:600}
+.btn.teal{background:#0b6b63;color:#fff;border-color:#0b6b63;font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #ddd3bd;padding:10px}
+.quote{border-left:3px solid #14919b;background:#eef3ec;padding:16px 20px;font-family:Fraunces,serif;font-style:italic;font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--iv);color:var(--aq);padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.35s;z-index:50;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#e3efe9;border-radius:12px;padding:12px;margin:16px 0;color:#173a3e;font-size:13px}
+.editbar input{flex:1;min-width:130px;padding:9px;border:1px solid #b9d4cc;border-radius:8px;font:inherit}
+.flash{animation:flash 1s}@keyframes flash{0%{background:#fde68a}100%{background:transparent}}
+@media(max-width:1100px){.book{grid-template-columns:1fr}.page{min-height:auto}}
+
+header{display:flex;align-items:center;gap:22px;padding:14px 26px;border-bottom:1px solid var(--line)}header nav a{margin-right:22px;padding-bottom:8px}header nav a.on{border-bottom:2px solid #2dd4bf}
+.wrap{display:grid;grid-template-columns:400px 1fr 390px;gap:0;align-items:stretch}
+.shelfcol{background:linear-gradient(#04242b,#06333B);padding:0 0 20px}
+.wood{background:linear-gradient(#5b3a24,#3d2716);padding:18px 14px 10px;margin-bottom:8px;box-shadow:inset 0 -8px 14px #0009}
+.spines{display:flex;gap:5px;align-items:flex-end}.sp{flex:1;height:240px;background:linear-gradient(90deg,#083f4a,#0b5563);border-radius:3px 6px 6px 3px;writing-mode:vertical-rl;padding:14px 8px;font-family:Fraunces,serif;font-style:italic;box-shadow:inset 4px 0 #0005}
+.sp.lean{transform:rotate(-7deg);height:260px;background:#0a4a56}
+.lib{padding:16px 22px}.lib a{display:block;padding:8px 12px;border-radius:9px}.lib a.on{background:#0e5563}
+main{padding:28px}.right{padding:22px 22px 22px 0}
+@media(max-width:1250px){.wrap{grid-template-columns:1fr}.right{padding:22px}}
+</style></head><body>
+<header><div class="logo" style="font-size:27px">💧📖 Aqua Book</div><span style="color:#8fd8cf">• Living project book</span>
+<input class="search" id="search" placeholder="⌕ Search the book…  ⌘K" style="margin:auto">
+<nav><a class="on" href="#">Library</a><a href="#">Projects</a><a href="#">Recent</a><a href="#">Shared</a></nav>
+<span class="pill">● Concept c-01</span><span style="color:#5eead4">Reading Room library</span><span class="pill">AK</span><span>🔔</span></header>
+<div class="wrap">
+<aside class="shelfcol"><div class="wood"><div class="spines">
+<div class="sp">Harbour Renewal</div><div class="sp lean" style="flex:1.5">Orange Yachts — Project Book ⛵</div>
+<div class="sp">Brand System</div><div class="sp">Content Notes</div><div class="sp">Site Redesign</div><div class="sp">Operations</div><div class="sp">Q3 Timeline</div></div></div>
+<div class="wood"><div class="spines"><div class="sp" style="height:210px">Veranda Range</div><div class="sp" style="height:210px">Deck Materials</div><div class="sp" style="height:210px">Deck Materials</div><div class="sp" style="height:210px">Interior Notes</div><div class="sp" style="height:210px">Client Archive</div><div class="sp" style="height:210px">Season 2026</div></div></div>
+<div class="lib"><p class="kicker" style="color:#5eead4"><span>LIBRARY</span></p>
+<ul class="tree"><li data-page="All Projects">📖 All Projects <span style="float:right">6</span></li>
+<li class="active" data-page="Orange Yachts">● <span data-bind="brandName">Orange Yachts</span><span class="check">●</span></li>
+<li class="lvl2" data-page="Brand — principles &amp; palette">Brand</li>
+<li class="lvl2" data-page="Charter — fleet &amp; routes">Charter</li>
+<li class="lvl2" data-page="Website — direction">Website</li>
+<li class="lvl2" data-page="Materials — deck &amp; interior">Materials</li>
+<li data-page="Harbour Renewal">Harbour Renewal</li><li data-page="Veranda Range">Veranda Range</li></ul>
+<p class="pill" style="display:flex;justify-content:space-between;margin-top:22px"><span>🍃 Last synced</span><span>2 min ago ✓</span></p></div></aside>
+<main><div class="book">
+<section class="page"><p style="font-size:13px">Project › Area › Topic › <u id="crumb">Detail</u></p>
+<h1 id="pageTitle" data-bind="brandName" style="font-size:clamp(44px,4.5vw,64px)">Orange Yachts</h1><p style="color:#14919b">〰〰〰〰 💧</p>
+<p>A living summary of the yacht brand — scope, voice and next steps.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #ddd3bd;border-bottom:1px solid #ddd3bd;padding:14px 0">
+<div><small>Owner</small><br><span class="pill" style="color:#075e57">AK</span> A. Keller</div><div><small>Updated</small><br>Today, 09:41</div><div><small>Status</small><br><span style="color:#0f766e">●</span> In progress</div></div>
+<p>We are shaping a calm, confident identity for a modern charter fleet. The voice stays clear and unhurried, with photography leading.</p>
+<p>Primary name in use: <span class="chip">$brand.brandName</span> 🔗<br>across all client-facing pages — <b data-bind="brandName">Orange Yachts</b>.</p>
+<div class="editbar"><b>✎ Edit $brand.brandName</b><input data-input="brandName" value="Orange Yachts"><small id="syncState">● Synced everywhere</small></div>
+<p class="kicker"><span>FOCUS</span></p><p>💧 Brand principles <span style="float:right">›</span></p><p>◎ Tone of voice</p><p>▦ Website direction</p>
+<p class="kicker"><span>🔗 Linked to 4 details</span><span>Page 12 of 28</span></p></section>
+<section class="page"><div class="kicker"><span></span><span>DETAIL 💧</span></div>
+<h2>What this means</h2><p>— One name, used consistently.<br>— Short, warm sentences.<br>— Imagery over decoration.</p>
+<p class="kicker" style="margin-top:34px"><span>DECISIONS</span></p>
+<p>— Use <span class="chip">$brand.brandName</span> consistently<br><small><span style="color:#0f766e">●</span> Confirmed · Mar 12</small></p>
+<p>— Keep palette to deep teal + ivory<br><small>Proposed · Mar 14</small></p>
+<div class="quote" style="font-family:Inter;font-style:normal;font-size:15px">💡 <b>Agent note</b><br>Suggestions appear here for your approval.</div>
+<p style="margin-top:120px">Next review — Friday <span style="float:right;color:#075e57">→ Continue reading →</span></p></section>
+</div></main>
+<aside class="right"><section class="panel"><h3 style="font-size:32px">Waiting for you <span class="pill waitCount" style="float:right">3</span></h3>
+<p style="color:#8fd8cf">✦ Agent approvals</p><div id="waitingList">
+<div class="card ivory waiting"><small>✦ <b>Research Agent</b> <span style="float:right">2m ago</span></small><h4 class="serif" style="font-size:23px;margin:10px 0">Update brand name</h4>
+<p>Replace placeholder with <span class="chip">$brand.brandName</span> in the intro.</p>
+<button class="btn teal approve">Approve</button> <button class="btn reject" style="color:#173a3e;border-color:#b9d4cc">Edit</button><p style="text-align:right"><a href="#" style="color:#075e57">View diff ↗</a></p></div>
+<div class="card ivory waiting"><small>▤ <b>Content Agent</b> <span style="float:right">18m ago</span></small><h4 class="serif" style="font-size:23px;margin:10px 0">Tighten intro paragraph</h4>
+<p>Shorten to two sentences for the cover spread.</p>
+<button class="btn teal approve">Approve</button> <button class="btn reject" style="color:#173a3e;border-color:#b9d4cc">Edit</button><p style="text-align:right"><a href="#" style="color:#075e57">View diff ↗</a></p></div>
+<div class="card ivory waiting"><small>▦ <b>Structure Agent</b> <span style="float:right">1h ago</span></small><h4 class="serif" style="font-size:23px;margin:10px 0">Add Materials to Area</h4>
+<p>Create a new topic under this project.</p>
+<button class="btn teal approve">Approve</button> <button class="btn reject" style="color:#173a3e;border-color:#b9d4cc">Edit</button><p style="text-align:right"><a href="#" style="color:#075e57">View diff ↗</a></p></div></div>
+<p style="text-align:center"><a href="#">View all requests →</a></p><hr style="border-color:var(--line)"><p style="color:#cfe8e2">💧 Changes apply only after approval.</p></section></aside>
+</div><div class="toast" id="toast"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const artifacts={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',pitch:'a calm coastal stay',pricing:'$220 / night',logo:'Aqua Book'};
+function sync(key,val,src){artifacts[key]=val;$$('[data-bind="'+key+'"]').forEach(el=>{if(el!==src){el.textContent=val;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});$$('[data-input="'+key+'"]').forEach(el=>{if(el!==src)el.value=val});const s=$('#syncState');if(s)s.textContent='● $artifacts synced · just now';}
+$$('[data-bind]').forEach(el=>{el.contentEditable=true;el.title='Edit — syncs everywhere';el.addEventListener('input',()=>sync(el.dataset.bind,el.textContent.trim(),el))});
+$$('[data-input]').forEach(el=>el.addEventListener('input',()=>sync(el.dataset.input,el.value,el)));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.approve,.reject').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),ok=b.classList.contains('approve');c.style.transition='.4s';c.style.opacity=0;c.style.transform='translateX(24px)';setTimeout(()=>{c.remove();const n=$$('.card.waiting').length;$$('.waitCount').forEach(e=>e.textContent=n);if(!n){const w=$('#waitingList');if(w)w.innerHTML='<p style="opacity:.8">All clear — nothing waiting. ✓</p>'}},380);toast(ok?'✓ Approved — applied to the book':'✕ Rejected — sent back to agent')});
+$$('.tree li[data-page]').forEach(li=>li.onclick=()=>{$$('.tree li').forEach(x=>x.classList.remove('active'));li.classList.add('active');const t=$('#pageTitle');if(t){t.textContent=li.dataset.page;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}const cr=$('#crumb');if(cr)cr.textContent=li.dataset.crumb||li.textContent.trim();toast('Opened '+li.dataset.page)});
+const q=$('#search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();$$('.tree li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
