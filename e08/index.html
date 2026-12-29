@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book e-08 — Archipelago</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#05302f;color:#10322f}
+:root{--deep:#05302f;--deep2:#07403d;--aqua:#159a8c;--aqua2:#2fbfae;--mint:#bfe8dd;--ivory:#f7f1e1;--paper:#fffaf0;--ink:#0b3532;--mut:#6d837c;--amber:#d98a3d;--line:#0b353222}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:560}
+button{font:inherit;cursor:pointer}input{font:inherit}
+.tok{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:#dcefe4;color:#0a6a5e;border:1px dashed #159a8c88;border-radius:6px;padding:2px 6px;vertical-align:baseline}
+.tok:hover{background:#bfe8dd;transform:translateY(-1px)}
+[data-val]{transition:background .4s}
+.flash{animation:fl 1.2s}@keyframes fl{0%{background:#ffe9a8;box-shadow:0 0 0 4px #ffe9a8}100%{background:transparent;box-shadow:none}}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid #ffffff33;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ee6a8;display:inline-block}
+.dot.amber{background:var(--amber)}
+.approve{background:var(--ivory);color:var(--ink);border:0;border-radius:999px;padding:8px 20px;font-weight:700}
+.approve:hover{background:#fff}.ghost{background:transparent;color:inherit;border:1px solid #ffffff44;border-radius:999px;padding:8px 16px;font-weight:600}
+.ghost:hover{border-color:#fff}
+.wait-card{border:1px solid #ffffff2a;border-radius:16px;padding:16px;margin:12px 0;background:#ffffff0d;transition:.35s}
+.wait-card.done{opacity:.55}.wait-card.done .approve,.wait-card.done .ghost{display:none}
+.wait-card h4{margin:0 0 5px;font-size:15px}.wait-card p{margin:0 0 12px;font-size:12.5px;opacity:.75;line-height:1.5}
+.wicon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;float:left;margin-right:11px;font-weight:900;color:#fff}
+.hier{font-size:14px}.hier .row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left}
+.hier .row:hover{background:#ffffff14}.hier .kids{margin-left:22px;border-left:1px dotted #ffffff44;padding-left:8px}
+.hier .hash{background:#0e6f66;color:#cffff4;border-radius:6px;padding:1px 7px;font-weight:800}
+.hier .st{margin-left:auto;font-size:11px;color:#7fe3c0}.hier .st.amber{color:#f0a35e}
+.search{background:#ffffff10;border:1px solid #ffffff2e;color:inherit;border-radius:10px;padding:9px 13px;min-width:190px}
+.search::placeholder{color:#ffffff88}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#07332f;color:#eafff8;border:1px solid #2fbfae;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:60;font-size:13px;box-shadow:0 14px 40px #0008}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#editor{position:fixed;z-index:70;width:320px;background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 24px 60px #0009;display:none}
+#editor.open{display:block}#editor label{font-family:ui-monospace,monospace;font-size:12px;color:#0a6a5e;font-weight:700}
+#editor input{width:100%;padding:10px;border:1px solid #c9d8cf;border-radius:10px;margin:9px 0;background:#fff}
+#editor p{font-size:12px;color:var(--mut);margin:0 0 11px;line-height:1.45}
+#editor .apply{background:var(--deep2);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.ring{outline:3px solid var(--aqua2)!important;outline-offset:3px}
+.thumb{width:76px;height:64px;border-radius:10px;float:right;margin-left:10px;background:linear-gradient(160deg,#ffe9c4,#9fd8cf 45%,#0e6f66);position:relative;overflow:hidden}
+.thumb:after{content:"";position:absolute;inset:auto -10px 8px;height:26px;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 8px,#ffffff88 9px 10px)}
+.logo{font-family:Fraunces,serif;font-size:27px;color:var(--ivory);line-height:1}.logo small{display:block;font-family:Inter;font-size:8.5px;letter-spacing:.32em;color:#8fd8cb;margin-top:3px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr!important}.side,.right{position:static!important}}
+
+body{background:radial-gradient(1100px 650px at 30% 20%,#0d5a55,transparent),linear-gradient(150deg,#074a47,#032726);color:#eafff8;min-height:100vh}
+.top{display:flex;align-items:center;gap:20px;padding:16px 26px;border-bottom:1px solid #ffffff1e;flex-wrap:wrap}
+.top .sp{flex:1}.grid{display:grid;grid-template-columns:1.25fr .95fr 360px;gap:20px;padding:22px 26px 110px}
+.map{position:relative;min-height:760px;border-radius:24px;background:radial-gradient(420px 260px at 25% 35%,#2fbfae33,transparent),radial-gradient(380px 300px at 75% 70%,#159a8c2e,transparent),repeating-radial-gradient(ellipse at 30% 40%,transparent 0 46px,#ffffff10 47px 48px)}
+.island{position:absolute;width:252px;background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;box-shadow:0 22px 44px #0007;cursor:pointer;transition:.25s;border:0;text-align:left}
+.island:hover{transform:translateY(-4px)}.island.sel{outline:3px solid var(--aqua2)}
+.island h3{font-size:25px;line-height:1.15;margin:10px 0}.island p{font-size:12.5px;line-height:1.55;color:#52665e}
+.island .meta{display:flex;justify-content:space-between;font-size:11px;border-top:1px solid #e5dcc4;padding-top:9px}
+.hash2{background:#0a6a66;color:#fff;border-radius:6px;padding:2px 7px;font-weight:800;font-size:12px}
+.page{background:var(--paper);color:var(--ink);border-radius:8px;padding:38px 40px;box-shadow:0 28px 60px #0008}
+.page h1{font-size:44px;line-height:1.12;margin:18px 0}.page h1 em{color:#128273}
+.page p{line-height:1.65;font-size:14.5px}table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:11px 8px;border-bottom:1px solid #e5dcc4;text-align:left}tr.hl{background:#dcefe4}
+.quote{background:#e7f0e6;border-left:4px solid var(--aqua);border-radius:10px;padding:18px;font-family:Fraunces,serif;font-size:21px;line-height:1.35}
+.right{border:1px solid #ffffff2a;border-radius:20px;padding:20px;background:#ffffff0a;height:fit-content}
+.right h2{font-size:30px;margin:0}.right h2 em{font-weight:400}
+.wallybar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(1180px,94vw);background:#063633ee;border:1px solid #2fbfae66;border-radius:999px;padding:13px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;z-index:20;box-shadow:0 22px 50px #0009}
+.legend{position:absolute;left:14px;bottom:64px;border:1px solid #ffffff33;border-radius:14px;padding:13px 16px;font-size:12px;line-height:1.9;background:#042b2a99}
+.zoom{position:absolute;left:14px;bottom:190px;display:grid}.zoom button{width:38px;height:38px;background:#042b2a;color:#fff;border:1px solid #ffffff33}
+@media(max-width:1200px){.grid{grid-template-columns:1fr}.island{position:static;width:auto;margin:12px}.map{min-height:0;padding:10px}}
+</style></head><body>
+<header class="top"><div class="logo">▤ Aqua Book<small>LIVING PROJECT BOOK</small></div>
+<span class="pill">▤ a-01 &nbsp;Reading Room ⌄</span><span class="sp"></span>
+<span style="font-size:13px">↻ Last synced <span class="sync-time">2 min ago</span></span>
+<span class="pill">🔗 <em>$artifacts</em> synced <span class="dot"></span></span>
+<input class="search" placeholder="Search this book…  ⌘K"><span>♡</span><button class="ghost">⇪ Share</button>
+<span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#f2c9a4,#7a4a35);display:grid;place-items:center;font-weight:800">JT</span></header>
+
+<div class="grid"><section class="map" id="map">
+<p style="position:absolute;left:16px;top:6px"><span class="pill" style="background:#128273;border:0">e-08</span> <em class="serif" style="font-size:30px">Archipelago</em><br>
+<small style="color:#a9cdc6">Every section is an island.<br>Sync flows by route.</small></p>
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 700 760" preserveAspectRatio="none">
+<path d="M180,300 C320,260 380,360 300,470 C240,550 420,600 500,690 M430,180 C380,300 470,380 520,470" fill="none" stroke="#2fbfae" stroke-dasharray="3 8" stroke-width="2"/></svg>
+
+<article class="island sel" id="sec-project" style="left:3%;top:19%" data-island="Project"><span class="hash2">#</span> Project <span style="float:right;color:#128273;font-size:12px">● Synced</span>
+<h3>The house by the water, made inviting.</h3><p><span data-val="brandName">Harbor House</span> — <span data-val="pitch">a calm coastal stay</span> where design, light and quiet hospitality come together.</p>
+<p><button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> <button class="tok" data-var="pitch" title="Edit $project.pitch — propagates everywhere">$project.pitch</button></p><div style="font-size:44px;color:#7fa99c">⌂≋</div>
+<div class="meta"><span>04 — Project</span><span>● Synced</span></div></article>
+
+<article class="island" id="sec-brand" style="right:4%;top:13%;width:228px" data-island="Brand"><span class="hash2">#</span> Brand <span style="float:right;color:#128273;font-size:12px">● Synced</span>
+<h3><em>Warm, restrained, unhurried.</em></h3><p><button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> <button class="tok" data-var="voice" title="Edit $brand.voice — propagates everywhere">$brand.voice</button><br><span data-val="voice">warm, restrained, unhurried</span></p><p style="font-size:26px;color:#7fa99c">≋≋≋</p></article>
+
+<article class="island" id="sec-marketing" style="left:34%;top:38%" data-island="Marketing"><span class="hash2">##</span> Marketing <span style="float:right;color:#128273;font-size:12px">● Synced</span>
+<h3>How we tell it, and what it costs.</h3><p>Our message stays close to <button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> and speaks in a voice that feels like <button class="tok" data-var="voice" title="Edit $brand.voice — propagates everywhere">$brand.voice</button>.</p>
+<p class="quote" style="font-size:15px;padding:11px">“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”</p>
+<div class="meta"><span>05 — Marketing</span><span style="color:var(--amber)">● In review</span></div></article>
+
+<article class="island" id="sec-channels" style="left:7%;bottom:5%;width:228px" data-island="Channels"><span class="hash2">###</span> Channels <span style="float:right;color:var(--amber);font-size:12px">● 1 change</span>
+<h3>Where it lives.</h3><p>Message flows to $project.channels — never loud, always lived-in.</p>
+<p><button class="tok" data-var="audience" title="Edit $audience.primary — propagates everywhere">$audience.primary</button> <button class="tok" data-var="pitch" title="Edit $project.channels — propagates everywhere">$project.channels</button></p><p>◎ ✉ ▣</p>
+<div class="meta"><span>06 — Channels</span><span style="color:var(--amber)">● 1 change</span></div></article>
+
+<article class="island" id="sec-pricing" style="right:3%;bottom:16%;width:238px" data-island="Pricing"><span class="hash2">##</span> Pricing <small>Linked to $pricing.base</small>
+<h3>What it costs, by season.</h3><p>Spring — Weeknight <b style="float:right"><span data-val="spring">$180</span> / night</b><br><br>
+Spring — Weekend <b style="float:right"><span data-val="weekend">$220</span> / night</b><br><br>Peak Season <b style="float:right"><span data-val="peak">$310</span> / night</b></p>
+<div class="meta"><span>07 — Pricing</span><span style="color:var(--amber)">● 1 change</span></div></article>
+<div id="sec-audience"></div>
+<div class="zoom"><button id="zin">＋</button><button id="zout">−</button><button>◎</button></div>
+<div class="legend">--- Sync route<br><span style="color:#2ee6a8">●</span> Synced<br><span style="color:var(--amber)">●</span> In review / change<br>○ Linked</div>
+<p style="position:absolute;left:16px;bottom:8px;font-size:13px"><span data-val="brandName">Harbor House</span> — Living Book<br><span class="dot"></span> 4 islands synced · 2 changes pending</p>
+</section>
+
+<article class="page"><small style="letter-spacing:.14em">AQUA BOOK — <span data-val="brandName">Harbor House</span> &nbsp; 05 — MARKETING &amp; PRICING</small>
+<span class="tag pill" style="float:right;color:#0a6a66;border-color:#bcd8cc">↻ Synced to $artifacts</span>
+<h1>How we <em>tell it,</em><br>and what it costs.</h1><h2>## Marketing</h2>
+<p>We invite guests to slow down.<br>Our message stays close to <button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> and speaks to <button class="tok" data-var="audience" title="Edit $audience.primary — propagates everywhere">$audience.primary</button> in a voice that feels like <button class="tok" data-var="voice" title="Edit $brand.voice — propagates everywhere">$brand.voice</button> — never loud, always lived-in.</p>
+<div class="quote">“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”<br><small>— <button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button></small></div>
+<h2 style="margin-top:28px">### Pricing <small style="float:right;font-size:12px;font-family:Inter">Linked to $pricing.base ⓘ</small></h2>
+<table><tr><th>SEASON</th><th>RATE</th><th>VARIABLE</th></tr>
+<tr><td>Spring — Weeknight</td><td><span data-val="spring">$180</span> / night</td><td><button class="tok" data-var="spring" title="Edit $pricing.spring — propagates everywhere">$pricing.spring</button></td></tr>
+<tr class="hl"><td>Spring — Weekend</td><td><span data-val="weekend">$220</span> / night</td><td><button class="tok" data-var="weekend" title="Edit $pricing.weekend — propagates everywhere">$pricing.weekend</button> <span class="dot amber" style="float:right"></span></td></tr>
+<tr><td>Peak Season</td><td><span data-val="peak">$310</span> / night</td><td><button class="tok" data-var="peak" title="Edit $pricing.peak — propagates everywhere">$pricing.peak</button></td></tr>
+<tr><td>Autumn — Weeknight</td><td><span data-val="autumn">$190</span> / night</td><td><button class="tok" data-var="autumn" title="Edit $pricing.autumn — propagates everywhere">$pricing.autumn</button></td></tr></table>
+<p><small>Rates stay in sync with $pricing.base — updates flow here automatically. Click a $pricing token to prove it.</small></p>
+<p style="border-top:1px solid #e5dcc4;padding-top:14px"><small>≋ &nbsp;05 &nbsp;<span data-val="brandName">Harbor House</span> — Living Book · Updated <span class="sync-time">just now</span></small><span style="float:right">✎</span></p></article>
+
+<aside class="right"><h2>Waiting <em>for you</em> <small style="float:right;font-size:13px;font-family:Inter">Review all →</small></h2>
+<p><span class="pill" style="background:#8a5a2b;border:0"><span class="wait-count">3</span> approvals</span></p>
+
+ <div class="wait-card" data-card data-var="tagline"><span class="wicon" style="background:#128273">❝</span>
+  <h4>Approve new tagline?</h4><p><button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> updated by Wally · 12 min ago<br>“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”</p>
+  <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div>
+ <div class="wait-card" data-card data-var="weekend"><span class="wicon" style="background:#6d4fa1">◇</span>
+  <h4>Pricing — Spring weekend</h4><p><button class="tok" data-var="weekend" title="Edit $pricing.weekend — propagates everywhere">$pricing.weekend</button> changed to <b><span data-val="weekend">$220</span></b> · 1 hr ago</p>
+  <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div>
+ <div class="wait-card" data-card><div class="thumb"></div><span class="wicon" style="background:#a86a2c">▧</span>
+  <h4>Hero image — Reading Room</h4><p>Added to $project.gallery · 3 hrs ago</p>
+  <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div>
+<h3 class="serif" style="font-size:24px;margin:22px 0 8px">⌘ Hierarchy</h3>
+ <div class="hier">
+  <button class="row" data-toggle><span>⌄</span><span class="hash">#</span><b>Project</b><span class="st">● Synced</span></button>
+  <div class="kids">
+   <button class="row" data-goto="project">▤ Pitch<span class="st">✓</span></button>
+   <button class="row" data-goto="brand">◇ Brand<span class="st">✓</span></button>
+   <button class="row" data-goto="audience">◎ Audience<span class="st">✓</span></button>
+   <button class="row" data-goto="brand">◐ Positioning<span class="st amber">●</span></button></div>
+  <button class="row" data-toggle><span>⌄</span><span class="hash">#</span><b>Marketing</b></button>
+  <div class="kids">
+   <button class="row" data-goto="marketing">▣ Message<span class="st">✓</span></button>
+   <button class="row" data-goto="channels">▤ Channels<span class="st">✓</span></button>
+   <button class="row" data-goto="marketing">▦ Content pillars<span class="st amber">● In review</span></button></div>
+  <button class="row" data-goto="pricing"><span>›</span><span class="hash">◇</span><b>Pricing</b><span class="st amber">● 1 change</span></button>
+  <p style="font-size:12px;opacity:.7;text-align:center">· · · &nbsp;4 synced &nbsp;·&nbsp; 2 in review</p></div></aside></div>
+
+<div class="wallybar"><span style="width:50px;height:50px;border:2px solid var(--aqua2);border-radius:50%;display:grid;place-items:center;font-size:22px">▤</span>
+<b class="serif" style="font-size:25px">Wally</b><span class="dot"></span>
+<span class="wally-say" id="wally-line">This island changed. Approve to sync the book?</span>
+<span class="pill">🔗 $pricing.weekend → <b><span data-val="weekend">$220</span></b></span>
+<span style="flex:1"></span><button class="ghost" onclick="this.closest('.wallybar').style.display='none'">Dismiss</button>
+<button class="approve" id="approve-sync">⌘ Approve &amp; sync</button><small>⌘↵</small></div>
+<div id="editor"><label id="ed-label">$artifact</label><input id="ed-input"><p id="ed-note"></p>
+<button class="apply" id="ed-apply">Apply &amp; sync everywhere ↻</button></div>
+<div id="toast" role="status"></div><script>
+const VARS={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',voice:'warm, restrained, unhurried',pitch:'a calm coastal stay',audience:'couples & creatives seeking a quiet escape',weekend:'$220',spring:'$180',peak:'$310',autumn:'$190'};
+const LABELS={brandName:'$brand.brandName',tagline:'$brand.tagline',voice:'$brand.voice',pitch:'$project.pitch',audience:'$audience.primary',weekend:'$pricing.weekend',spring:'$pricing.spring',peak:'$pricing.peak',autumn:'$pricing.autumn'};
+let cur=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function places(k){return document.querySelectorAll(`[data-val="${k}"],[data-var="${k}"]`).length}
+function syncVar(k,v,announce=true){VARS[k]=v;document.querySelectorAll(`[data-val="${k}"]`).forEach(e=>{e.textContent=v;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')});
+ document.querySelectorAll(`[data-var="${k}"]`).forEach(e=>{e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')});
+ document.querySelectorAll('.sync-time').forEach(e=>e.textContent='just now');
+ if(announce)toast(`↻ ${LABELS[k]} synced to ${places(k)} places — $artifacts up to date`)}
+document.addEventListener('click',e=>{
+ const tok=e.target.closest('.tok');const ed=document.getElementById('editor');
+ if(tok){cur=tok.dataset.var;document.getElementById('ed-label').textContent=LABELS[cur];
+  document.getElementById('ed-note').textContent=`One source of truth. Saving ripples to ${places(cur)} places across this book, pitch and pricing.`;
+  const inp=document.getElementById('ed-input');inp.value=VARS[cur];
+  ed.classList.add('open');const r=tok.getBoundingClientRect();
+  ed.style.left=Math.min(innerWidth-336,Math.max(12,r.left))+'px';
+  ed.style.top=Math.min(innerHeight-230,r.bottom+10+scrollY)+'px';ed.style.position='absolute';inp.focus();inp.select();return}
+ if(!e.target.closest('#editor'))ed.classList.remove('open');
+ const ap=e.target.closest('[data-approve]'),rq=e.target.closest('[data-request]');
+ if(ap||rq){const card=(ap||rq).closest('[data-card]');card.classList.add('done');
+  card.querySelector('.status').textContent=ap?'✓ Approved — synced back into the book':'↩ Changes requested — Wally notified';
+  const left=document.querySelectorAll('[data-card]:not(.done)').length;
+  document.querySelectorAll('.wait-count').forEach(x=>x.textContent=left);
+  document.querySelectorAll('.wait-label').forEach(x=>x.textContent=left?left+' approvals':'All caught up ✓');
+  if(ap&&card.dataset.var)syncVar(card.dataset.var,VARS[card.dataset.var]);
+  toast(ap?'✓ Approved. Decision rippled back into the current.':'Sent back to Wally with your note.');return}
+ const row=e.target.closest('[data-goto]');
+ if(row){const t=document.getElementById('sec-'+row.dataset.goto);
+  document.querySelectorAll('.ring').forEach(x=>x.classList.remove('ring'));
+  if(t){t.classList.add('ring');t.scrollIntoView({behavior:'smooth',block:'center'})}
+  toast('Hierarchy → '+row.textContent.trim().replace(/\s+/g,' ').slice(0,52));return}
+ const tg=e.target.closest('[data-toggle]');
+ if(tg){const k=tg.parentElement.nextElementSibling;if(k)k.style.display=k.style.display==='none'?'':'none'}
+});
+document.getElementById('ed-apply').onclick=()=>{const v=document.getElementById('ed-input').value.trim();if(v&&cur)syncVar(cur,v);document.getElementById('editor').classList.remove('open')};
+document.getElementById('ed-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('ed-apply').click()});
+document.querySelectorAll('.wally-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const q=f.querySelector('input').value.toLowerCase();
+ const say=document.querySelector('.wally-say');let a=`Everything is in sync. ${VARS.brandName} — “${VARS.tagline}” Spring weekends are ${VARS.weekend}/night.`;
+ if(q.includes('price')||q.includes('cost'))a=`Pricing is linked to $pricing.base: weeknight ${VARS.spring}, weekend ${VARS.weekend}, peak ${VARS.peak}. Edit any $pricing token and every table updates.`;
+ if(q.includes('wait')||q.includes('approve'))a=`${document.querySelectorAll('[data-card]:not(.done)').length} things are waiting for you — tagline, spring pricing, and the hero image. Nothing urgent.`;
+ if(say)say.textContent=a;toast('Wally answered from the synced book');f.reset()}));
+document.querySelectorAll('.search').forEach(s=>s.addEventListener('input',()=>{const q=s.value.toLowerCase();
+ document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')}));
+let z=1;const map=document.getElementById('map');
+document.getElementById('zin').onclick=()=>{z=Math.min(1.18,z+.06);map.style.transform=`scale(${z})`;map.style.transformOrigin='30% 40%'};
+document.getElementById('zout').onclick=()=>{z=Math.max(.88,z-.06);map.style.transform=`scale(${z})`};
+document.querySelectorAll('.island').forEach(i=>i.addEventListener('click',e=>{if(e.target.closest('.tok'))return;
+document.querySelectorAll('.island').forEach(x=>x.classList.remove('sel'));i.classList.add('sel');
+document.getElementById('wally-line').textContent=i.dataset.island+' island selected — its $artifacts stay in sync by route.'}));
+document.getElementById('approve-sync').onclick=()=>{syncVar('weekend',VARS.weekend);
+document.querySelectorAll('[data-card]')[1]?.querySelector('[data-approve]')?.click()};</script></body></html>
