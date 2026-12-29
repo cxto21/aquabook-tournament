@@ -1,131 +1,170 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aqua Book d-01 — The Reading Room</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#123a3a;background:#04262e;min-height:100vh}
-:root{--deep:#04262e;--deep2:#07414c;--aqua:#0e8a94;--aqua2:#19b8ad;--ivory:#fdfaf2;--paper:#fffdf7;--mut:#6d8582;--line:#e3ded0}
-button{font:inherit;cursor:pointer}
-.top{height:60px;background:#03222a;color:#eaf6f3;display:flex;align-items:center;gap:20px;padding:0 22px;position:sticky;top:0;z-index:9;border-bottom:1px solid #ffffff1c}
-.brand{display:flex;align-items:center;gap:10px}.brand .mark{font-size:24px;color:#8fe6da}
-.brand b{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:22px;line-height:1}
-.brand small{display:block;font-style:normal;font-family:Inter;font-size:8px;letter-spacing:.24em;color:#9fd4cb;margin-top:3px}
-.top nav{display:flex;gap:6px;align-items:center;font-size:14px}
-.top nav button{background:none;border:0;color:#bfe0da;padding:8px 13px;border-radius:9px}
-.top nav button.on{background:#0a3d47;color:#fff;border:1px solid #ffffff2b}
-.concept{border:1px solid #ffffff33;border-radius:999px;padding:5px 12px;font-size:12px;color:#cfe8e3}
-.concept i{color:#4fe3b0;font-style:normal}
-.search{margin-left:auto;background:#ffffff10;border:1px solid #ffffff26;border-radius:10px;padding:9px 14px;color:#a9d4cc;font-size:13px;width:300px;display:flex;justify-content:space-between}
-.kbd{border:1px solid #ffffff44;border-radius:5px;padding:0 5px;font-size:11px}
-.syncedpill{border:1px solid #2b7a6b;background:#0a3d33;color:#7fe8c3;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;font-weight:700;color:#eafffb}
-.room{display:grid;grid-template-columns:365px 1fr;min-height:calc(100vh - 60px);
- background:radial-gradient(900px 520px at 68% -5%,#14586a66,transparent),radial-gradient(500px 300px at 95% 80%,#0e8a9433,transparent),linear-gradient(#06303c,#03222a)}
-/* shelf */
-.shelf{margin:18px 0 18px 14px;background:linear-gradient(180deg,#07333e,#052a33);border:1px solid #ffffff1e;border-radius:16px;color:#eaf6f3;padding:26px 26px 20px;display:flex;flex-direction:column}
-.shelf h6{margin:0;font-size:10.5px;letter-spacing:.24em;color:#8fc9c0;display:flex;justify-content:space-between;font-weight:600}
-.shelf h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:34px;margin:14px 0 6px;color:#fff}
-.shelf p{color:#a9d4cc;font-size:13.5px;margin:0 0 22px}
-.spines{display:flex;align-items:flex-end;gap:6px;height:330px;padding:16px 12px 0;background:linear-gradient(180deg,#02181f,#06303c 88%);border-radius:8px;border-bottom:12px solid #123c42;box-shadow:inset 0 18px 30px #000a}
-.spine{flex:1;border:0;border-radius:6px 6px 2px 2px;color:#eaf6f3;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:21px;padding:18px 4px;transition:.25s;box-shadow:inset -6px 0 #0004,inset 3px 0 #ffffff2a;position:relative}
-.spine small{font-family:Inter;font-size:10px;letter-spacing:.1em;opacity:.75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--deep:#0a4256;--deep2:#0d5a70;--aqua:#0e7d8c;--aqua2:#17a8b8;--celeste:#a9dcf0;--ivory:#fdfaf2;--paper:#fffdf7;--ink:#123c4a;--mut:#55707a;--line:#e3ded0;--gold:#b98f3e}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(1000px 560px at 78% -8%,#e6f7fc,transparent),radial-gradient(760px 560px at -8% 108%,#8fd0e8,transparent),linear-gradient(165deg,#b9e4f4,#93d2ea 55%,#aedfe9)}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep2);outline-offset:2px;border-radius:6px}
+::selection{background:#a9e6f2}
+.top{min-height:62px;background:#ffffff66;backdrop-filter:blur(8px);color:var(--deep);display:flex;align-items:center;gap:18px;padding:8px 22px;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff99;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand .mark{font-size:26px;color:var(--aqua)}
+.brand b{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:23px;line-height:1}
+.brand small{display:block;font-style:normal;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;color:#33606f;margin-top:3px}
+.org{line-height:1.25}.org b{font-size:14px}.org span{display:block;font-size:12.5px;color:#33606f}
+.top nav{display:flex;gap:6px;align-items:center;font-size:14.5px}
+.top nav button{background:none;border:0;color:#2c5a6b;padding:8px 13px;border-radius:9px}
+.top nav button.on{background:#ffffffb3;color:var(--deep);border:1px solid #ffffff;font-weight:600}
+.concept{border:1px solid #ffffff;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#2c5a6b;background:#ffffff55}
+.concept i{color:#159a6b;font-style:normal}
+.searchwrap{position:relative;margin-left:auto}
+.search{background:#ffffffb3;border:1px solid #ffffff;border-radius:999px;padding:9px 16px;color:var(--ink);width:300px;max-width:62vw}
+.search::placeholder{color:#5b7d8a}
+.results{position:absolute;right:0;top:calc(100% + 8px);width:350px;max-width:88vw;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px #0a425633;padding:8px;display:none;z-index:30}
+.results.open{display:block}.results button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.results button:hover{background:#e8f6fa}.results small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.syncedpill{border:1px solid #8fc7a8;background:#e6f7ee;color:#0a7d5b;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.sharebtn{border:1px solid var(--deep2);background:var(--deep);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--aqua2),var(--deep2));display:grid;place-items:center;font-weight:700;color:#fff}
+.room{display:grid;grid-template-columns:372px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.shelf{margin:18px 0 18px 14px;background:linear-gradient(180deg,#fffdf6,#f6efdd);border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:24px 24px 20px;display:flex;flex-direction:column;box-shadow:0 24px 60px #0a42562b,inset 10px 0 18px -12px #8a7a5566}
+.shelf .kick{margin:0;font-size:12px;letter-spacing:.22em;color:var(--aqua);display:flex;justify-content:space-between;font-weight:700}
+.shelf h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:35px;margin:12px 0 6px;color:var(--deep)}
+.shelf>p{color:#33606f;font-size:14px;margin:0 0 20px}
+.spines{display:flex;align-items:flex-end;gap:6px;height:322px;padding:16px 12px 0;background:linear-gradient(180deg,#dff3fa,#b9e4f4 88%);border-radius:8px;border-bottom:12px solid #8a6d3b;box-shadow:inset 0 18px 30px #0a425622}
+.spine{flex:1;border:0;border-radius:6px 6px 2px 2px;color:#fff;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:21px;padding:18px 4px;transition:.25s;box-shadow:inset -6px 0 #0003,inset 3px 0 #ffffff3a}
 .spine:hover{transform:rotate(180deg) translateY(10px)}
-.spine.on{outline:2px solid var(--aqua2);transform:rotate(180deg) translateY(14px);box-shadow:0 0 24px #19b8ad66}
-.s1{height:308px;background:linear-gradient(180deg,#0e7d8c,#07505c)}.s2{height:292px;background:linear-gradient(180deg,#0a5a66,#063d47)}
-.s3{height:278px;background:linear-gradient(180deg,#083f4a,#042e38)}.s4{height:238px;background:linear-gradient(180deg,#0d6b74,#074a52)}
-.s5{height:238px;background:linear-gradient(180deg,#0a5a66,#063d47)}.s6{height:238px;background:linear-gradient(180deg,#083f4a,#042e38)}
-.nook{margin-top:16px;background:linear-gradient(180deg,#052a33,#02181f);border-radius:8px;padding:16px;display:flex;gap:16px;align-items:center}
-.nook .stack{flex:1}.nook .stack i{display:block;height:15px;border-radius:3px;margin:5px 0;background:linear-gradient(90deg,#0e7d8c,#07505c)}
-.nook .stack i:nth-child(2){width:88%;background:linear-gradient(90deg,#8a7a52,#6d5f3e)}.nook .stack i:nth-child(3){width:94%}
-.nook .plant{font-size:44px}
-.shelf .foot{margin-top:auto;border-top:1px solid #ffffff1e;padding-top:18px}
-.shelf .foot b{font-size:14px}.shelf .foot span{display:block;color:#8fc9c0;font-size:12.5px;margin:3px 0 14px}
-.bar{height:3px;background:#ffffff26;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:38%;background:var(--aqua2)}
-.shelf blockquote{margin:16px 0 0;font-size:13.5px;color:#cfe8e3}
-/* book */
-.stage{padding:38px 44px 150px;display:flex;justify-content:center;align-items:flex-start}
-.book{width:min(1180px,100%);background:var(--paper);display:grid;grid-template-columns:1fr 1fr;border-radius:8px 20px 20px 8px;box-shadow:0 40px 90px #000b,0 0 0 7px #0a4a55,0 0 0 9px #06333d;position:relative}
+.spine.on{outline:3px solid var(--gold);transform:rotate(180deg) translateY(14px);box-shadow:0 0 24px #17a8b866}
+.s1{height:304px;background:linear-gradient(180deg,#17a8b8,#0d5a70)}.s2{height:288px;background:linear-gradient(180deg,#3db8cc,#0e7d8c)}
+.s3{height:274px;background:linear-gradient(180deg,#0e7d8c,#0a4256)}.s4{height:236px;background:linear-gradient(180deg,#5cc4d4,#12879b)}
+.s5{height:236px;background:linear-gradient(180deg,#2ea6ba,#0d5a70)}.s6{height:236px;background:linear-gradient(180deg,#0a5a70,#08303f)}
+.chart{margin-top:18px;border:1px solid #cfe6ee;background:#f2fafc;border-radius:14px;padding:14px 16px 10px}
+.chart .cap{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#33606f}
+.isles{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:8px}
+.isle{border:0;background:none;color:var(--deep);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 6px;border-radius:10px;font-size:12.5px}
+.isle i{width:30px;height:30px;border-radius:50%;border:1.5px dashed #0e7d8c88;display:grid;place-items:center;font-style:normal;background:#fff;font-family:Fraunces,serif;font-size:14px}
+.isle.on i{background:var(--deep2);color:#fff;border-style:solid}.isle small{color:var(--mut);font-size:11.5px}
+.health{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.health .box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf6}
+.health b{font-family:Fraunces,serif;font-size:30px;color:var(--deep);display:block;line-height:1}
+.health span{font-size:12.5px;color:var(--mut)}
+.bar{height:5px;background:#dceff6;border-radius:3px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--aqua2)}
+.shelf .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.shelf .foot b{font-size:14.5px}.shelf .foot span{display:block;color:var(--mut);font-size:13px;margin:3px 0 10px}
+.shelf blockquote{margin:12px 0 0;font-family:Fraunces,serif;font-style:italic;font-size:16px;color:#33606f}
+.stage{padding:36px 42px 190px;display:flex;justify-content:center;align-items:flex-start}
+.book{width:min(1180px,100%);background:var(--paper);display:grid;grid-template-columns:1fr 1fr;border-radius:8px 20px 20px 8px;box-shadow:0 40px 90px #0a42564d,0 0 0 7px #ffffff66,0 0 0 9px #8fc7d8;position:relative;overflow:hidden}
 .book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:52px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#00000010 45%,#0000001e 50%,#00000010 55%,transparent);pointer-events:none;z-index:2}
-.page{padding:40px 50px 36px;min-height:660px}
-.phead{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.18em;color:#5b7d7a;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:14px}
-h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:64px;color:#07505c;margin:30px 0 18px}
-.lede{display:flex;gap:16px;align-items:flex-start;font-size:15.5px;line-height:1.6;color:#2c4a4a;max-width:36ch}
-.lede .ic{font-size:34px;color:var(--aqua)}
-.eyebrow{font-size:10.5px;letter-spacing:.22em;color:var(--aqua);font-weight:700;margin:42px 0 8px}
-.tree{position:relative}
-.trow{width:100%;background:none;border:0;text-align:left;display:flex;align-items:center;gap:14px;padding:9px 4px;border-radius:10px;color:#123a3a}
-.trow:hover{background:#f2efe2}.trow .hash{color:var(--aqua2);font-family:"JetBrains Mono",monospace;font-weight:600}
-.trow .name{font-family:Fraunces,serif;font-size:30px;color:#0a4450}
-.trow .dots{flex:1;border-bottom:1.5px dotted #b9cfc9;transform:translateY(6px)}
-.trow .meta{font-size:12.5px;color:var(--mut);white-space:nowrap}
-.trow .meta i{color:var(--aqua2);font-style:normal}
-.pill{border:1px solid #b9d8d2;color:#0a7d8a;border-radius:999px;padding:4px 13px;font-size:12px;background:#f4faf7;white-space:nowrap}
-.pill.solid{background:#0a7d8a;color:#fff;border-color:transparent;font-weight:600}
-.indent1{margin-left:52px}.indent2{margin-left:104px}
-.subrow{display:flex;align-items:center;gap:12px;margin-left:150px;padding:8px 4px;font-size:14.5px;color:#2c4a4a;width:calc(100% - 150px);background:none;border:0;text-align:left;border-radius:8px}
-.subrow:hover{background:#f2efe2}.subrow .arr{color:var(--aqua)}
+.page{padding:40px 48px 34px;min-height:660px;position:relative}
+.phead{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;color:#5b7d8a;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:14px;gap:10px;flex-wrap:wrap}
+h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:62px;color:var(--deep);margin:28px 0 16px;line-height:1.02}
+h2.big{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:52px;color:var(--deep);margin:28px 0 10px;line-height:1.02}
+.lede{display:flex;gap:16px;align-items:flex-start;font-size:15.5px;line-height:1.6;color:#2c4a52;max-width:38ch;margin:0}
+.lede .ic{font-size:34px;color:var(--aqua);line-height:1}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--aqua);font-weight:700;margin:38px 0 8px}
+.trow{width:100%;background:none;border:0;text-align:left;display:flex;align-items:center;gap:13px;padding:9px 4px;border-radius:10px;color:var(--ink)}
+.trow:hover{background:#f2f6ec}.trow.on{background:#dceff6}
+.trow .hash{color:var(--aqua2);font-weight:700}
+.trow .name{font-family:Fraunces,serif;font-size:30px;color:var(--deep)}
+.trow .dots{flex:1;border-bottom:1.5px dotted #b9cfd9;transform:translateY(6px);min-width:20px}
+.trow .meta{font-size:12.5px;color:var(--mut);white-space:nowrap}.trow .meta i{color:#159a6b;font-style:normal}
+.pill{border:1px solid #b9d8e2;color:#0a6d7d;border-radius:999px;padding:4px 13px;font-size:12.5px;background:#f4fafc;white-space:nowrap}
+.pill.solid{background:#0a7d8c;color:#fff;border-color:transparent;font-weight:600}
+.indent1{margin-left:48px;width:calc(100% - 48px)}.indent2{margin-left:96px;width:calc(100% - 96px)}
+.subrow{display:flex;align-items:center;gap:12px;margin-left:140px;padding:8px 4px;font-size:14.5px;color:#2c4a52;width:calc(100% - 140px);background:none;border:0;text-align:left;border-radius:8px}
+.subrow:hover{background:#f2f6ec}.subrow.on{background:#dceff6}.subrow .arr{color:var(--aqua)}
 .subrow .meta{margin-left:auto;font-size:12.5px;color:var(--mut)}
 .swatches{display:inline-flex;gap:4px}.swatches i{width:17px;height:17px;border-radius:4px;display:block}
-.pagefoot{margin-top:44px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
-/* right page */
-.sub{font-size:13.5px;color:var(--mut);margin:-8px 0 26px}
-.artifact{background:linear-gradient(90deg,#dff2ec,#eef7f1);border:1px solid #bfe3d8;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px}
-.artifact .code{width:46px;height:46px;border-radius:11px;background:#07505c;color:#8fe6da;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700}
-.artifact .mono{font-family:"JetBrains Mono",monospace;font-size:16px;color:#0a4450}
-.artifact .val{font-family:Fraunces,serif;font-size:25px;color:#07505c}
-.artifact input{font-family:Fraunces,serif;font-size:25px;color:#07505c;background:transparent;border:0;border-bottom:1.5px dashed #9fd4c6;width:170px;outline:none;padding:0}
-.artifact .sync{margin-left:auto;background:#ffffffa8;border:1px solid #bfe3d8;color:#0a7d6b;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.pulled{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin:13px 2px 26px}
-.pulled a{color:#0a7d8a;text-decoration:none;font-weight:600}
-.waiting{border:1px solid #cfe6dd;background:linear-gradient(180deg,#f2f9f5,#fdfaf2);border-radius:16px;padding:22px}
-.waiting .whead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut)}
-.waitpill{background:#e2f2ee;color:#0a7d6b;font-size:10px;letter-spacing:.16em;font-weight:700;border-radius:999px;padding:5px 12px}
-.waiting h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:36px;color:#0a4450;margin:14px 0 6px}
-.waiting p{font-size:14px;color:#2c4a4a;margin:0 0 18px}
-.lockup{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.pagefoot{margin-top:40px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.current{position:absolute;right:14px;top:96px;bottom:70px;width:34px;border-left:2px solid #a9dcf0;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.current .live{writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.22em;font-weight:700;color:var(--aqua)}
+.current button{width:26px;height:26px;border-radius:50%;border:1.5px solid #8fc7d8;background:#fff;color:var(--deep2);font-size:12px;display:grid;place-items:center;padding:0}
+.current button:hover{background:#dceff6}
+.sub{font-size:14px;color:var(--mut);margin:0 0 24px}
+.artifact{background:linear-gradient(90deg,#dff3fa,#eef7f1);border:1px solid #bfe3ee;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.artifact .code{width:46px;height:46px;border-radius:11px;background:var(--deep);color:#bfe9f2;display:grid;place-items:center;font-weight:700;flex:none}
+.artifact .mono{font-size:15.5px;color:var(--deep);font-weight:600}
+.artifact input{font-family:Fraunces,serif;font-size:25px;color:var(--deep);background:transparent;border:0;border-bottom:1.5px dashed #8fc7d8;width:165px;padding:0}
+.artifact .sync{margin-left:auto;background:#ffffffc9;border:1px solid #bfe3d8;color:#0a7d5b;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pulled{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);margin:13px 2px 24px;flex-wrap:wrap}
+.pulled button{background:none;border:0;color:#0a6d7d;font-weight:700;padding:0}
+.waiting{border:1px solid #cfe6ee;background:linear-gradient(180deg,#f2fafc,#fdfaf2);border-radius:16px;padding:22px}
+.waiting .whead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.waitpill{background:#dff3fa;color:#0a6d7d;font-size:11.5px;letter-spacing:.14em;font-weight:700;border-radius:999px;padding:5px 12px}
+.waiting h3{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:35px;color:var(--deep);margin:14px 0 6px}
+.waiting p{font-size:14.5px;color:#2c4a52;margin:0 0 16px;line-height:1.55}
+.lockup{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .lockup .mark{font-size:32px;color:var(--aqua)}
-.lockup b{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px;color:#0a4450;line-height:1}
-.lockup small{display:block;font-style:normal;font-family:Inter;font-size:8px;letter-spacing:.24em;color:var(--mut);margin-top:4px}
-.lockup .ver{margin-left:auto;background:#e2f2ee;color:#0a7d6b;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:600}
-.actions{display:flex;gap:14px;align-items:center;margin-top:18px}
-.approve{background:#07505c;color:#fff;border:0;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px}
-.approve:hover{background:#0a7d8a}.edit{background:#fff;border:1.5px solid #9fd4c6;color:#0a4450;border-radius:999px;padding:13px 30px;font-weight:600}
-.actions span{margin-left:auto;font-size:12px;color:var(--mut)}
-.approved{display:none;text-align:center;padding:26px 10px}
-.approved .big{font-size:40px;color:#159a6b}
-.approved h3{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:27px;color:#0a4450;margin:8px 0 4px}
-.approved p{color:var(--mut);font-size:13.5px}
-.flash{animation:flash 1.1s}@keyframes flash{0%{background:#8fe6c8;box-shadow:0 0 0 5px #8fe6c866;border-radius:6px}100%{}}
-/* Wally dock */
-.wally{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(920px,94vw);background:linear-gradient(180deg,#0a4a55,#06333d);color:#eaf6f3;border:1px solid #ffffff2e;border-bottom:0;border-radius:26px 26px 0 0;padding:20px 26px 18px;display:grid;grid-template-columns:120px 1fr;gap:22px;box-shadow:0 -18px 50px #0008;z-index:10}
-.wally .who{text-align:center;border-right:1px solid #ffffff26;padding-right:20px}
-.wally .orb{width:74px;height:74px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fff4,#5fd8c8 55%,#0e8a94);display:grid;place-items:center;font-size:34px;color:#05303a}
-.wally .who b{display:block;margin-top:9px}.wally .who span{font-size:11.5px;color:#9fd4cb}
-.wally .msg{font-size:15px;line-height:1.55}.wally .msg b{color:#fff}.wally .msg .now{color:#8fc9c0;font-size:12px;margin-left:8px}
-.tok{background:#0e8a9455;border:1px dashed #5fd8c8;border-radius:6px;padding:1px 7px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#bffcf2}
+.lockup b{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px;color:var(--deep);line-height:1}
+.lockup small{display:block;font-style:normal;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;color:var(--mut);margin-top:4px}
+.lockup .ver{margin-left:auto;background:#e2f2ee;color:#0a7d5b;border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.pricecard{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 20px}
+.pricecard .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:5px 0;flex-wrap:wrap}
+.pricecard b{font-family:Fraunces,serif;font-size:19px;color:var(--deep)}
+.actions{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.approve{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-weight:600;font-size:15px}
+.approve:hover{background:var(--aqua)}.approve:disabled{opacity:.65;cursor:default}
+.edit{background:#fff;border:1.5px solid #8fc7d8;color:var(--deep);border-radius:999px;padding:12px 26px;font-weight:600}
+.actions span{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.inspector{display:none;margin-top:18px;border:1.5px solid #8fc7d8;background:linear-gradient(180deg,#f2fafc,#fffdf6);border-radius:16px;padding:18px}
+.inspector.open{display:block;animation:rise .3s ease}
+.inspector h3{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:25px;color:var(--deep);margin:4px 0}
+.inspector ul{list-style:none;margin:10px 0;padding:0}
+.inspector li{display:flex;gap:10px;align-items:baseline;padding:8px 6px;border-bottom:1px dotted #b9d8e2;font-size:14.5px;border-radius:8px}
+.inspector li small{margin-left:auto;color:var(--mut);font-size:12.5px;white-space:nowrap}
+.inspector li.hit{background:#d9f2e8}
+.flash{animation:flash 1.1s ease}@keyframes flash{0%{background:#a9e6f2;box-shadow:0 0 0 5px #a9e6f266;border-radius:6px}100%{}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wally{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(940px,94vw);background:linear-gradient(180deg,#0d5a70,#0a4256);color:#eaf7fb;border:1.5px dotted #bfe9f288;border-bottom:0;border-radius:26px 26px 0 0;padding:20px 26px 16px;display:grid;grid-template-columns:118px 1fr;gap:22px;box-shadow:0 -18px 50px #0a425655;z-index:15}
+.wally .who{text-align:center;border-right:1px solid #ffffff2e;padding-right:20px}
+.wally .orb{width:72px;height:72px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6f7fc,#7fd8e8 55%,#0e7d8c);display:grid;place-items:center;font-size:34px;color:#05303f}
+.wally .who b{display:block;margin-top:9px}.wally .who span{font-size:12px;color:#bfe9f2}
+.wally .msg{font-size:15px;line-height:1.55}.wally .msg b{color:#fff}.wally .msg .now{color:#bfe9f2;font-size:12.5px;margin-left:8px}
+.tok{background:#ffffff1f;border:1px dashed #7fd8e8;border-radius:6px;padding:1px 7px;font-size:13.5px;color:#dff7fd;font-weight:600}
 .chips{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
-.chips button{background:#ffffff12;border:1px solid #ffffff33;color:#eaf6f3;border-radius:999px;padding:7px 15px;font-size:13px}
-.chips button:hover{background:#ffffff24}
+.chips button{background:#ffffff14;border:1px solid #ffffff3d;color:#eaf7fb;border-radius:999px;padding:7px 15px;font-size:13.5px}
+.chips button:hover{background:#ffffff2b}
 .ask{display:flex;gap:10px;margin-top:14px}
-.ask input{flex:1;background:#ffffff12;border:1px solid #ffffff2e;border-radius:999px;padding:12px 18px;color:#fff;font:inherit;outline:none}
-.ask input::placeholder{color:#8fc9c0}
-.ask .send{width:46px;height:46px;border-radius:50%;border:0;background:var(--aqua2);color:#032b27;font-size:19px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:210px;transform:translate(-50%,20px);background:#eafffb;color:#05303a;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px #0007;opacity:0;transition:.4s;z-index:20;pointer-events:none}
+.ask input{flex:1;background:#ffffff14;border:1px solid #ffffff38;border-radius:999px;padding:12px 18px;color:#fff;min-width:0}
+.ask input::placeholder{color:#bfe9f2}
+.ask .send{width:46px;height:46px;border-radius:50%;border:0;background:#7fd8e8;color:#032b33;font-size:19px;font-weight:700;flex:none}
+.toast{position:fixed;left:50%;bottom:224px;transform:translate(-50%,20px);background:var(--deep);color:#eafffb;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px #0a425655;opacity:0;transition:.4s;z-index:40;pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1050px){.room{grid-template-columns:1fr}.shelf{display:none}.search{display:none}}
-@media(max-width:760px){.book{grid-template-columns:1fr}.wally{grid-template-columns:1fr}.wally .who{display:none}}
+@media(max-width:1180px){.room{grid-template-columns:1fr}.shelf{margin:14px}.spines{height:190px}.s1,.s2,.s3,.s4,.s5,.s6{height:172px}}
+@media(max-width:820px){
+ .book{grid-template-columns:1fr}.page{min-height:0;padding:34px 30px 34px 30px}.current{display:none}
+ .wally{grid-template-columns:1fr}.wally .who{display:none}
+ .top nav,.concept,.syncedpill{display:none}.search{width:170px}
+ .stage{padding:20px 14px 300px}.indent1{margin-left:24px;width:calc(100% - 24px)}
+ .indent2{margin-left:48px;width:calc(100% - 48px)}.subrow{margin-left:72px;width:calc(100% - 72px)}
+ .trow .name{font-size:25px}h1{font-size:48px}h2.big{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="top">
- <div class="brand"><span class="mark">❧</span><div><b>Aqua Book</b><small>LIVING PROJECT BOOK</small></div></div>
- <nav><button class="on">▦ Reading Room</button><button data-nav="Library">Library</button><button data-nav="Projects">Projects</button><button data-nav="Editor">Editor</button></nav>
+ <div class="brand"><span class="mark" aria-hidden="true">❧</span><div><b>Aqua Book</b><small>LIVING PROJECT BOOK</small></div></div>
+ <div class="org"><b>Aqua Studio</b><span>12 books · 3 active</span></div>
+ <nav aria-label="Main">
+  <button class="on" data-nav="Reading Room">▦ Reading Room</button>
+  <button data-nav="Library">Library</button><button data-nav="Projects">Projects</button><button data-nav="Editor">Editor</button>
+ </nav>
  <span class="concept"><i>●</i> Concept d-01</span>
- <div class="search">⌕ Search books, pillars, nodes… <span class="kbd">⌘K</span></div>
- <span class="syncedpill">● All synced</span><span>🔔</span><span>?</span><span>⇪ Share</span>
- <div class="avatar">AB</div><span>⌄</span>
+ <div class="searchwrap">
+  <input class="search" id="search" placeholder="⌕ Search books, pillars, nodes…  ⌘K" aria-label="Search books, pillars and nodes" autocomplete="off">
+  <div class="results" id="results" role="listbox" aria-label="Search results"></div>
+ </div>
+ <span class="syncedpill" id="syncedPill">● All synced</span>
+ <button class="sharebtn" id="shareBtn">⇪ Share</button>
+ <div class="avatar" aria-hidden="true">AB</div>
 </header>
+
 <div class="room">
- <aside class="shelf">
-  <h6>YOUR SHELF <span style="font-size:16px">＋</span></h6>
-  <h2>The Reading Room</h2><p>Projects as books. Ideas in their place.</p>
+ <aside class="shelf" id="shelf" aria-label="Your shelf">
+  <p class="kick">YOUR SHELF <span aria-hidden="true">＋</span></p>
+  <h2>The Reading Room</h2><p>Projects as books. Ideas in their place — on paper, in daylight.</p>
   <div class="spines" id="spines">
    <button class="spine s1 on" data-book="Project">▦ Project</button>
    <button class="spine s2" data-book="Pillars">Pillars</button>
@@ -134,122 +173,207 @@ h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:64px;c
    <button class="spine s5" data-book="Archive">Archive</button>
    <button class="spine s6" data-book="Drafts">Drafts</button>
   </div>
-  <div class="nook"><div class="stack"><i></i><i></i><i></i></div><div class="plant">🪴</div></div>
-  <div class="foot"><b>☰&nbsp; 12 Books</b><span>3 Active this week</span>
-   <div class="bar"><i></i></div><blockquote>“A calm place for a living project.”</blockquote></div>
+  <section class="chart" aria-label="Archipelago endpaper">
+   <div class="cap"><span>Archipelago endpaper</span><span>1 : 2500 ⌖</span></div>
+   <div class="isles" id="isles"></div>
+  </section>
+  <div class="health">
+   <div class="box"><b>92%</b><span>Book Health · 8 pillars, 41 nodes</span><div class="bar"><i style="width:92%"></i></div></div>
+   <div class="box"><b data-bind="priceHigh">$1,850</b><span>$pricing.high / day · synced to pitch</span><div class="bar"><i style="width:64%"></i></div></div>
+  </div>
+  <div class="foot"><b>☰&nbsp; 12 Books</b><span>3 active this week · Aqua Studio</span>
+   <div class="bar"><i style="width:38%"></i></div>
+   <blockquote>“A calm place for a living project.”</blockquote></div>
  </aside>
 
- <main class="stage">
-  <div class="book">
-   <section class="page">
-    <div class="phead"><span>AQUA BOOK — PROJECT</span><span>p. 01 — 02</span></div>
+ <main class="stage" id="stage">
+  <div class="book" aria-label="Open book">
+   <section class="page" id="hierarchy">
+    <div class="phead"><span>AQUA BOOK — PROJECT</span><span>folio 01 — 02</span></div>
     <h1 id="pageTitle">Project</h1>
-    <div class="lede"><span class="ic">▦</span><span>A living structure for Brand, Product and Beyond — always in sync.</span></div>
-    <div class="eyebrow">⌘ HIERARCHY</div>
-    <div class="tree">
-     <button class="trow" data-node="Project"><span class="hash">#</span><span class="name">Project</span><span class="dots"></span><span class="meta"><i>●</i> Book · Vol. 1</span><span>›</span></button>
-     <button class="trow indent1" data-node="Brand"><span class="hash">##</span><span class="name">Brand</span><span class="dots"></span><span class="pill">Pillar</span><span>›</span></button>
-     <button class="trow indent2" data-node="Logo"><span class="hash">###</span><span class="name">Logo</span><span class="dots"></span><span class="pill solid">● Node · Synced</span></button>
-     <button class="subrow" data-node="Wordmark"><span class="arr">↳</span> Wordmark <span class="meta">3 synced</span></button>
-     <button class="subrow" data-node="Palette"><span class="arr">↳</span> Palette
-       <span class="swatches"><i style="background:#07505c"></i><i style="background:#0e8a94"></i><i style="background:#7fd8cc"></i><i style="background:#dff2ec"></i></span>
+    <p class="lede"><span class="ic" aria-hidden="true">▦</span><span>A living structure for Brand, Product and Beyond — always in sync, never a stale copy.</span></p>
+    <p class="eyebrow">⌘ HIERARCHY</p>
+    <div id="tree">
+     <button class="trow on" data-node="Project" data-route="# Project"><span class="hash">#</span><span class="name">Project</span><span class="dots"></span><span class="meta"><i>●</i> Book · Vol. 1</span><span>›</span></button>
+     <button class="trow indent1" data-node="Brand" data-route="# Project › ## Brand"><span class="hash">##</span><span class="name">Brand</span><span class="dots"></span><span class="pill">Pillar</span><span>›</span></button>
+     <button class="trow indent2" data-node="Logo" data-route="# Project › ## Brand › ### Logo"><span class="hash">###</span><span class="name">Logo</span><span class="dots"></span><span class="pill solid">● Node · Synced</span></button>
+     <button class="subrow" data-node="Wordmark" data-route="# Project › ## Brand › ### Logo › Wordmark"><span class="arr">↳</span> Wordmark <span class="meta">3 synced</span></button>
+     <button class="subrow" data-node="Palette" data-route="# Project › ## Brand › ### Palette"><span class="arr">↳</span> Palette
+       <span class="swatches" aria-hidden="true"><i style="background:#0a4256"></i><i style="background:#0e7d8c"></i><i style="background:#7fd8e8"></i><i style="background:#dff3fa"></i></span>
        <span class="meta">3 synced</span></button>
-     <button class="subrow" data-node="Voice"><span class="arr">↳</span> Voice <span class="meta">3 synced</span></button>
+     <button class="subrow" data-node="Voice" data-route="# Project › ## Brand › ### Voice"><span class="arr">↳</span> Voice <span class="meta">3 synced</span></button>
     </div>
     <div class="pagefoot"><span>◉ Last edited 2 min ago by Wally</span><span>→ Continuing on next page</span></div>
    </section>
 
-   <section class="page">
-    <div class="phead"><span>BRAND — LIVE</span><span>🔖&nbsp; 02</span></div>
-    <h1>Brand</h1>
-    <p class="sub">Pillar · 12 nodes · Updated just now</p>
-    <div class="eyebrow" style="margin-top:0">🔗 SYNCED ARTIFACT</div>
+   <section class="page" id="approvals">
+    <div class="current" aria-label="Living Current margin">
+     <span class="live">CURRENT · LIVE</span>
+     <button data-current="$brand.name" title="$brand.name — 4 places">◉</button>
+     <button data-current="$pricing.high" title="$pricing.high — 3 places">$</button>
+     <button data-current="$logo" title="$logo — 4 places">❧</button>
+    </div>
+    <div class="phead"><span>BRAND — LIVE</span><span>folio 02</span></div>
+    <h2 class="big">Brand</h2>
+    <p class="sub">Pillar · 12 nodes · Updated just now · the current runs down this margin</p>
+    <p class="eyebrow" style="margin-top:0">SYNCED ARTIFACT</p>
     <div class="artifact">
-     <div class="code">&lt;/&gt;</div>
+     <div class="code" aria-hidden="true">&lt;/&gt;</div>
      <span class="mono">$brand.name =</span>
-     <input id="brandInput" value="Aqua Book" aria-label="Edit $brand.name">
+     <input id="brandInput" value="Aqua Book" aria-label="Edit $brand.name, the project name">
      <span class="sync" id="syncState">⇄ Synced</span>
     </div>
-    <div class="pulled"><span>Pulled from Brand › Logo › Wordmark · Used in 4 places</span><a href="#" id="usage">View usage</a></div>
+    <div class="pulled"><span>Pulled from Brand › Logo › Wordmark · Used in 4 places</span><button id="usage">View usage</button></div>
 
     <div class="waiting" id="waitingCard">
-     <div class="whead"><span class="waitpill" style="text-transform:uppercase">● Waiting for you</span><span id="pending">2 pending</span></div>
-     <div id="approvalBody">
-      <h2>Approvals</h2>
-      <p>Wally has a new logo lockup ready for your review.</p>
-      <div class="lockup"><span class="mark">❧</span>
-       <div><b data-bind="brandName">Aqua Book</b><small>LIVING PROJECT BOOK</small></div>
-       <span class="ver">v2.3 · SVG</span><span>⤢</span></div>
-      <div class="actions">
-       <button class="approve" id="approveBtn">✓ Approve</button>
-       <button class="edit" id="editBtn">✎ Edit</button>
-       <span>⌘↵ to approve</span>
-      </div>
+     <div class="whead"><span class="waitpill">● WAITING FOR YOU</span><span id="pending">2 pending</span></div>
+     <h3>Approvals</h3>
+     <p id="approvalIntro">Wally has a new logo lockup and the season pricing ready. Approving states its consequence first — then the ripple shows you every page it touches.</p>
+     <div class="lockup" id="lockupCard"><span class="mark" aria-hidden="true">❧</span>
+      <div><b data-bind="brandName">Aqua Book</b><small>LIVING PROJECT BOOK</small></div>
+      <span class="ver">v2.3 · SVG</span></div>
+     <div class="actions" id="lockupActions">
+      <button class="approve" id="approveBtn">✓ Approve lockup</button>
+      <button class="edit" id="editBtn">✎ Edit name</button>
+      <span>⌘↵ to approve · ripples to cover, deck &amp; footer</span>
      </div>
-     <div class="approved" id="approvedBody">
-      <div class="big">✓</div><h3>Published everywhere</h3>
-      <p>The new lockup for <b data-bind="brandName">Aqua Book</b> is live across Brand, Logo and 2 more places.</p>
+     <div class="pricecard" id="priceCard">
+      <div class="row"><span>$pricing.low — low season</span><b>$1,250/day</b></div>
+      <div class="row"><span>$pricing.high — high season</span><b data-bind="priceHigh">$1,850/day</b></div>
+      <div class="row"><span>$pricing.holiday — holiday week</span><b>$2,400/day</b></div>
      </div>
+     <div class="actions" id="priceActions">
+      <button class="approve" id="approvePriceBtn">✓ Approve pricing</button>
+      <span>ripples to pitch, quote &amp; booking page</span>
+     </div>
+     <section class="inspector" id="inspector" aria-live="polite">
+      <p class="eyebrow" style="margin:0">Ripple Inspector · borrowed from e05</p>
+      <h3 id="inspTitle">Where it flows</h3>
+      <ul id="inspList"></ul>
+      <p style="margin:0" id="inspNote"></p>
+     </section>
     </div>
-    <div class="pagefoot"><span><span class="swatches"><i style="background:#07505c"></i><i style="background:#7fd8cc"></i><i style="background:#dff2ec"></i></span>&nbsp; Hierarchy stays in sync everywhere.</span><a href="#" id="history" style="color:#0a7d8a;text-decoration:none;font-weight:600">See history →</a></div>
+    <div class="pagefoot"><span><span class="swatches" aria-hidden="true"><i style="background:#0a4256"></i><i style="background:#7fd8e8"></i><i style="background:#dff3fa"></i></span>&nbsp; Hierarchy stays in sync everywhere.</span>
+     <button id="history" style="background:none;border:0;color:#0a6d7d;font-weight:700;padding:0">See history →</button></div>
    </section>
   </div>
  </main>
 </div>
 
-<div class="wally">
- <div class="who"><div class="orb">❧</div><b>Wally</b><span>● Agent · Online</span></div>
+<div class="wally" id="wally">
+ <div class="who"><div class="orb" aria-hidden="true">❧</div><b>Wally</b><span>● Agent · Online</span></div>
  <div>
-  <div class="msg"><b>Wally</b><span class="now">now</span><br>
-   <span id="wallyMsg">I’ve synced <span class="tok">$brand.name</span> across Brand and Logo.<br>Approve the new lockup to publish it everywhere?</span></div>
+  <div class="msg"><b>Wally</b><span class="now">now</span><br><span id="wallyMsg"></span></div>
   <div class="chips">
    <button data-chip="diff">Show diff</button><button data-chip="preview">Preview in context</button><button data-chip="why">Why v2.3?</button>
   </div>
-  <form class="ask" id="askForm"><input id="askInput" placeholder="Ask Wally anything…"><button class="send" type="submit" aria-label="Send">↑</button></form>
+  <form class="ask" id="askForm"><input id="askInput" placeholder="Ask Wally anything…" aria-label="Ask Wally"><button class="send" type="submit" aria-label="Send">↑</button></form>
  </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-let brand="Aqua Book",pending=2,t;
-const $=s=>document.querySelector(s);
-function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),3400)}
-function propagate(flash=true){
-  document.querySelectorAll('[data-bind="brandName"]').forEach(el=>{el.textContent=brand;
-    if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
-}
-$('#brandInput').addEventListener('input',e=>{
-  brand=e.target.value;propagate(false);
-  $('#syncState').textContent='… Syncing';
-  clearTimeout(window._st);window._st=setTimeout(()=>{$('#syncState').textContent='⇄ Synced';
-    $('#wallyMsg').innerHTML=`I’ve synced <span class="tok">$brand.name</span> = “${brand}” across Brand and Logo.<br>Approve the new lockup to publish it everywhere?`;
-    toast(`$brand.name → “${brand}” propagated to 4 places.`);propagate(true)},650);
-});
-function approve(){
-  if(pending===0)return;pending--;
-  $('#pending').textContent=pending+' pending';
-  $('#approvalBody').style.display='none';$('#approvedBody').style.display='block';
-  $('#wallyMsg').innerHTML=`Done — the <b>${brand}</b> lockup v2.3 is published everywhere the <span class="tok">$brand.name</span> artifact flows.`;
-  toast('Approved — lockup published to 4 synced places.');
-}
-$('#approveBtn').onclick=approve;
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')approve()});
-$('#editBtn').onclick=()=>{$('#brandInput').focus();$('#brandInput').select();toast('Edit $brand.name above — every synced place updates as you type.')};
-$('#usage').onclick=e=>{e.preventDefault();toast('$brand.name is used in: Wordmark, Cover, Deck title, Footer.')};
-$('#history').onclick=e=>{e.preventDefault();toast('v2.3 lockup · v2.2 palette · v2.1 voice — all synced by Wally.')};
-document.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{
-  $('#pageTitle').textContent=b.dataset.node==='Project'?'Project':b.dataset.node;
-  toast('Hierarchy → '+b.dataset.node+' — route # Project / ## Brand / ### Logo kept in sync.');
-});
-document.querySelectorAll('.spine').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.spine').forEach(s=>s.classList.toggle('on',s===b));
-  toast('Pulled “'+b.dataset.book+'” from the shelf.');
-});
-document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>toast(b.dataset.nav+' — this concept keeps you in the Reading Room.'));
-const replies={diff:'Diff: tighter droplet, wider letterspacing, aquamarine deepened one step.',
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let brand='Aqua Book',pending=2,toastT,syncT;
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3600)}
+function setWally(parts){const host=$('#wallyMsg');host.textContent='';
+ parts.forEach(p=>{if(typeof p==='string'){host.append(document.createTextNode(p))}
+  else if(p.tok){const s=document.createElement('span');s.className='tok';s.textContent=p.tok;host.append(s)}
+  else if(p.br){host.append(document.createElement('br'))}
+  else if(p.b){const b=document.createElement('b');b.textContent=p.b;host.append(b)}})}
+setWally(['I’ve synced ',{tok:'$brand.name'},' across Brand and Logo.',{br:1},
+ 'Approve the new lockup to publish it everywhere?']);
+function propagate(flash){$$('[data-bind="brandName"]').forEach(el=>{el.textContent=brand;
+ if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})}
+$('#brandInput').addEventListener('input',e=>{brand=e.target.value;propagate(false);
+ $('#syncState').textContent='… Syncing';$('#syncedPill').textContent='… Syncing';
+ clearTimeout(syncT);syncT=setTimeout(()=>{$('#syncState').textContent='⇄ Synced';
+  $('#syncedPill').textContent='● All synced';propagate(true);
+  setWally(['I’ve synced ',{tok:'$brand.name'},' = “'+brand+'” across Brand and Logo.',{br:1},
+   'Approve the new lockup to publish it everywhere?']);
+  toast('$brand.name → “'+brand+'” propagated to 4 places.')},650)});
+const RIPPLES={
+ lockup:{title:'$logo lockup v2.3 — the ripple',note:'Published everywhere the $brand.name artifact flows. No forks, no stale copies.',
+  dest:[['## Brand › ### Logo › Wordmark','source'],['Book cover','lockup'],['Deck title slide','lockup'],['Website footer','lockup']]},
+ pricing:{title:'$pricing — the ripple',note:'Season prices are live in the pitch, the margin quote and the booking page.',
+  dest:[['## Finance › ### Season pricing','source'],['Pitch deck · pricing slide','$1,850/day'],['Margin quote','live value'],['Booking page','live value']]}};
+function showRipple(key){const r=RIPPLES[key];const box=$('#inspector');
+ $('#inspTitle').textContent=r.title;$('#inspNote').textContent=r.note;
+ const ul=$('#inspList');ul.textContent='';
+ r.dest.forEach(([where,kind])=>{const li=document.createElement('li');
+  const s=document.createElement('span');s.textContent=where;
+  const sm=document.createElement('small');sm.textContent=kind;li.append(s,sm);ul.append(li)});
+ box.classList.add('open');
+ $$('#inspList li').forEach((li,i)=>setTimeout(()=>li.classList.add('hit'),i*280))}
+function refreshPending(){$('#pending').textContent=pending===0?'All clear':pending+' pending';
+ if(pending===0)$('#approvalIntro').textContent='Nothing waiting — the Reading Room is quiet, and every page agrees.'}
+function approveLockup(){const b=$('#approveBtn');if(b.disabled)return;
+ b.disabled=true;b.textContent='✓ Approved';$('#editBtn').disabled=true;pending--;refreshPending();
+ showRipple('lockup');
+ setWally(['Done — the ',{b:brand},' lockup v2.3 is published everywhere ',{tok:'$brand.name'},' flows.']);
+ toast('Approved — lockup rippled to cover, deck title and footer.')}
+function approvePricing(){const b=$('#approvePriceBtn');if(b.disabled)return;
+ b.disabled=true;b.textContent='✓ Approved';pending--;refreshPending();showRipple('pricing');
+ setWally(['Pricing approved — ',{tok:'$pricing.high'},' at $1,850/day now sails in the pitch and booking page.']);
+ toast('Approved — season pricing rippled to pitch, quote and booking page.')}
+$('#approveBtn').onclick=approveLockup;$('#approvePriceBtn').onclick=approvePricing;
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')approveLockup()});
+$('#editBtn').onclick=()=>{$('#brandInput').focus();$('#brandInput').select();
+ toast('Edit $brand.name above — every synced place updates as you type.')};
+$('#usage').onclick=()=>toast('$brand.name is used in: Wordmark, Cover, Deck title, Footer.');
+$('#history').onclick=()=>toast('v2.3 lockup · v2.2 palette · v2.1 voice — all synced by Wally.');
+$('#shareBtn').onclick=()=>toast('Share link copied — readers see the living book, never a stale copy.');
+$$('[data-current]').forEach(b=>b.onclick=()=>{
+ const key=b.dataset.current==='$pricing.high'?'pricing':'lockup';showRipple(key);
+ $('#inspector').scrollIntoView({behavior:'smooth',block:'nearest'});
+ toast('Current · '+b.dataset.current+' — live in the margin, inspected below.')});
+const PILLARS=[['Vision',92],['Brand',84],['Product',76],['Market',61],['Operations',58],['Finance',47],['Team',39],['Launch',32]];
+const isles=$('#isles');
+PILLARS.forEach(([name,pct])=>{const b=document.createElement('button');b.className='isle';
+ b.dataset.pillar=name;b.setAttribute('aria-label',name+' pillar, '+pct+' percent complete');
+ const i=document.createElement('i');i.textContent=name[0];
+ const lab=document.createElement('span');lab.textContent=name;
+ const sm=document.createElement('small');sm.textContent=pct+'%';
+ b.append(i,lab,sm);b.onclick=()=>{$$('.isle').forEach(x=>x.classList.toggle('on',x===b));
+  $('#pageTitle').textContent=name;
+  toast('⌖ Archipelago → ## '+name+' ('+pct+'%) — route # Project › ## '+name+'.')};isles.append(b)});
+$$('#tree button').forEach(b=>b.onclick=()=>{
+ $$('#tree button').forEach(x=>x.classList.toggle('on',x===b));
+ $('#pageTitle').textContent=b.dataset.node;
+ toast('Hierarchy → '+b.dataset.route+' — kept in sync everywhere.')});
+$$('.spine').forEach(b=>b.onclick=()=>{
+ $$('.spine').forEach(s=>s.classList.toggle('on',s===b));
+ toast('Pulled “'+b.dataset.book+'” from the shelf — 12 books, 3 active.')});
+$$('[data-nav]').forEach(b=>b.onclick=()=>{
+ $$('[data-nav]').forEach(x=>x.classList.toggle('on',x===b));
+ const target=b.dataset.nav==='Library'?$('#shelf'):b.dataset.nav==='Editor'?$('#approvals'):$('#stage');
+ target.scrollIntoView({behavior:'smooth'});
+ toast(b.dataset.nav+' — you stay in the Reading Room, the book follows.')});
+const NODES=[['Project','# Project'],['Brand','# Project › ## Brand'],['Logo','# Project › ## Brand › ### Logo'],
+ ['Wordmark','# Project › ## Brand › ### Logo › Wordmark'],['Palette','# Project › ## Brand › ### Palette'],
+ ['Voice','# Project › ## Brand › ### Voice'],['Season pricing','# Project › ## Finance › ### Season pricing'],
+ ['Artifacts','# Project › ## Product › ### Artifacts']];
+const search=$('#search'),results=$('#results');
+function runSearch(q){q=q.trim().toLowerCase();results.textContent='';
+ const hits=NODES.filter(([n,r])=>!q||(n+' '+r).toLowerCase().includes(q)).slice(0,7);
+ if(!hits.length){const d=document.createElement('div');d.style.padding='10px 12px';
+  d.textContent='No node matches “'+q+'”.';results.append(d)}
+ hits.forEach(([n,r])=>{const b=document.createElement('button');b.setAttribute('role','option');
+  b.textContent=n;const sm=document.createElement('small');sm.textContent=r;b.append(sm);
+  b.onclick=()=>{$('#pageTitle').textContent=n;results.classList.remove('open');search.value='';
+   toast('⌖ '+r)};results.append(b)});
+ results.classList.add('open')}
+search.addEventListener('input',()=>runSearch(search.value));
+search.addEventListener('focus',()=>runSearch(search.value));
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))results.classList.remove('open')});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+ e.preventDefault();search.focus();search.select()}});
+const replies={diff:'Diff: tighter droplet, wider letterspacing, aquamarine deepened one step toward celeste.',
  preview:'Preview: the lockup sits on the cover, deck title and footer — all from $brand.name.',
  why:'v2.3 fixes small-size legibility of the wordmark and aligns the palette tokens.'};
-document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{$('#wallyMsg').textContent=replies[b.dataset.chip]});
+$$('[data-chip]').forEach(b=>b.onclick=()=>setWally([replies[b.dataset.chip]]));
 $('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askInput').value.trim();if(!q)return;
-  $('#wallyMsg').innerHTML=`On it — I’ll check the hierarchy for “${q}” and bring back anything <b>waiting for you</b>.`;
-  $('#askInput').value='';};
+ setWally(['On it — I’ll check the hierarchy for “'+q+'” and bring back anything ',{b:'waiting for you'},'.']);
+ $('#askInput').value=''};
+refreshPending();
 </script></body></html>
