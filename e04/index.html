@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book e-04 — Archipelago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#143c42;background:#f4eee0}
+:root{--deep:#063f47;--deep2:#0a5560;--teal:#0e6f73;--aqua:#35b8a9;--mint:#cfe9df;--ivory:#f8f2e4;--paper:#fffaf0;--ink:#143c42;--mut:#6d8580;--line:#d8d2bd;--shadow:0 24px 60px #063f4733}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.btn{border:1px solid #0e6f7388;background:transparent;color:var(--deep);border-radius:999px;padding:9px 20px;font-weight:600;transition:.2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--teal)}
+.btn.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.solid:hover{background:var(--deep2)}
+.btn:disabled{opacity:.75;cursor:default;transform:none}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #9fc9bd;background:#e8f3ec;color:var(--teal);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px #35b8a922;display:inline-block}
+.token{display:inline-flex;align-items:center;gap:9px;border:1.5px solid #8fc7ba;background:linear-gradient(180deg,#fffdf4,#eef6ec);color:var(--deep);border-radius:14px;padding:13px 18px;font-family:Fraunces,serif;font-size:19px;position:relative;transition:.2s;box-shadow:0 6px 18px #0e6f7314}
+.token:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0e6f7326}
+.token:before{content:"";position:absolute;top:-4px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px #35b8a92b}
+.token small{font-family:Inter;font-size:11px;color:var(--mut)}
+.editor{display:none;margin-top:16px;background:#eef6ef;border:1.5px dashed #7db8a8;border-radius:16px;padding:16px;text-align:left}
+.editor.open{display:block;animation:rise .35s ease}
+.editor label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.editor textarea{width:100%;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 13px;font-family:Fraunces,serif;font-style:italic;font-size:16px;color:var(--ink);resize:vertical}
+.editor .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.editor .hint{font-size:12px;color:var(--mut)}
+.detail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;font-size:13.5px;line-height:1.55;color:#47665f}
+.detail.open{display:block;animation:rise .3s ease}
+.card.done{opacity:.62}.card.done .thumb{filter:saturate(.4)}
+.flash{animation:flash 1.4s ease}@keyframes flash{0%{background:#a9e6d8;border-radius:6px}100%{background:transparent}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ripple{from{transform:scale(.55);opacity:.75}to{transform:scale(1.5);opacity:0}}
+.rippling{position:relative}.rippling:after{content:"";position:absolute;inset:-6px;border:2px solid var(--aqua);border-radius:inherit;pointer-events:none;animation:ripple 1.1s ease-out 2}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--deep);color:#eafff8;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:var(--shadow);z-index:99;transition:.4s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.tree button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:9px;text-align:left;font-size:14.5px}
+.tree button:hover{background:#0e6f7312}.tree button.on{background:#dcefe6;color:var(--teal);font-weight:700}
+.tree .grp{font-weight:700;margin-top:14px}.tree .leaf{padding-left:34px;color:#3d5c57}
+.tree .num{color:var(--mut);font-size:12.5px;width:20px}
+.wally-reply{display:none;margin:10px 4px 0;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.55}
+.wally-reply.show{display:block;animation:rise .3s ease}
+input:focus,textarea:focus{outline:2px solid #35b8a966;outline-offset:1px}
+::selection{background:#a9e6d8}
+
+body{background:#f4eee0}
+header{display:flex;align-items:center;gap:26px;padding:14px 28px;background:#f8f2e4;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.logo{font-family:Fraunces,serif;font-size:27px;color:var(--deep);display:flex;gap:11px;align-items:center;line-height:1}
+.logo svg{width:38px;color:var(--teal)}.logo small{display:block;font-family:Inter;font-size:8.5px;letter-spacing:.32em;color:var(--mut);margin-top:4px}
+nav{display:flex;gap:6px;margin:0 auto}nav button{border:0;background:none;padding:12px 20px;font-size:15px;color:#33565a;border-bottom:2.5px solid transparent}
+nav button.on{color:var(--deep);font-weight:700;border-color:var(--teal)}
+.search{border:1px solid var(--line);background:#fffdf6;border-radius:10px;padding:10px 14px;width:230px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--deep2);color:#fff;display:grid;place-items:center;font-weight:700}
+.layout{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:calc(100vh - 71px)}
+aside{border-right:1px solid var(--line);background:#f8f2e4;padding:24px 20px;display:flex;flex-direction:column}
+.proj{display:flex;gap:13px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.proj .thumb{width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#dcefe6,#7fc4b8);display:grid;place-items:center;color:var(--deep);font-family:Fraunces,serif;font-size:22px}
+.proj h2{font-size:21px}.proj p{margin:3px 0 0;color:var(--mut);font-size:12.5px}
+.sidehead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 6px}
+.artifact-row{display:flex;align-items:center;gap:9px;width:100%;border:0;border-left:4px solid var(--teal);background:#dcefe6;border-radius:10px;padding:12px 13px;font-weight:700;color:var(--deep);margin-top:16px;text-align:left}
+.artifact-row span{margin-left:auto;color:var(--mut);font-weight:600}
+.glance{margin-top:24px}.glance div{display:flex;align-items:center;gap:10px;padding:7px 2px;font-size:13.5px;color:#47665f}
+.glance .bar{flex:1;height:6px;background:#e3dac2;border-radius:99px;overflow:hidden}.glance .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--teal))}
+.glance b{margin-left:auto;color:var(--ink)}
+.islands-card{margin-top:20px;border:1px solid #b9d4c6;background:#eef6ef;border-radius:14px;padding:16px}
+.islands-card svg{width:52px;color:var(--teal)}.islands-card h3{font-size:19px;margin:6px 0 2px}
+.islands-card p{margin:0;color:var(--mut);font-size:13px}
+.sidefoot{margin-top:auto;padding-top:20px;color:#47665f;font-size:14px;display:grid;gap:12px}
+main{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 30% 20%,#dcefe688,transparent),radial-gradient(800px 500px at 85% 80%,#cfe9df77,transparent),linear-gradient(160deg,#f8f2e4,#eef3e4)}
+main:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 46% 48%,transparent 0 44px,#0e6f7314 45px 46px,transparent 47px 92px),repeating-radial-gradient(circle at 82% 22%,transparent 0 34px,#0e6f7312 35px 36px,transparent 37px 72px);pointer-events:none}
+.mapwrap{position:relative;min-height:920px}
+#mapInner{position:absolute;inset:0;transition:transform .45s ease;transform-origin:50% 48%}
+.routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.concept{position:absolute;left:34px;top:28px;z-index:3;max-width:250px}
+.concept h1{font-size:42px;color:var(--deep);margin:8px 0}.concept p{color:#47665f;line-height:1.55;font-size:14.5px}
+.island{position:absolute;width:196px;background:#fffdf6ee;border:1px solid #e0d7ba;border-radius:16px;padding:16px 18px;text-align:left;box-shadow:0 14px 34px #6b5a2e1c;transition:.25s;z-index:2;color:var(--ink)}
+.island:hover{transform:translateY(-4px)}.island.on{outline:2.5px solid var(--aqua);box-shadow:0 18px 40px #0e6f7330}
+.island .ic{width:36px;height:36px;border:1.5px solid #b9d4c6;border-radius:50%;display:inline-grid;place-items:center;color:var(--teal);margin-right:8px;vertical-align:middle;font-size:14px}
+.island h3{display:inline;font-size:24px;color:var(--deep)}
+.island p{color:#5c726c;font-size:13px;line-height:1.45;margin:9px 0 12px 44px}
+.island .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.island .bar{flex:1;height:5px;background:#e3dac2;border-radius:99px;overflow:hidden}.island .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--teal))}
+.central{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,54%);background:linear-gradient(90deg,#f6efdd,#fffaf0 49%,#e9dfc9 50%,#fffaf0 51%,#f6efdd);border-radius:14px;box-shadow:0 34px 70px #063f4730,inset 0 0 0 1px #fff;padding:38px 44px 28px;text-align:center;z-index:3}
+.central h2{font-size:clamp(38px,4vw,56px);color:var(--deep);margin:10px 0 4px}
+.central .tagline{font-family:Fraunces,serif;font-style:italic;font-size:20px;color:var(--teal)}
+.central .pillars{color:#47665f;font-size:13.5px;margin:16px 0}
+.central .syncline{font-size:13.5px;color:#47665f;background:#eef6ef;border:1.5px dashed #7db8a8;border-radius:12px;padding:10px 14px;margin:14px 0}
+.central .foot{display:flex;justify-content:center;gap:16px;color:var(--mut);font-size:13px;border-top:1px solid #e3dac2;padding-top:14px;margin-top:16px}
+.legend{position:absolute;right:110px;top:26px;z-index:4;background:#fffdf6dd;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:12.5px;color:#47665f;line-height:1.9}
+.zoom{position:absolute;right:196px;top:26px;z-index:4;display:grid;background:#fffdf6;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.zoom button{border:0;background:none;width:38px;height:38px;font-size:17px;color:var(--teal)}.zoom button+button{border-top:1px solid var(--line)}
+.compass{position:absolute;right:34px;top:22px;z-index:4;text-align:center;color:var(--teal);font-family:Fraunces,serif}
+.compass .rose{width:58px;height:58px;border:1.5px solid #b9d4c6;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#fffdf688}
+.coords{position:absolute;left:34px;bottom:118px;z-index:3;color:#5c726c;font-size:12.5px;line-height:1.8}
+.waitpill{position:absolute;right:28px;bottom:104px;z-index:6;display:flex;gap:12px;align-items:center;background:#eef6ef;border:1.5px solid #9fc9bd;border-radius:999px;padding:12px 14px 12px 22px;font-family:Fraunces,serif;font-size:20px;color:var(--deep);box-shadow:0 16px 36px #063f4726}
+.waitpill b{background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-family:Inter;font-size:14px}
+.waitpanel{position:absolute;right:28px;bottom:172px;z-index:6;width:360px;background:#fffdf6;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;display:none}
+.waitpanel.open{display:block;animation:rise .3s ease}.waitpanel h3{font-size:25px;font-style:italic}
+.waitpanel .card{display:flex;gap:10px;align-items:center;border-top:1px solid #e3dac2;padding:13px 0;transition:.3s}
+.waitpanel .card div{flex:1}.waitpanel .card p{margin:2px 0;color:var(--mut);font-size:12.5px}
+.editor{position:absolute;left:34px;bottom:172px;z-index:6;width:380px;max-width:calc(100% - 68px);background:#fffdf6;box-shadow:var(--shadow);margin:0}
+.wally{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:5;width:min(720px,92%);background:#fffdf6f2;border:1.5px dotted #7db8a8;border-bottom:0;border-radius:26px 26px 0 0;padding:18px 26px 14px;box-shadow:0 -18px 44px #063f471c}
+.wally .who{display:flex;gap:13px;align-items:center}.wface{width:50px;height:50px;border-radius:50%;background:#dcefe6;color:var(--teal);display:grid;place-items:center}.wface svg{width:32px}
+.wally h3{font-size:23px}.wally small{color:var(--mut)}
+.ask{display:flex;gap:9px;margin-top:12px;align-items:center}.ask input{flex:1;border:0;background:none;font-size:16px;min-width:0}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:18px;font-weight:800;flex:none}
+.chips{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#33565a}
+.wally-reply{background:#eef6ef;border-color:#b9d4c6;color:#33565a}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}aside{display:none}.island{width:160px}.legend,.zoom,.compass{display:none}}
+@media(max-width:720px){nav,.search{display:none}.central{width:92%}.island{position:static;margin:10px}.mapwrap{min-height:0;padding:150px 14px 190px}#mapInner{position:relative;display:grid;gap:6px}.central{position:relative;left:auto;top:auto;transform:none;margin:14px auto}.routes{display:none}}
+
+</style></head><body>
+
+<header><div class="logo"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg><span>Aqua Book<small>LIVING PROJECT BOOKS</small></span></div>
+<nav><button onclick="toast('Book view — the spread, page by page')">▤ Book</button><button class="on">⌖ Map</button><button onclick="toast('Current — $artifacts synced just now')">• Current •</button><button onclick="document.querySelector('.waitpanel').classList.add('open')">▭ Waiting</button></nav>
+<input class="search" data-search placeholder="⌕ Search this book…   ⌘K" aria-label="Search this book">
+<button class="btn" onclick="toast('Exporting the living book — 64 pages, tokens resolved at export time')">⇩ Export</button><span>🔔</span><div class="avatar">AR</div></header>
+
+<div class="layout">
+<aside>
+ <div class="proj"><div class="thumb">≋</div><div><h2>AgentDataRoom</h2><p>Living book · v12</p><p><span class="dot"></span> Last edited today, 09:42</p></div></div>
+ <div class="sidehead"><span class="eyebrow">Book tree</span><button style="border:0;background:none;color:var(--teal);font-size:18px" onclick="toast('New pillar — Wally will chart it as an island')">+</button></div>
+ <div class="tree">
+  <button class="grp" data-tree="Foundations"><span>⌄</span><span class="num">01</span> Foundations</button>
+  <button class="leaf on" data-tree="Vision" data-desc="Why this exists, and for whom.">◎ Vision</button>
+  <button class="leaf" data-tree="Product" data-desc="What we are building, and how it works.">≋ Product</button>
+  <button class="leaf" data-tree="Market" data-desc="Who needs it, and why now.">▥ Market</button>
+  <button class="leaf" data-tree="Brand" data-desc="Voice, identity and the story we tell.">✎ Brand</button>
+  <button class="grp" data-tree="Execution"><span>⌄</span><span class="num">02</span> Execution</button>
+  <button class="leaf" data-tree="Build" data-desc="Roadmap, specs and shipping notes.">&lt;/&gt; Build</button>
+  <button class="leaf" data-tree="Finance" data-desc="Model, runway and key numbers.">$ Finance</button>
+  <button class="leaf" data-tree="Team" data-desc="Who does what, and how we work.">⚥ Team</button>
+  <button class="leaf" data-tree="Launch" data-desc="Go-to-market and the first release.">⚑ Launch</button>
+  <button class="grp" data-tree="Appendices"><span>›</span><span class="num">03</span> Appendices</button>
+  <button class="leaf" data-tree="Research">› Research</button>
+  <button class="leaf" data-tree="Decisions">› Decisions</button>
+  <button class="leaf" data-tree="Sources">Sources ✦</button>
+ </div>
+ <button class="artifact-row" data-open-editor>⬡ $artifacts <span>12 · edit source</span></button>
+ <div class="glance"><p class="eyebrow">At a glance</p>
+  <div>⚑ Chapters <span class="bar"><i style="width:100%"></i></span><b>8 / 8</b></div>
+  <div>▤ Pages <span class="bar"><i style="width:72%"></i></span><b>64</b></div>
+  <div>◉ Decisions <span class="bar"><i style="width:45%"></i></span><b>18</b></div>
+  <div>⟳ Updated <b>Today</b></div>
+ </div>
+ <div class="islands-card"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg><h3>8 islands</h3><p>One living book</p>
+  <button style="border:0;background:none;color:var(--teal);font-weight:700;padding:12px 0 0" onclick="toast('How the map works: each pillar is an island; dotted routes are synced-token currents. Edit $artifacts and watch it ripple.')">How the map works →</button></div>
+ <div class="sidefoot"><span>⚙ Settings</span><span>? Help &amp; guide</span></div>
+</aside>
+
+<main>
+ <div class="concept"><p class="eyebrow">Concept e-04</p><h1>Archipelago</h1>
+ <p>The map is the book. Eight pillars, one journey — sail between them as the project grows.</p>
+ <p style="color:var(--teal);font-weight:700">⌖ <span data-crumb>Vision</span></p></div>
+ <div class="zoom"><button data-zoom="0.12" aria-label="Zoom in">+</button><button data-zoom="-0.12" aria-label="Zoom out">−</button><button data-zoom="0" onclick="document.querySelector('#mapInner').dataset.z=1;document.querySelector('#mapInner').style.transform='scale(1)'" aria-label="Reset zoom">◎</button></div>
+ <div class="legend"><span class="eyebrow">Legend</span><br>┄┄ Sailing route<br>● You are here — current island<br>◌ Contour / habitat</div>
+ <div class="compass">N<div class="rose">✦</div></div>
+
+ <div class="mapwrap"><div id="mapInner" data-z="1">
+  <svg class="routes" viewBox="0 0 1200 860" preserveAspectRatio="none" fill="none" stroke="#0e6f73" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round">
+   <path d="M470 210 C600 260 640 190 760 210"/><path d="M900 230 C980 260 1000 300 1010 340"/>
+   <path d="M1030 420 C1000 540 920 620 840 660"/><path d="M760 700 C640 730 520 720 430 690"/>
+   <path d="M330 640 C300 540 320 470 360 430"/><path d="M380 330 C410 280 430 250 460 225"/>
+   <path d="M980 600 C1040 620 1060 640 1080 660"/></svg>
+  <button class="island" style="left:19%;top:15%" data-tree="Vision" data-desc="Why this exists, and for whom."><span class="ic">01</span><h3>Vision</h3><p>Why this exists, and for whom.</p><span class="meta">12 pages <span class="bar"><i style="width:92%"></i></span> 92%</span></button>
+  <button class="island" style="left:55%;top:11%" data-tree="Product" data-desc="What we are building, and how it works."><span class="ic">≋</span><h3>Product</h3><p>What we are building, and how it works.</p><span class="meta">9 pages <span class="bar"><i style="width:78%"></i></span> 78%</span></button>
+  <button class="island" style="left:80%;top:21%" data-tree="Market" data-desc="Who needs it, and why now."><span class="ic">▥</span><h3>Market</h3><p>Who needs it, and why now.</p><span class="meta">8 pages <span class="bar"><i style="width:64%"></i></span> 64%</span></button>
+  <button class="island" style="left:3%;top:44%" data-tree="Brand" data-desc="Voice, identity and the story we tell."><span class="ic">✎</span><h3>Brand</h3><p>Voice, identity and the story we tell.</p><span class="meta">7 pages <span class="bar"><i style="width:71%"></i></span> 71%</span></button>
+  <button class="island" style="left:80%;top:49%" data-tree="Build" data-desc="Roadmap, specs and shipping notes."><span class="ic">&lt;/&gt;</span><h3>Build</h3><p>Roadmap, specs and shipping notes.</p><span class="meta">11 pages <span class="bar"><i style="width:58%"></i></span> 58%</span></button>
+  <button class="island" style="left:13%;top:74%" data-tree="Finance" data-desc="Model, runway and key numbers."><span class="ic">$</span><h3>Finance</h3><p>Model, runway and key numbers.</p><span class="meta">6 pages <span class="bar"><i style="width:46%"></i></span> 46%</span></button>
+  <button class="island" style="left:59%;top:74%" data-tree="Team" data-desc="Who does what, and how we work."><span class="ic">⚥</span><h3>Team</h3><p>Who does what, and how we work.</p><span class="meta">5 pages <span class="bar"><i style="width:83%"></i></span> 83%</span></button>
+  <button class="island" style="left:83%;top:73%" data-tree="Launch" data-desc="Go-to-market and the first release."><span class="ic">⚑</span><h3>Launch</h3><p>Go-to-market and the first release.</p><span class="meta">6 pages <span class="bar"><i style="width:32%"></i></span> 32%</span></button>
+  <section class="central sync-host">
+    <p class="eyebrow">Central island · Your project</p>
+    <h2>AgentDataRoom</h2><p class="tagline">A living book for your project</p>
+    <p class="pillars">Vision · Product · Market · Brand · Build · Finance · Team · Launch</p>
+    <p data-island-desc style="color:#47665f;margin:0">Why this exists, and for whom.</p>
+    <div class="syncline">≋ <b>$artifacts:</b> “<span data-sync="artifacts">Oak shelves, linen bindings, and a window that faces the garden.</span>” · <span data-sync-time>just now</span></div>
+    <button class="btn" onclick="toast('Opening the book at '+document.querySelector('[data-crumb]').textContent+' — hierarchy, pages and tokens intact')">Open the book →</button>
+    <div class="foot"><span><span class="dot"></span> 64 pages</span><span>Updated today</span><span data-sync-state>✓ Synced</span></div>
+  </section>
+ </div></div>
+
+ <div class="editor" data-editor>
+   <label for="artifactInput">$artifacts — single source, every island</label>
+   <textarea id="artifactInput" rows="2">Oak shelves, linen bindings, and a window that faces the garden.</textarea>
+   <div class="row"><button class="btn solid" id="syncBtn">≋ Sync everywhere</button><span class="hint">Central island, pitch &amp; website ripple together.</span></div>
+ </div>
+ <p class="coords">35°41′ N &nbsp;·&nbsp; 139°46′ E<br>Scale &nbsp;1 : 12 000 &nbsp;·&nbsp; Aqua Book Cartography ⚓</p>
+
+ <div class="waitpanel" aria-label="Waiting for you">
+   <h3>Waiting for you</h3><p data-waiting-sub style="color:var(--mut);margin:6px 0 4px">Three currents need your eye before they sail on.</p>
+   <div class="card"><div><b>Artifact bundle</b><p>12 files · from $artifacts · <span data-sync="artifacts">Oak shelves, linen bindings, and a window that faces the garden.</span></p></div><button class="btn solid" data-approve="Artifact bundle">Approve</button></div>
+   <div class="card"><div><b>Logo — primary</b><p>SVG · PNG · from $logo</p></div><button class="btn solid" data-approve="Logo — primary">Approve</button></div>
+   <div class="card"><div><b>Pitch deck v4</b><p>18 slides · from $pitch</p></div><button class="btn solid" data-approve="Pitch deck v4">Approve</button></div>
+ </div>
+ <button class="waitpill" onclick="document.querySelector('.waitpanel').classList.toggle('open')">∿ Waiting for you <b data-pending-count>3</b> ⌄</button>
+
+ <section class="wally" data-wally-host>
+  <div class="who"><div class="wface"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 26c14-16 26-16 40 0s26 16 40 0 24-14 36-4"/><path d="M2 34c14-16 26-16 40 0s26 16 40 0 24-14 36-4" opacity=".55"/></svg></div><div><h3>Wally</h3><small>Your book companion</small></div></div>
+  <form class="ask" data-wally><input placeholder="Ask Wally about this book…" aria-label="Ask Wally"><span>📎 🎙</span><button class="send" aria-label="Send">↑</button></form>
+  <div class="wally-reply"></div>
+  <div class="chips"><button data-chip="Summarise Vision">⬡ Summarise Vision</button><button data-chip="What's missing in Finance?">⚥ What's missing in Finance?</button><button data-chip="Draft next step for Launch">▤ Draft next step for Launch</button></div>
+ </section>
+</main></div>
+
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+function pending(){return $$('[data-approve]:not(:disabled)').length}
+function refreshPending(){const n=pending();$$('[data-pending-count]').forEach(e=>e.textContent=n);
+ $$('[data-pending-label]').forEach(e=>e.textContent=n===0?'All clear — the book keeps flowing':n+(e.dataset.pendingLabel||' pending'));
+ const w=$('[data-waiting-sub]');if(w&&n===0)w.textContent='Nothing waiting. Approve done — the current carries on.';}
+$$('[data-approve]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='Approved \u2713';const c=b.closest('.card');if(c){c.classList.add('done');c.classList.remove('rippling')}refreshPending();
+ const log=$('[data-log]');if(log){const li=document.createElement('li');li.innerHTML='<span class="chk">\u2713</span> '+b.dataset.approve+' approved <time>just now</time>';log.prepend(li)}
+ toast('\u2713 '+b.dataset.approve+' approved — '+(pending()?pending()+' still waiting for you':'queue clear, book keeps flowing'))});
+$$('[data-review]').forEach(b=>b.onclick=()=>{const d=b.closest('.card')?.querySelector('.detail');if(d){d.classList.toggle('open');b.textContent=d.classList.contains('open')?'Hide':'Review'}});
+$$('[data-open-editor]').forEach(b=>b.onclick=()=>{const e=$('[data-editor]');if(e){e.style.display='';e.classList.toggle('open');e.querySelector('textarea')?.focus()}});
+function syncArtifacts(v){v=(v||'').trim();if(!v)return;const targets=$$('[data-sync="artifacts"]');
+ targets.forEach(el=>{el.textContent=v;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  const host=el.closest('.card,.sync-host');if(host){host.classList.remove('rippling');void host.offsetWidth;host.classList.add('rippling')}});
+ $$('[data-sync-time]').forEach(e=>e.textContent='just now');
+ $$('[data-sync-state]').forEach(e=>e.textContent='\u2713 Synced');
+ const log=$('[data-log]');if(log){const li=document.createElement('li');li.innerHTML='<span class="chk">\u2713</span> $artifacts rippled to '+targets.length+' places <time>just now</time>';log.prepend(li)}
+ toast('\u224b $artifacts synced to '+targets.length+' linked places — book, pitch & website updated. No re-export.')}
+const sb=$('#syncBtn');if(sb)sb.onclick=()=>syncArtifacts($('#artifactInput').value);
+$$('[data-token-info]').forEach(b=>b.onclick=()=>toast(b.dataset.tokenInfo));
+$$('[data-tree]').forEach(b=>b.onclick=()=>{$$('[data-tree]').forEach(x=>x.classList.toggle('on',x===b));
+ $$('[data-crumb]').forEach(e=>e.textContent=b.dataset.tree);
+ $$('[data-chapter]').forEach(e=>e.textContent=b.dataset.tree);
+ const d=$('[data-island-desc]');if(d&&b.dataset.desc)d.textContent=b.dataset.desc;
+ toast('\u2316 '+b.dataset.tree+(b.dataset.desc?' — '+b.dataset.desc:''))});
+$$('form[data-wally]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const inp=f.querySelector('input');const q=inp.value.trim();if(!q)return;
+ const r=f.closest('[data-wally-host]')?.querySelector('.wally-reply')||$('.wally-reply');
+ const art=document.querySelector('[data-sync="artifacts"]')?.textContent||'';
+ const ans='On it — \u201c'+q+'\u201d. Current $artifacts: \u201c'+art+'\u201d. '+pending()+' item(s) still waiting for you; I can draft, link tokens and nudge approvals.';
+ if(r){r.textContent='Wally: '+ans;r.classList.add('show')}else toast('Wally: '+ans);inp.value=''});
+$$('[data-chip]').forEach(b=>b.onclick=()=>{const f=$('form[data-wally]');if(f){f.querySelector('input').value=b.dataset.chip;f.requestSubmit()}});
+$$('input[data-search]').forEach(inp=>inp.onkeydown=e=>{if(e.key!=='Enter')return;const q=inp.value.toLowerCase();let n=0;
+ $$('.card,[data-tree]').forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.style.opacity=hit?'':'0.25';if(hit&&q)n++});
+ toast(q?('Search \u201c'+inp.value+'\u201d — '+n+' match(es) highlighted'):'Search cleared')});
+$$('[data-zoom]').forEach(b=>b.onclick=()=>{const m=$('#mapInner');if(!m)return;let z=parseFloat(m.dataset.z||1)+parseFloat(b.dataset.zoom);z=Math.min(1.35,Math.max(.72,z));m.dataset.z=z;m.style.transform='scale('+z+')';toast('Map zoom '+Math.round(z*100)+'%')});
+const addS=$('[data-add-section]');if(addS)addS.onclick=()=>{const t=$('[data-tree-list]');const b=document.createElement('button');b.className='leaf';b.textContent='\u25a1 Untitled section';b.onclick=()=>toast('New section — ask Wally to draft it');t.appendChild(b);toast('Section added to the hierarchy')};
+refreshPending();
+</script></body></html>
