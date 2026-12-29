@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aqua Book e-09 — Reading Room</title><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Aqua Book — your living project book: A4 sheets, synced blocks and Wally, the agent who proposes while you decide."><title>Aqua Book e-09 — Reading Room</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#05302f;color:#10322f}
-:root{--deep:#05302f;--deep2:#07403d;--aqua:#159a8c;--aqua2:#2fbfae;--mint:#bfe8dd;--ivory:#f7f1e1;--paper:#fffaf0;--ink:#0b3532;--mut:#6d837c;--amber:#d98a3d;--line:#0b353222}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(165deg,#d8f2fa,#a9ddf0 55%,#8fd0ec);color:#10322f}
+:root{--deep:#073b4d;--deep2:#0a5066;--aqua:#0b6e8c;--aqua2:#1fa8c9;--celeste:#bfe7f2;--mint:#bfe8dd;--ivory:#f7f1e1;--paper:#fffaf0;--ink:#0b3532;--mut:#6d837c;--amber:#d98a3d;--line:#0b353222}
 h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:560}
 button{font:inherit;cursor:pointer}input{font:inherit}
 .tok{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:#dcefe4;color:#0a6a5e;border:1px dashed #159a8c88;border-radius:6px;padding:2px 6px;vertical-align:baseline}
@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer}input{font:inherit}
 .ring{outline:3px solid var(--aqua2)!important;outline-offset:3px}
 .thumb{width:76px;height:64px;border-radius:10px;float:right;margin-left:10px;background:linear-gradient(160deg,#ffe9c4,#9fd8cf 45%,#0e6f66);position:relative;overflow:hidden}
 .thumb:after{content:"";position:absolute;inset:auto -10px 8px;height:26px;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 8px,#ffffff88 9px 10px)}
-.logo{font-family:Fraunces,serif;font-size:27px;color:var(--ivory);line-height:1}.logo small{display:block;font-family:Inter;font-size:8.5px;letter-spacing:.32em;color:#8fd8cb;margin-top:3px}
+.logo{font-family:Fraunces,serif;font-size:27px;color:var(--ivory);line-height:1}.logo small{display:block;font-family:Inter;font-size:10px;letter-spacing:.32em;color:#0b6b7a;margin-top:3px}
 @media(max-width:1050px){.grid{grid-template-columns:1fr!important}.side,.right{position:static!important}}
 
 body{background:radial-gradient(1000px 600px at 55% 0,#0d5a55,transparent),linear-gradient(150deg,#074a47,#032726);color:#eafff8;min-height:100vh}
@@ -63,31 +63,101 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td{padding:11px 8px;b
 .wallydock input{border:1px solid #ddd2b2;border-radius:999px;padding:12px 17px;background:#f8f3e4;min-width:240px}
 .chip{border:1px solid #d8cda9;background:none;border-radius:999px;padding:7px 13px;font-size:12px}
 @media(max-width:1200px){.grid{grid-template-columns:1fr}.spread{grid-template-columns:1fr}.leaf{min-height:0}}
-</style></head><body>
+
+/* --- Octavos: celeste aquamarine dominante + accesibilidad --- */
+body{background:radial-gradient(1100px 650px at 25% 0,#dcf7fc,transparent),linear-gradient(155deg,#abe8f3,#7fd0e6 55%,#57b8d8);color:#073b4a}
+.top{border-bottom:1px solid #073b4a22;background:#ffffff59;backdrop-filter:blur(8px)}
+.logo{color:#073b4a}.logo small{color:#0b6b7a;font-size:10px}
+.pill{border-color:#073b4a33;background:#ffffff70}
+.ghost{border-color:#073b4a4d;color:#073b4a}.ghost:hover{border-color:#073b4a;background:#ffffff99}
+.approve{background:#073b4a;color:#eafcff}.approve:hover{background:#0b5566}
+.approve:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.search{background:#ffffffa6;border-color:#073b4a33;color:#073b4a}.search::placeholder{color:#073b4a8c}
+.wait-card{border-color:#073b4a24;background:#ffffffb3}
+.hier .row:hover{background:#073b4a14}.hier .kids{border-left-color:#073b4a40}
+.hier .hash{background:#0b7a9e;color:#eafcff}.hier .st{color:#0b7a6b}.hier .st.amber{color:#b05e14}
+.tok{font-size:12px;background:#e3f6fb;color:#075e73;border-color:#0b7a9e8c}.tok:hover{background:#c4ecf7}
+:focus-visible{outline:3px solid #0b7a9e;outline-offset:2px;border-radius:6px}
+.ripple-note{font-size:12px;color:#14586b;background:#e3f6fb;border-radius:9px;padding:8px 11px;margin:0 0 12px;line-height:1.5}
+#cmdk{position:fixed;left:50%;top:84px;transform:translateX(-50%);width:min(560px,92vw);background:#fffdf4;color:#073b4a;border:1px solid #073b4a33;border-radius:18px;box-shadow:0 30px 70px #073b4a55;z-index:80;display:none;overflow:hidden}
+#cmdk.open{display:block}#cmdk input{width:100%;border:0;border-bottom:1px solid #073b4a1f;padding:16px 18px;font-size:16px;background:transparent;color:inherit}
+#cmdk input:focus{outline:3px solid #1fa8c9;outline-offset:2px}
+#cmdk .res{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 18px;font-size:14px;color:inherit}
+#cmdk .res:hover,#cmdk .res.sel{background:#e3f6fb}#cmdk .res small{color:#14586b;float:right}
+#cmdk .empty{padding:16px 18px;color:#14586b;font-size:14px}
+#ed-dests{font-size:12px;color:#14586b;margin:0 0 11px;line-height:1.7}
+#ed-dests b{letter-spacing:.12em;font-size:10.5px}
+.diffbox{display:none;background:#073b4a;color:#dcf7fc;border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7;width:100%}
+.diffbox.open{display:block}.diffbox .del{color:#ffb59d;text-decoration:line-through}.diffbox .add{color:#8ff0c8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.side{border-right:1px solid #073b4a1f;background:#ffffff40}
+.side .row{color:#073b4a}.side .row.on{background:#ffffffb3;box-shadow:inset 3px 0 #0b7a9e}
+.side .row:hover{background:#ffffff80}.count{background:#0b7a9e;color:#fff}
+.shelf{border-bottom:12px solid #073b4a}
+.health{border-color:#073b4a24;background:#ffffff8c}
+.spread{box-shadow:0 34px 70px #073b4a4d}
+.panel{border-color:#073b4a24;background:#ffffff8c;backdrop-filter:blur(8px)}
+.wallydock{box-shadow:0 28px 60px #073b4a45}
+.wallymark{width:58px;height:58px;border:2px solid #0b7a9e;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:27px;color:#073b4a;background:#e3f6fb;flex:none}
+.org{display:flex;align-items:center;gap:9px;border:1px solid #073b4a2b;background:#ffffff8c;border-radius:14px;padding:11px 13px;margin-bottom:16px;font-size:13px}
+.org select{font:inherit;font-weight:700;border:0;background:transparent;color:#073b4a;max-width:150px}
+#activity{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;line-height:1.9;color:#14586b}
+#activity li:before{content:"≋ ";color:#0b7a9e}
+.chip:hover{background:#e3f6fb;border-color:#0b7a9e}
+@media(max-width:640px){.center{padding:16px 12px 30px}.leaf{padding:26px 20px}.leaf h1{font-size:32px}
+ .wallydock{position:static;width:auto;margin:12px}.side .shelf{overflow-x:auto}.book{min-width:96px}}
+
+/* octavos steals: celeste, a11y, ripple, waiting, resolved tokens */
+:focus-visible{outline:3px solid #0b6e8c!important;outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.skip{position:absolute;left:-9999px;top:8px;background:#073b4d;color:#fff;padding:10px 16px;border-radius:999px;z-index:99}
+.skip:focus{left:8px}
+.oct-folio{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:9px 14px;background:#eef8fc;border:1px solid #b9d9e8;border-radius:999px;font-size:13px;color:#33565a}
+.oct-folio b{font-family:Fraunces,serif;color:#0b6e8c}.oct-folio button{border:0;background:none;color:#0b6e8c;font-weight:700;min-height:32px}
+.oct-ripple{margin:12px 0;padding:12px 14px;background:#fffdf6;border:1px solid #b9d4e6;border-radius:12px;font-size:13px;line-height:1.65;color:#33565a;text-align:left}
+.oct-ripple b{color:#073b4d}
+.oct-searchwrap{position:relative;display:inline-block}
+.oct-results{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,88vw);background:#fffdf6;color:#123a4a;border:1px solid #c9d9d4;border-radius:14px;box-shadow:0 24px 60px #073b4d33;padding:8px;display:none;z-index:80;text-align:left}
+.oct-results.open{display:block}.oct-results button{display:flex;width:100%;gap:10px;background:none;border:0;text-align:left;padding:11px;border-radius:9px;font-size:13.5px;color:#123a4a;min-height:44px}
+.oct-results button:hover{background:#dff2f8}.oct-results .route{margin-left:auto;color:#4f7180;font-size:12px}
+.oct-bottomnav{display:none}
+.oct-index{margin:18px 0;border:1px solid #c9d9d4;border-radius:14px;padding:12px 16px;background:#fffdf6aa}
+.oct-index summary{cursor:pointer;font-weight:700;color:#073b4d;min-height:32px}
+.oct-index button{display:flex;width:100%;gap:12px;background:none;border:0;border-top:1px solid #e3dac2;padding:10px 4px;text-align:left;color:#123a4a;min-height:44px}
+.oct-price{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}.oct-price td,.oct-price th{padding:9px 6px;border-top:1px solid #e3dac2;text-align:left}
+.oct-health{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.oct-health div{background:#eef8fc;border:1px solid #b9d9e8;border-radius:12px;padding:12px}.oct-health b{font-family:Fraunces,serif;font-size:24px;color:#073b4d;display:block}
+.resolved{font-weight:600;color:inherit}.tok sup,.oct-tok{font-size:10px;opacity:.75}
+#editor{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
+.wallydock,.wallybar{flex-wrap:wrap}.wallydock>div{min-width:0!important}
+@media(max-width:760px){.oct-bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:#073b4df2;border-radius:999px;padding:6px;gap:4px;box-shadow:0 18px 40px #073b4d55}
+.oct-bottomnav button{flex:1;border:0;background:none;color:#dff2f8;padding:11px 4px;border-radius:999px;font-weight:700;min-height:44px}
+.oct-bottomnav button.on{background:#dff2f8;color:#073b4d}body{padding-bottom:76px}}
+</style></head><body><a class="skip" href="#waiting">Skip to waiting approvals</a>
 <header class="top"><div class="logo">▤ Aqua Book<small>LIVING PROJECT BOOK</small></div>
-<span class="pill">▤ a-01 &nbsp;Reading Room ⌄</span><span class="pill">✦ e-09 Reading Room</span><span class="sp"></span>
+<span class="pill">▤ Harbor Collection · 5 books ⌄</span><span class="pill">✦ e-09 Reading Room</span><span class="sp"></span>
 <span style="font-size:13px">↻ Last synced <span class="sync-time">2 min ago</span></span>
-<span class="pill">🔗 <em>$artifacts</em> synced <span class="dot"></span></span>
-<input class="search" placeholder="Search this book…  ⌘K"><span>♡</span><button class="ghost">⇪ Share</button>
+<span class="pill"><em>$artifacts</em> synced <span class="dot"></span></span>
+<span class="oct-searchwrap"><input class="search" placeholder="Search route…  ⌘K" aria-label="Search this book by route"><span class="oct-results" role="listbox" aria-label="Search results"></span></span><button class="ghost" data-share>Share</button>
 <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#f2c9a4,#7a4a35);display:grid;place-items:center;font-weight:800">JT</span></header>
 
-<div class="grid"><aside class="side">
-<button class="row on">⌂ Reading Room</button><button class="row">▦ Library</button>
+<div class="grid"><aside class="side"><div class="org"><span aria-hidden="true">▤</span><select id="org-sel" aria-label="Organization"><option>Harbor Collection</option><option>Workstation Studio</option></select><span id="org-meta">5 books · 3 active</span></div>
+<button class="row on" data-nav="room" aria-current="page">⌂ Reading Room</button><button class="row" data-nav="library">▦ Library</button>
 <button class="row" data-goto="marketing">⌘ Structure</button>
 <button class="row" data-goto="pricing">✦ Artifacts <span class="count">12</span></button>
-<button class="row">✓ Approvals <span class="count wait-count">3</span></button><button class="row">⚙ Settings</button>
-<p style="letter-spacing:.2em;font-size:11px;color:#8fd8cb;margin:30px 0 4px">LIBRARY SHELF <span style="float:right">＋</span></p>
+<button class="row" data-nav="approvals">✓ Approvals <span class="count wait-count">3</span></button><button class="row" data-nav="settings">⚙ Settings</button>
+<p style="letter-spacing:.2em;font-size:11px;color:#0b6b7a;margin:30px 0 4px">LIBRARY SHELF <button id="add-book" aria-label="Add a book" style="float:right;border:0;background:none;font:inherit;color:inherit">＋</button></p>
 <div class="shelf">
-<button class="book on" data-book="Harbor House" style="background:#0a5a55">Harbor<br>House<br><small style="font-size:10px;font-family:Inter">● Project Book<br>● Active</small></button>
-<button class="book" data-book="Fern Studio" style="background:#b4552d;height:150px">Fern<br>Studio<br>🌿</button></div>
+<button class="book on" data-book="Harbor House" style="background:#0b7a9e">Harbor<br>House<br><small style="font-size:10px;font-family:Inter">● Project Book<br>● Active</small></button>
+<button class="book" data-book="Fern Studio" style="background:#b4552d;height:150px">Fern<br>Studio</button></div>
 <div class="shelf">
 <button class="book" data-book="Alpine Retreat" style="background:#5d6f5a;height:138px">Alpine<br>Retreat</button>
 <button class="book" data-book="Coastal Kitchen" style="background:#e8dfc8;color:#315e58;height:146px">Coastal<br>Kitchen</button>
 <button class="book" data-book="Juniper Stays" style="background:#24425e;height:130px">Juniper<br>Stays</button></div>
-<p style="font-size:12px;color:#a9cdc6">Pick a book — <button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> re-syncs the whole spread.</p>
-<div class="health"><small style="letter-spacing:.18em">BOOK HEALTH</small>
+<p style="font-size:12px;color:#14586b">Organization → projects: pick a book — <button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> re-syncs the whole spread.</p>
+<div class="health"><small style="letter-spacing:.18em"><p class="oct-folio"><b data-oct-folio>04.1 · # Project › ## Pitch</b><span>Route an agent can cite</span><button type="button" data-copy-route>Copy route</button></p>BOOK HEALTH</small>
 <p style="font-size:17px"><span style="display:inline-grid;place-items:center;width:62px;height:62px;border:5px solid var(--aqua2);border-radius:50%;font-weight:800">86%</span>
-&nbsp;Up to date &nbsp;≋≋</p><p style="font-size:13px;color:#a9cdc6">● 4 sections complete<br>● 2 awaiting review</p></div></aside>
+&nbsp;Up to date &nbsp;≋≋</p><p style="font-size:13px;color:#14586b">● 4 sections complete<br>● 2 awaiting review</p></div></aside>
 
 <main class="center"><div class="spread">
 <section class="leaf" id="sec-project"><small style="letter-spacing:.14em">AQUA BOOK — <span data-val="brandName">Harbor House</span></small>
@@ -95,7 +165,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td{padding:11px 8px;b
 <h1>The house by the <em>water,</em><br>made inviting.</h1>
 <p><span data-val="brandName">Harbor House</span> is <span data-val="pitch">a calm coastal stay</span> where design, light and quiet hospitality come together.<br>
 This living book keeps every decision, word and price in sync — so the story never drifts.</p>
-<p><button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> is a <button class="tok" data-var="pitch" title="Edit $project.pitch — propagates everywhere">$project.pitch</button> 🔗</p>
+<p style="font-size:13px;color:#14586b">One source of truth: <b><span data-val="brandName">Harbor House</span></b> — <span data-val="pitch">a calm coastal stay</span>. Edit <button class="tok" data-var="brandName" title="Edit $brand.brandName — propagates everywhere">$brand.brandName</button> or <button class="tok" data-var="pitch" title="Edit $project.pitch — propagates everywhere">$project.pitch</button> and every sheet follows.</p>
 <div class="house">⌂≋</div>
 <p id="sec-audience">◎ Audience<br><button class="tok" data-var="audience" title="Edit $audience.primary — propagates everywhere">$audience.primary</button> — <span data-val="audience">couples & creatives seeking a quiet escape</span></p>
 <p id="sec-brand">◇ Tone<br><button class="tok" data-var="voice" title="Edit $brand.voice — propagates everywhere">$brand.voice</button> — <span data-val="voice">warm, restrained, unhurried</span></p>
@@ -103,7 +173,7 @@ This living book keeps every decision, word and price in sync — so the story n
 
 <section class="leaf" id="sec-marketing"><small style="letter-spacing:.14em">05 — MARKETING &amp; PRICING</small>
 <span class="pill" style="float:right;color:#0a6a66;border-color:#bcd8cc">↻ Synced to $artifacts</span>
-<h1>How we tell it,<br>and what it costs.</h1><h2>## Marketing</h2>
+<h2 style="font-size:43px;line-height:1.14;margin:22px 0">How we tell it,<br>and what it costs.</h2><h2>## Marketing</h2>
 <p>We invite guests to slow down.<br>Our message stays close to <button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> and speaks to <button class="tok" data-var="audience" title="Edit $audience.primary — propagates everywhere">$audience.primary</button> in a voice that feels like <button class="tok" data-var="voice" title="Edit $brand.voice — propagates everywhere">$brand.voice</button> — never loud, always lived-in.</p>
 <div class="quote">“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”<br><small>— <button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button></small></div>
 <h2 id="sec-pricing" style="margin-top:26px">◇ ### Pricing <small style="float:right;font-size:12px;font-family:Inter">Linked to $pricing.base ⓘ</small></h2>
@@ -135,26 +205,28 @@ This living book keeps every decision, word and price in sync — so the story n
 <section class="panel"><h2>Waiting <em>for you</em> <span class="pill" style="background:#8a5a2b;border:0;font-size:11px"><span class="wait-count">3</span> approvals</span>
 <small style="float:right;font-size:13px;font-family:Inter">Review all →</small></h2>
 
- <div class="wait-card" data-card data-var="tagline"><span class="wicon" style="background:#128273">❝</span>
-  <h4>Approve new tagline?</h4><p><button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> updated by Wally · 12 min ago<br>“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”</p>
+ <div class="wait-card" id="waiting" data-card data-var="tagline"><span class="wicon" style="background:#128273">❝</span>
+  <h4>Approve new tagline?</h4><p><button class="tok" data-var="tagline" title="Edit $brand.tagline — propagates everywhere">$brand.tagline</button> updated by Wally · 12 min ago<br>“<span data-val="tagline">Arrive as you are. The tide will do the rest.</span>”</p><p class="ripple-note">Approving ripples to the cover quote, marketing leaf 05, website hero and social bio.</p>
   <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div>
  <div class="wait-card" data-card data-var="weekend"><span class="wicon" style="background:#6d4fa1">◇</span>
-  <h4>Pricing — Spring weekend</h4><p><button class="tok" data-var="weekend" title="Edit $pricing.weekend — propagates everywhere">$pricing.weekend</button> changed to <b><span data-val="weekend">$220</span></b> · 1 hr ago</p>
+  <h4>Pricing — Spring weekend</h4><p><button class="tok" data-var="weekend" title="Edit $pricing.weekend — propagates everywhere">$pricing.weekend</button> changed to <b><span data-val="weekend">$220</span></b> · 1 hr ago</p><p class="ripple-note">Approving ripples to the pricing table, booking page and pitch slide 08.</p>
   <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div>
  <div class="wait-card" data-card><div class="thumb"></div><span class="wicon" style="background:#a86a2c">▧</span>
-  <h4>Hero image — Reading Room</h4><p>Added to $project.gallery · 3 hrs ago</p>
-  <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div></section></aside></div>
+  <h4>Hero image — Reading Room</h4><p>Added to $project.gallery · 3 hrs ago</p><p class="ripple-note">Approving ripples to the cover, website hero and pitch deck.</p>
+  <button class="approve" data-approve>Approve</button> <button class="ghost" data-request>Request changes</button> <span class="status"></span></div></section><section class="panel"><h2 style="font-size:22px">Activity</h2><ul id="activity"><li>Book opened — everything in sync</li></ul></section></aside></div>
 
-<div class="wallydock"><span style="font-size:46px">🐶</span>
-<div style="flex:1;min-width:260px"><b class="serif" style="font-size:24px">Wally ✦ — Good morning.</b>
+<div class="wallydock"><span class="wallymark" aria-hidden="true">W</span>
+<div style="flex:1;min-width:260px"><b class="serif" style="font-size:24px">Wally, your bookkeeper.</b>
 <p class="wally-say" style="margin:5px 0 11px"><span class="wait-count">3</span> things waiting for you, everything else is in sync.</p>
 <button class="chip" onclick="document.querySelector('.right').scrollIntoView({behavior:'smooth'})">✓ Review approvals</button>
-<button class="chip" id="see-synced">🔗 See what's synced</button>
-<button class="chip">✦ Ask Wally anything…</button></div>
+<button class="chip" id="see-synced">See what's synced</button>
+<button class="chip" id="w-diff" aria-expanded="false">Show diff</button>
+<button class="chip" id="w-preview">Preview in context</button>
+<button class="chip" id="w-why">Why this change?</button></div><div class="diffbox" id="diffbox">$pricing.weekend &nbsp;<span class="del">$205</span> → <span class="add" data-val="weekend">$220</span> / night · $brand.tagline refreshed<br><small>Approving ripples to pricing table, booking page, cover quote and pitch slide 08.</small></div>
 <form class="wally-form" style="display:flex;gap:8px"><input placeholder="Ask Wally or jump to a section…  ⌘K">
 <button class="approve" style="background:#0a6a66;color:#fff;border-radius:50%;width:46px;height:46px;padding:0">↑</button></form></div>
-<div id="editor"><label id="ed-label">$artifact</label><input id="ed-input"><p id="ed-note"></p>
-<button class="apply" id="ed-apply">Apply &amp; sync everywhere ↻</button></div>
+<div id="editor" role="dialog" aria-label="Edit synced block"><label id="ed-label" for="ed-input">$artifact</label><input id="ed-input"><p id="ed-note"></p><div class="oct-ripple" data-ripple aria-live="polite"></div>
+<button class="apply" id="ed-apply">Save &amp; ripple ↻</button> <button class="ghost" id="ed-close" type="button">Cancel (Esc)</button></div>
 <div id="toast" role="status"></div><script>
 const VARS={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',voice:'warm, restrained, unhurried',pitch:'a calm coastal stay',audience:'couples & creatives seeking a quiet escape',weekend:'$220',spring:'$180',peak:'$310',autumn:'$190'};
 const LABELS={brandName:'$brand.brandName',tagline:'$brand.tagline',voice:'$brand.voice',pitch:'$project.pitch',audience:'$audience.primary',weekend:'$pricing.weekend',spring:'$pricing.spring',peak:'$pricing.peak',autumn:'$pricing.autumn'};
@@ -172,10 +244,10 @@ document.addEventListener('click',e=>{
   const inp=document.getElementById('ed-input');inp.value=VARS[cur];
   ed.classList.add('open');const r=tok.getBoundingClientRect();
   ed.style.left=Math.min(innerWidth-336,Math.max(12,r.left))+'px';
-  ed.style.top=Math.min(innerHeight-230,r.bottom+10+scrollY)+'px';ed.style.position='absolute';inp.focus();inp.select();return}
+  ed.style.top=Math.max(12,Math.min(innerHeight-300,r.bottom+10))+'px';inp.focus();inp.select();return}
  if(!e.target.closest('#editor'))ed.classList.remove('open');
  const ap=e.target.closest('[data-approve]'),rq=e.target.closest('[data-request]');
- if(ap||rq){const card=(ap||rq).closest('[data-card]');card.classList.add('done');
+ if(ap||rq){const card=(ap||rq).closest('[data-card]');card.classList.add('done');card.querySelectorAll('button').forEach(b=>b.disabled=true);
   card.querySelector('.status').textContent=ap?'✓ Approved — synced back into the book':'↩ Changes requested — Wally notified';
   const left=document.querySelectorAll('[data-card]:not(.done)').length;
   document.querySelectorAll('.wait-count').forEach(x=>x.textContent=left);
@@ -200,4 +272,106 @@ document.querySelectorAll('.wally-form').forEach(f=>f.addEventListener('submit',
 document.querySelectorAll('.search').forEach(s=>s.addEventListener('input',()=>{const q=s.value.toLowerCase();
  document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')}));
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-book]').forEach(x=>x.classList.remove('on'));b.classList.add('on');syncVar('brandName',b.dataset.book)});
-document.getElementById('see-synced').onclick=()=>toast('Synced: $brand.tagline · $pricing.weekend '+VARS.weekend+' · $brand.voice — click any token to edit');</script></body></html>
+document.getElementById('see-synced').onclick=()=>toast('Synced: $brand.tagline · $pricing.weekend '+VARS.weekend+' · $brand.voice — click any token to edit');</script>
+<script>
+/* Octavos: ⌘K real, editor accesible, destinos del ripple (robado de c02/e05) */
+const DEST={brandName:['Cover & spine','Pitch leaf 04','Website header','Pitch deck slide 01'],tagline:['Marketing leaf 05','Cover quote','Website hero','Social bio'],voice:['Brand island','Marketing copy','Wally tone guide'],pitch:['Project leaf 04','Pitch deck slide 02','One-liner in library'],audience:['Audience node','Marketing leaf 05','Ad targeting brief'],weekend:['Pricing island','Pricing table leaf 05','Booking page','Pitch slide 08'],spring:['Pricing island','Pricing table leaf 05','Booking page'],peak:['Pricing island','Pricing table leaf 05','Booking page'],autumn:['Pricing island','Pricing table leaf 05','Booking page']};
+const ROUTES=[['# Project › ### Pitch','project'],['# Project › ## Brand','brand'],['# Project › ### Audience','audience'],['## Marketing › ### Message','marketing'],['## Marketing › ### Channels','channels'],['## Pricing › ### Seasonal rates','pricing']];
+const cmdk=document.createElement('div');cmdk.id='cmdk';cmdk.setAttribute('role','dialog');cmdk.setAttribute('aria-label','Search this book');
+cmdk.innerHTML='<input id="cmdk-input" placeholder="Jump to a route…  ## Pilar › ### Nodo" aria-label="Search routes"><div id="cmdk-list"></div>';
+document.body.appendChild(cmdk);
+const ckIn=cmdk.querySelector('#cmdk-input'),ckList=cmdk.querySelector('#cmdk-list');let ckSel=0,ckItems=[];
+function ckRender(){const q=ckIn.value.toLowerCase();ckItems=ROUTES.filter(r=>r[0].toLowerCase().includes(q));ckSel=Math.min(ckSel,Math.max(0,ckItems.length-1));
+ ckList.innerHTML=ckItems.length?ckItems.map((r,i)=>'<button class="res'+(i===ckSel?' sel':'')+'" data-ck="'+r[1]+'">'+r[0]+'<small>↵ open sheet</small></button>').join(''):'<div class="empty">No route matches — try “Pricing”.</div>'}
+function ckOpen(){cmdk.classList.add('open');ckIn.value='';ckSel=0;ckRender();ckIn.focus()}
+function ckClose(){cmdk.classList.remove('open');if(document.activeElement===ckIn)ckIn.blur()}
+function ckGo(id){ckClose();const t=document.getElementById('sec-'+id);document.querySelectorAll('.ring').forEach(x=>x.classList.remove('ring'));
+ if(t){t.classList.add('ring');t.scrollIntoView({behavior:'smooth',block:'center'})}toast('Route → '+id)}
+ckList.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)ckGo(b.dataset.ck)});
+ckIn.addEventListener('input',()=>{ckSel=0;ckRender()});
+ckIn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();ckSel=Math.min(ckItems.length-1,ckSel+1);ckRender()}
+ if(e.key==='ArrowUp'){e.preventDefault();ckSel=Math.max(0,ckSel-1);ckRender()}
+ if(e.key==='Enter'&&ckItems[ckSel])ckGo(ckItems[ckSel][1])});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk.classList.contains('open')?ckClose():ckOpen()}
+ if(e.key==='Escape'){ckClose();const ed=document.getElementById('editor');if(ed.classList.contains('open')){ed.classList.remove('open');if(window._lastTok)window._lastTok.focus()}}});
+document.querySelectorAll('.search').forEach(s=>{s.setAttribute('aria-label','Search this book (Command K)');s.addEventListener('focus',ckOpen);s.addEventListener('click',ckOpen)});
+const edDests=document.createElement('div');edDests.id='ed-dests';
+document.getElementById('editor').insertBefore(edDests,document.getElementById('ed-apply'));
+document.addEventListener('click',e=>{const tok=e.target.closest('.tok');if(!tok)return;window._lastTok=tok;const k=tok.dataset.var;
+ setTimeout(()=>{edDests.innerHTML='<b>LIVE TOKEN → FLOWS TO</b><br>'+(DEST[k]||[]).map(d=>'· '+d).join('<br>');
+  document.getElementById('ed-apply').textContent='Save & ripple to '+places(k)+' places ↻'},0)},true);
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const url=location.href;
+ if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+ toast('Link copied — anyone with it sees this living book, always current')});
+</script>
+
+<script>
+/* e09 octavos: nav viva, org selector, activity log, Wally accionable */
+const act=document.getElementById('activity');
+function logAct(m){const li=document.createElement('li');li.textContent=m;act.prepend(li);
+ while(act.children.length>5)act.lastChild.remove()}
+const _syncVar=syncVar;
+syncVar=function(k,v,a){_syncVar(k,v,a);logAct(LABELS[k]+' → “'+v+'” · rippled to '+places(k)+' places')};
+document.addEventListener('click',e=>{const ap=e.target.closest('[data-approve]'),rq=e.target.closest('[data-request]');
+ if(ap||rq){const card=(ap||rq).closest('[data-card]');const left=document.querySelectorAll('[data-card]:not(.done)').length;
+  logAct((ap?'Approved: ':'Changes requested: ')+card.querySelector('h4').textContent+' · '+left+' waiting');
+  if(left===0){const h=document.querySelector('.health p span');if(h)h.textContent='100%';
+   logAct('All caught up — book health 100%')}}},true);
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.side .row').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-current')});
+ b.classList.add('on');b.setAttribute('aria-current','page');
+ const go={room:'.center',library:'.shelf',approvals:'.right'}[b.dataset.nav];
+ if(go)document.querySelector(go).scrollIntoView({behavior:'smooth',block:'start'});
+ if(b.dataset.nav==='settings')toast('Settings: Wally proposes, you decide — approvals always on. Rename Wally anytime.');
+ if(b.dataset.nav==='library')toast('Library: 5 books in this organization, 3 active')});
+document.getElementById('org-sel').onchange=e=>{const meta=document.getElementById('org-meta');
+ meta.textContent=e.target.value==='Harbor Collection'?'5 books · 3 active':'2 books · 1 active';
+ toast('Organization → '+e.target.value+' ('+meta.textContent+')');logAct('Switched organization to '+e.target.value)};
+document.getElementById('add-book').onclick=()=>{toast('New book started from the A4 template — name it and Wally drafts the 8 pillars');
+ logAct('New book created from template')};
+document.getElementById('w-diff').onclick=e=>{const d=document.getElementById('diffbox');const open=d.classList.toggle('open');
+ e.currentTarget.setAttribute('aria-expanded',String(open))};
+document.getElementById('w-preview').onclick=()=>{const t=document.getElementById('sec-pricing');
+ document.querySelectorAll('.ring').forEach(x=>x.classList.remove('ring'));t.classList.add('ring');
+ t.scrollIntoView({behavior:'smooth',block:'center'});toast('Previewing the change in context — leaf 05, pricing')};
+document.getElementById('w-why').onclick=()=>{document.querySelector('.wally-say').textContent=
+ 'Weekend demand rose 18% last month, so I proposed '+VARS.weekend+' for spring weekends and refreshed the tagline. Approve and both ripple everywhere; nothing changes without you.'};
+</script>
+<nav class="oct-bottomnav" aria-label="Mobile"><button class="on" data-go=".side">Index</button><button data-go="#waiting">Waiting</button><button data-go=".wallydock">Wally</button></nav>
+<script>
+(function(){const inp=document.querySelector('.search');if(!inp||inp.tagName!=='INPUT')return;
+let box=document.querySelector('.oct-results');if(!box){box=document.createElement('span');box.className='oct-results';box.setAttribute('role','listbox');box.setAttribute('aria-label','Search results');inp.after(box)}
+inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-label','Search this book by route');
+const ROUTES=[['04.1','Pitch','04 Project › Pitch','#sec-project'],['04.2','Brand','04 Project › Brand','#sec-brand'],['05.1','Marketing','05 Marketing › Message','#sec-marketing'],['05.3','Weekend pricing','05 Pricing › Weekend','#sec-pricing'],['03.1','Waiting','03 Approvals › Tagline','#waiting']];
+function run(){const q=inp.value.trim().toLowerCase();box.textContent='';
+ const hits=ROUTES.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+ hits.slice(0,7).forEach(r=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');
+  const a=document.createElement('span');a.textContent=r[1];const c=document.createElement('span');c.className='route';c.textContent=r[0]+' · '+r[2];
+  b.append(a,c);b.onclick=()=>{box.classList.remove('open');inp.setAttribute('aria-expanded','false');
+   document.querySelectorAll('[data-oct-folio]').forEach(e=>e.textContent=r[0]+' '+r[2]);
+   const t=r[3]&&document.querySelector(r[3]);if(t)t.scrollIntoView({behavior:'smooth',block:'center'});
+   if(window.toast)toast('Route '+r[0]+' — '+r[2])};box.appendChild(b)});
+ if(!hits.length){const b=document.createElement('button');b.disabled=true;b.textContent='No nodes match — try Brand, Pricing, Launch…';box.appendChild(b)}
+ box.classList.add('open');inp.setAttribute('aria-expanded','true')}
+inp.addEventListener('input',run);inp.addEventListener('focus',run);
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();inp.focus();inp.select();run()}
+ if(e.key==='Escape'){box.classList.remove('open');inp.setAttribute('aria-expanded','false');
+  const ed=document.getElementById('editor');if(ed&&ed.classList.contains('open')){ed.classList.remove('open');document.querySelector('.tok')?.focus()}}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search,.oct-results'))box.classList.remove('open')});
+document.querySelectorAll('.oct-bottomnav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.oct-bottomnav button').forEach(x=>x.classList.toggle('on',x===b));
+ const t=document.querySelector(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+const cp=document.querySelector('[data-copy-route]');if(cp)cp.onclick=()=>{const f=document.querySelector('[data-oct-folio]');const txt=f?f.textContent.trim():'';
+ if(navigator.clipboard)navigator.clipboard.writeText(txt);if(window.toast)toast('Route copied — an agent can cite '+txt)};
+})();
+</script>
+<script>
+    (function(){const DEST={brandName:['Cover','Leaf 04 pitch','Website hero','Social bio'],tagline:['Cover quote','Marketing leaf 05','Website hero','Social bio'],voice:['Leaf 04 tone','Marketing leaf 05','Website copy'],pitch:['Leaf 04 pitch','Pitch slide 02','Website hero'],audience:['Leaf 04 audience','Marketing leaf 05','Ad targeting'],weekend:['Pricing table','Booking page','Pitch slide 08'],spring:['Pricing table','Booking page'],peak:['Pricing table','Booking page'],autumn:['Pricing table','Booking page']};
+    let lastTok=null;document.addEventListener('click',e=>{const t=e.target.closest('.tok');if(!t)return;lastTok=t;
+     const list=DEST[t.dataset.var]||['This book','Pitch','Website'];
+     const box=document.querySelector('[data-ripple]');if(box)box.innerHTML='<b>Ripple preview — flows to '+list.length+' places:</b><br>'+list.map(x=>'→ '+x).join('<br>');
+     const ap=document.getElementById('ed-apply');if(ap)ap.textContent='Save & ripple to '+list.length+' places ↻'},true);
+    const close=document.getElementById('ed-close');if(close)close.onclick=()=>{document.getElementById('editor').classList.remove('open');lastTok?.focus()};
+    })();
+    </script></body></html>
