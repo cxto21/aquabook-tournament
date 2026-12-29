@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tournament — 16 variants — Aqua Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% 10%,#0e5a66,#06333B 55%,#04242b);color:#FBFAF6}
+:root{--aq:#06333B;--iv:#FBFAF6;--teal:#0f766e;--mint:#cfe8e2;--gold:#d9a441;--line:#ffffff2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.logo{font-family:Fraunces,serif;font-size:30px}.logo small{display:block;font:600 9px Inter;letter-spacing:.28em;color:#8fd8cf}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#ffffff12;font-size:13px}
+.search{background:#ffffff14;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#cfe8e2;min-width:220px}
+.book{background:linear-gradient(90deg,#efe9dc,#FBFAF6 6%,#FBFAF6 47%,#e6ddcb 50%,#FBFAF6 53%,#f3eee1);color:#173a3e;border-radius:6px 14px 14px 6px;box-shadow:0 30px 70px #0009, inset 0 0 0 1px #0001;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.page{padding:34px 38px;min-height:560px}.page+.page{border-left:1px solid #d8cfba}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5b7a7c;display:flex;justify-content:space-between;gap:10px}
+h1,h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;line-height:1.02;margin:18px 0}
+h1{font-size:clamp(38px,4.2vw,58px)}h2{font-size:32px}p{line-height:1.65;color:#40585a}
+.chip{display:inline-block;background:#dceee9;border-bottom:1px dashed #0f766e;border-radius:5px;padding:2px 7px;font-family:ui-monospace,monospace;font-size:.86em;color:#075e57}
+[contenteditable]{outline:none;border-bottom:1px dashed #0f766e;background:#dceee955;border-radius:4px;padding:0 3px}
+[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #14b8a6}
+.panel{border:1px solid var(--line);border-radius:16px;background:#073d47cc;padding:20px;backdrop-filter:blur(8px)}
+.panel h3{font-family:Fraunces,serif;font-style:italic;font-size:24px;margin:0 0 14px;font-weight:500}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.tree li:hover,.tree li.active{background:#ffffff1c}.tree .lvl2{margin-left:22px}.tree .lvl3{margin-left:44px;color:#cfe8e2}
+.check{float:right;color:#34d399}.dot{float:right;color:var(--gold);font-size:12px}
+.card{background:#0a4652;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.ivory{background:var(--iv);color:#173a3e}.card.ivory p{color:#5b6b6c}
+.btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 18px}
+.btn.primary{background:var(--iv);color:var(--aq);border-color:var(--iv);font-weight:600}
+.btn.teal{background:#0b6b63;color:#fff;border-color:#0b6b63;font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #ddd3bd;padding:10px}
+.quote{border-left:3px solid #14919b;background:#eef3ec;padding:16px 20px;font-family:Fraunces,serif;font-style:italic;font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--iv);color:var(--aq);padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.35s;z-index:50;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#e3efe9;border-radius:12px;padding:12px;margin:16px 0;color:#173a3e;font-size:13px}
+.editbar input{flex:1;min-width:130px;padding:9px;border:1px solid #b9d4cc;border-radius:8px;font:inherit}
+.flash{animation:flash 1s}@keyframes flash{0%{background:#fde68a}100%{background:transparent}}
+@media(max-width:1100px){.book{grid-template-columns:1fr}.page{min-height:auto}}
+
+.wrap{max-width:1240px;margin:auto;padding:48px 28px 70px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:34px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:24px;background:#073d47;display:grid;gap:12px;min-height:150px;transition:.25s}
+.tile:hover{transform:translateY(-5px);background:#0a4a56;border-color:#2dd4bf}.code{letter-spacing:.24em;color:#5eead4;font-size:13px;font-weight:700}
+.tile .serif{font-size:24px}.go{color:#8fd8cf;font-size:14px}
+</style></head><body><div class="wrap"><div class="logo">📖 Aqua Book<small>LIVING PROJECT BOOK</small></div>
+<h1 style="font-size:clamp(48px,7vw,84px)">Tournament —<br>sixteen variants.</h1>
+<p style="color:#d7ece8;font-size:18px;max-width:640px">Aquamarine <b>#06333B</b> · Ivory <b>#FBFAF6</b> · Fraunces italic. Every variant is a functional mock: edit a synced <span class="chip">$artifact</span> and it propagates, approve or reject what is <em>Waiting for you</em>, and navigate the hierarchy.</p>
+<p class="pill" style="display:inline-block" id="syncState">● 16 routes</p>
+<div class="grid"><a class="tile" href="a01/"><span class="code">A-01</span><span class="serif">Reading Room · Harbor House</span><span class="go">Open →</span></a><a class="tile" href="b01/"><span class="code">B-01</span><span class="serif">The Reading Room · Library Shelf</span><span class="go">Open →</span></a><a class="tile" href="b08/"><span class="code">B-08</span><span class="serif">One book, everywhere · Desktop + Mobile</span><span class="go">Open →</span></a><a class="tile" href="c01/"><span class="code">C-01</span><span class="serif">Orange Yachts · Reading Room Library</span><span class="go">Open →</span></a><a class="tile" href="c02/"><span class="code">C-02</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="d01/"><span class="code">D-01</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="d02/"><span class="code">D-02</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e01/"><span class="code">E-01</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e02/"><span class="code">E-02</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e03/"><span class="code">E-03</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e04/"><span class="code">E-04</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e05/"><span class="code">E-05</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e06/"><span class="code">E-06</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e07/"><span class="code">E-07</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e08/"><span class="code">E-08</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a><a class="tile" href="e09/"><span class="code">E-09</span><span class="serif">Tournament variant</span><span class="go">Open →</span></a></div></div><div class="toast" id="toast"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const artifacts={brandName:'Harbor House',tagline:'Arrive as you are. The tide will do the rest.',pitch:'a calm coastal stay',pricing:'$220 / night',logo:'Aqua Book'};
+function sync(key,val,src){artifacts[key]=val;$$('[data-bind="'+key+'"]').forEach(el=>{if(el!==src){el.textContent=val;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});$$('[data-input="'+key+'"]').forEach(el=>{if(el!==src)el.value=val});const s=$('#syncState');if(s)s.textContent='● $artifacts synced · just now';}
+$$('[data-bind]').forEach(el=>{el.contentEditable=true;el.title='Edit — syncs everywhere';el.addEventListener('input',()=>sync(el.dataset.bind,el.textContent.trim(),el))});
+$$('[data-input]').forEach(el=>el.addEventListener('input',()=>sync(el.dataset.input,el.value,el)));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.approve,.reject').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),ok=b.classList.contains('approve');c.style.transition='.4s';c.style.opacity=0;c.style.transform='translateX(24px)';setTimeout(()=>{c.remove();const n=$$('.card.waiting').length;$$('.waitCount').forEach(e=>e.textContent=n);if(!n){const w=$('#waitingList');if(w)w.innerHTML='<p style="opacity:.8">All clear — nothing waiting. ✓</p>'}},380);toast(ok?'✓ Approved — applied to the book':'✕ Rejected — sent back to agent')});
+$$('.tree li[data-page]').forEach(li=>li.onclick=()=>{$$('.tree li').forEach(x=>x.classList.remove('active'));li.classList.add('active');const t=$('#pageTitle');if(t){t.textContent=li.dataset.page;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}const cr=$('#crumb');if(cr)cr.textContent=li.dataset.crumb||li.textContent.trim();toast('Opened '+li.dataset.page)});
+const q=$('#search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();$$('.tree li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
